@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Audit V6 against actual V5: only base cutouts and matching mount holes.
+"""Audit v001 against the previous working version: only base cutouts and matching mount holes.
 
-First run: --reference-dir /path/to/city_of_tomorrow_v5
-Later runs use the bundled immutable baseline captured from that V5 ZIP.
+First run: --reference-dir /path/to/previous/version
+Later runs use the bundled immutable baseline captured from that version.
 Checks all unaffected function ASTs, parameters and twelve export file hashes.
 Sampled actual STL sections must differ only within the authorized regions;
 additional geometry probes verify complete cutouts and concentric mount bores.
@@ -27,7 +27,7 @@ import city_of_tomorrow as model
 from verify_assembly_sections import section
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINE = ROOT/"reports"/"v5_scope_baseline.json"
+BASELINE = ROOT/"reports"/"scope_baseline.json"
 UNCHANGED = ("ring_A","ring_B","ring_C","idler_small","idler_large","center_retainer")
 EXCEPTED_FUNCTIONS = {"make_base","make_corner_cover","hardware_components","verify_model","write_markdown_report"}
 EXCEPTED_CONSTANTS = {"BASE_CORNER_NOTCH","FRAME_BOLT_XY","FRAME_BOLT_XYS"}
@@ -35,8 +35,8 @@ LEVELS = {"base":(0.20,1.20,2.35,2.70,3.50,4.10,4.50,5.20,7.50,9.50),
           "corner_cover":(2.70,4.10,5.20,6.30,9.50,10.40,11.50,12.50)}
 AREA_TOLERANCE = 0.02
 REFERENCE_SHA256 = "820d69794f07dea85c96678bafcd1c3750dac9d6b6047a695b41db5452124c56"
-# Sloučená first_version/: hranatá základna je uložená jako base_square.*.
-# Referenční V5 (--reference-dir) má původní názvy.
+# v001: hranatá základna je uložená jako base_square.*.
+# Referenční předchozí verze (--reference-dir) má původní názvy.
 EXPORT_FILE_NAMES = {"base": "base_square"}
 
 
@@ -63,7 +63,7 @@ def assembly_mesh(root,name,file_name=None):
 
 
 def create_baseline(root):
-    spec = importlib.util.spec_from_file_location("city_v5_reference",root/"src"/"city_of_tomorrow.py")
+    spec = importlib.util.spec_from_file_location("city_previous_reference",root/"src"/"city_of_tomorrow.py")
     reference = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = reference
     spec.loader.exec_module(reference)
@@ -104,7 +104,7 @@ def main():
     new_centres=[model._xy(math.hypot(x,y),math.degrees(math.atan2(y,x))+90*q)
                  for q in range(4) for x,y in model.FRAME_BOLT_XYS]
     for name,levels in LEVELS.items():
-        print(f"Comparing actual V5/V6 sections: {name}",flush=True)
+        print(f"Comparing sections with the previous version: {name}",flush=True)
         mesh=assembly_mesh(ROOT,name,EXPORT_FILE_NAMES.get(name,name))
         for z in levels:
             old=from_wkb(bytes.fromhex(baseline["sections"][name][str(z)]))
@@ -144,7 +144,7 @@ def main():
     report={"all_checks_passed":passed,"reference_zip_sha256":REFERENCE_SHA256,
             "unchanged_unique_parts":UNCHANGED,"checks":checks,"area_tolerance_mm2":AREA_TOLERANCE,
             "limits":"Byte hashes, source invariants and sampled STL material sections; no physical print test"}
-    (ROOT/"reports"/"v5_v6_scope.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+    (ROOT/"reports"/"change_scope.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     print(json.dumps({"all_checks_passed":passed,"checks":len(checks),
                       "failures":[c for c in checks if not c["passed"]]},indent=2))
     return 0 if passed else 2

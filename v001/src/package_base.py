@@ -4,14 +4,14 @@ from pathlib import Path
 import hashlib,json,zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-# Sloučená first_version/: soubory zaoblené základny (ostatní patří k celému modelu).
+# v001: soubory zaoblené základny (ostatní patří k celému modelu).
 REPORT=ROOT/"reports/verification_report_base_circle.json"
 CHECKSUMS=ROOT/"SHA256SUMS_base_circle.txt"
 FILES=("README.md","exports/base_circle.step","exports/base_circle.stl",
-       "previews/base_rounded_comparison.png","reports/v6_baseline.json",
-       "reports/v6_preview_baseline.json","reports/verification_report_base_circle.json",
+       "previews/base_rounded_comparison.png","reports/base_circle_baseline.json",
+       "reports/base_circle_preview_baseline.json","reports/verification_report_base_circle.json",
        "requirements_base_circle.txt","src/base_rounded.py","src/build_and_verify.py",
-       "src/package_base.py","src/render_preview.py","src/v6_reference_model.py")
+       "src/package_base.py","src/render_preview.py","src/reference_model.py")
 # Report vytvořený před sloučením uvádí exporty pod původními názvy.
 LEGACY_EXPORT_NAMES={"base.step":"base_circle.step","base.stl":"base_circle.stl"}
 
@@ -32,7 +32,7 @@ def main():
     checksums="\n".join(f"{digest(p)}  {p.relative_to(ROOT).as_posix()}" for p in files)+"\n"
     CHECKSUMS.write_text(checksums,encoding="utf-8",newline="\n")
     files.append(CHECKSUMS)
-    output=ROOT.parent/"Mesto_zitrka_prvni_verze_base_circle.zip"
+    output=ROOT.parent/"Mesto_zitrka_v001_base_circle.zip"
     with zipfile.ZipFile(output,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for p in files:z.write(p,arcname=f"{ROOT.name}/{p.relative_to(ROOT).as_posix()}")
     with zipfile.ZipFile(output) as z:

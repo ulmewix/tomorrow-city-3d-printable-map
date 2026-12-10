@@ -50,7 +50,7 @@ N_B_OUTER = 88
 N_BC_IDLER = 44
 N_C = 176
 
-# V4 visible edges around the nominal map boundaries R40/R80/R120.
+# Visible edges around the nominal map boundaries R40/R80/R120.
 R_A = 39.75
 R_B_INNER = 40.25
 R_B_OUTER = 79.75
@@ -64,7 +64,7 @@ TOP_CHAMFER = 0.0  # no bevel widening the explicitly requested 0.5 mm top gaps
 BASE_RADIUS = 124.0  # legacy name: square half-width, NOT a circular base
 BASE_SIDE = 248.0
 BASE_CORNER_CUT = 20.0
-BASE_CORNER_NOTCH = 28.0  # V6: square cutout measured from each nominal corner
+BASE_CORNER_NOTCH = 28.0  # square cutout measured from each nominal corner
 BASE_THICKNESS = 4.0
 SLIDING_CLEARANCE = 0.40  # height of integrated sliding pads
 GEAR_VERTICAL_CLEARANCE = 0.50
@@ -72,7 +72,7 @@ CONNECTOR_OVERLAP_HEIGHT = 0.90
 
 # Axles and bores
 AXLE_DIAMETER = 6.0
-AXLE_BORE_CLEARANCE = 0.50  # diametral; explicitly restored to V1
+AXLE_BORE_CLEARANCE = 0.50  # diametral; explicitly chosen 6.0/6.5 mm fit
 AXLE_HEIGHT = 5.65  # from the top surface of the base
 AXLE_TOP_CHAMFER_HEIGHT = 0.55
 AXLE_PAD_RADIUS = 4.50
@@ -80,7 +80,7 @@ AXLE_PAD_RADIUS = 4.50
 # Central clearance for the rotating retention spigot
 CENTER_BASE_HOLE_DIAMETER = 10.0
 
-# V2 circular guidance and manual drive
+# Circular guidance and manual drive
 GUIDE_RADII = (14.0, 50.0, 115.0)  # A, B, C
 GUIDE_SUPPORT_WIDTH = 3.0
 GUIDE_TONGUE_WIDTH = 1.2
@@ -91,14 +91,14 @@ TOP_HEX_SOCKET_AF = 6.30  # for a nominal 6 mm Allen key
 TOP_HEX_SOCKET_DEPTH = 4.0
 TOP_HEX_ENTRY_CHAMFER = 0.40
 
-# V4 magnets, captive overlaps, fixed corner covers, and M3 fasteners.
+# Magnets, captive overlaps, fixed corner covers, and M3 fasteners.
 MAGNET_DIAMETER = 6.0
 MAGNET_THICKNESS = 2.0
 MAGNET_POCKET_CLEARANCE = 0.30  # diametral; glue pockets, not press fits
 MAGNET_POCKET_DEPTH = 2.10
 MAGNET_COUNTS = (4, 8, 12)
 MAGNET_RADII = (R_A / 2.0, (R_B_INNER + R_B_OUTER) / 2.0,
-                (R_C_INNER + R_C_OUTER) / 2.0)  # V5: centre of radial width
+                (R_C_INNER + R_C_OUTER) / 2.0)  # centre of radial width
 MAGNET_PHASES = (45.0, 22.5, 15.0)
 OVERLAP_WIDTH = 2.0
 B_TONGUE_THICKNESS = 1.10
@@ -107,7 +107,7 @@ LIP_RECESS_EXTRA = 0.75
 C_OUTER_FLANGE_WIDTH = 2.0
 C_OUTER_FLANGE_THICKNESS = 1.40
 FRAME_SIDE = 280.0
-FRAME_SKIRT_WIDTH = 10.0  # V5: outer support strip down to the base bottom
+FRAME_SKIRT_WIDTH = 10.0  # outer support strip down to the base bottom
 FRAME_SEAM_GAP = 0.40
 FRAME_RADIAL_CLEARANCE = 0.50
 FRAME_FLANGE_RADIAL_CLEARANCE = 0.40
@@ -117,7 +117,7 @@ FRAME_PIN_HEIGHT = 3.0
 FRAME_PIN_BORE_CLEARANCE = 0.40
 FRAME_PIN_RADIUS = 128.0
 FRAME_PIN_ANGLES = (20.0, 45.0, 70.0)
-FRAME_BOLT_XYS = ((110.0, 70.0), (70.0, 110.0))  # V6: two M3 bolts per cover
+FRAME_BOLT_XYS = ((110.0, 70.0), (70.0, 110.0))  # two M3 bolts per cover
 M3_BORE_DIAMETER = 3.40
 M3_NUT_POCKET_AF = 5.80
 M3_NUT_THICKNESS = 2.40
@@ -659,7 +659,7 @@ def make_base() -> cq.Workplane:
                             CENTER_BASE_RECESS_DEPTH + FUSE_OVERLAP, -FUSE_OVERLAP)
     base = base.cut(center_hole).cut(retainer_recess)
 
-    # V2: three circular support shoulders with raised guide tongues.  The
+    # Three circular support shoulders with raised guide tongues.  The
     # shoulders carry A/B/C at z=4.4; the narrower tongues engage grooves with
     # 0.2 mm radial and 0.3 mm vertical clearance.
     for radius in GUIDE_RADII:
@@ -1189,7 +1189,7 @@ def verify_model(
     }
     expected_visible_widths = {"A": 39.75, "B": 39.50, "C": 39.75}
     record(
-        "v4_map_surface_boundaries",
+        "map_surface_boundaries",
         all(
             abs(visible_widths[name] - expected_visible_widths[name]) < 1e-12
             for name in visible_widths
@@ -1251,8 +1251,8 @@ def verify_model(
            "Two adjacent parts at opposite limits of their nominal radial guidance",
            {"nominal_gap_mm": VISIBLE_GAP, "relative_excursion_mm": lateral_excursion,
             "remaining_gap_mm": VISIBLE_GAP-lateral_excursion})
-    record("v1_axles_and_bores", AXLE_DIAMETER == 6.0 and AXLE_BORE_DIAMETER == 6.5,
-           "Explicitly requested V1 pin/bore dimensions; all idlers newly printed",
+    record("axles_and_bores", AXLE_DIAMETER == 6.0 and AXLE_BORE_DIAMETER == 6.5,
+           "Explicitly requested 6.0/6.5 mm pin/bore dimensions; all idlers newly printed",
            {"axle_diameter_mm":AXLE_DIAMETER,"bore_diameter_mm":AXLE_BORE_DIAMETER})
     record("idler_quantity_and_separation", len(SMALL_IDLER_ANGLES)==6 and len(LARGE_IDLER_ANGLES)==6,
            "Six small plus six large fixed-axis idlers; non-meshing idlers cannot touch",
@@ -1281,10 +1281,10 @@ def verify_model(
            "24 blind glue pockets for 6x2 mm magnets; no cuts into the involute teeth", magnet_info)
     centred_radii = (R_A/2.0, (R_B_INNER+R_B_OUTER)/2.0,
                      (R_C_INNER+R_C_OUTER)/2.0)
-    record("v5_centred_magnet_pockets", all(abs(a-b)<1e-12 for a,b in
+    record("centred_magnet_pockets", all(abs(a-b)<1e-12 for a,b in
            zip(MAGNET_RADII,centred_radii)), "Pockets centred in radial map widths", MAGNET_RADII)
     skirt_gap = FRAME_SIDE/2.0 - FRAME_SKIRT_WIDTH - BASE_SIDE/2.0
-    record("v5_outer_skirt_to_base_clearance", FRAME_SKIRT_WIDTH==10.0 and skirt_gap >= 1.0,
+    record("outer_skirt_to_base_clearance", FRAME_SKIRT_WIDTH==10.0 and skirt_gap >= 1.0,
            "10 mm outer support strip reaches z=0, with clearance outside the base",
            {"width_mm":FRAME_SKIRT_WIDTH,"side_gap_to_base_mm":skirt_gap})
     record("frame_and_mounts", FRAME_SIDE==280.0 and len(FRAME_PIN_ANGLES)==3 and len(FRAME_BOLT_XYS)==2,
@@ -1309,7 +1309,7 @@ def verify_model(
                        for x,y in FRAME_BOLT_XYS for a in FRAME_PIN_ANGLES)
     cover_head_wall = min(math.hypot(x,y)-FRAME_GROOVE_OUTER_R-FRAME_HEAD_BORE_DIAMETER/2
                           for x,y in FRAME_BOLT_XYS)
-    record("v6_notches_and_relocated_mounts", BASE_CORNER_NOTCH==28.0 and guide_margin>2.4
+    record("notches_and_m3_mounts", BASE_CORNER_NOTCH==28.0 and guide_margin>2.4
            and min(bolt_wall,pin_notch_wall,pin_bolt_wall,cover_head_wall)>2.4,
            "Corner cutouts and eight matching M3 mounts preserve guides and locating pins",
            {"notch_square_mm":BASE_CORNER_NOTCH,"notch_inner_xy_mm":notch_inner,
@@ -1418,7 +1418,7 @@ def verify_model(
     }
     all_passed = all(check["passed"] for check in checks)
     report = {
-        "model": "City of Tomorrow / Město zítřka V6",
+        "model": "City of Tomorrow / Město zítřka v001",
         "runtime": {"python":platform.python_version(),"cadquery":cq.__version__,
                     "trimesh":trimesh.__version__},
         "all_checks_passed": all_passed,
@@ -1477,7 +1477,7 @@ def verify_model(
 def write_markdown_report(report: dict, root: Path) -> None:
     status = "PASS" if report["all_checks_passed"] else "FAIL"
     lines = [
-        "# Technický kontrolní report – Město zítřka V6",
+        "# Technický kontrolní report – Město zítřka v001",
         "",
         f"**Celkový výsledek automatických kontrol: {status}**",
         "",
@@ -1493,11 +1493,11 @@ def write_markdown_report(report: dict, root: Path) -> None:
         "",
         "## Rozměry a vůle",
         "",
-        f"- Základna: {BASE_SIDE:.1f} × {BASE_SIDE:.1f} × {BASE_THICKNESS:.1f} mm; V6: čtyři rohové výkusy {BASE_CORNER_NOTCH:.1f} × {BASE_CORNER_NOTCH:.1f} mm.",
-        f"- V6: dva šrouby M3 na každý kryt, souřadnice v první čtvrtině {FRAME_BOLT_XYS}; ostatní čtvrtiny otočené o 90°, 180° a 270°.",
+        f"- Základna: {BASE_SIDE:.1f} × {BASE_SIDE:.1f} × {BASE_THICKNESS:.1f} mm; hranatá základna: čtyři rohové výkusy {BASE_CORNER_NOTCH:.1f} × {BASE_CORNER_NOTCH:.1f} mm.",
+        f"- Dva šrouby M3 na každý kryt, souřadnice v první čtvrtině {FRAME_BOLT_XYS}; ostatní čtvrtiny otočené o 90°, 180° a 270°.",
         f"- Vnější rám: {FRAME_SIDE:.1f} × {FRAME_SIDE:.1f} mm, čtyři samostatně tisknutelné čtvrtiny.",
-        f"- V5: spodní podpěrný lem krytů šířky {FRAME_SKIRT_WIDTH:.1f} mm sahá do z=0, shodně se základnou; mezera k jejímu boku je {FRAME_SIDE/2-FRAME_SKIRT_WIDTH-BASE_SIDE/2:.1f} mm.",
-        f"- V5: poloměry magnetových kapes A/B/C: {MAGNET_RADII[0]:.3f} / {MAGNET_RADII[1]:.3f} / {MAGNET_RADII[2]:.3f} mm.",
+        f"- Spodní podpěrný lem krytů šířky {FRAME_SKIRT_WIDTH:.1f} mm sahá do z=0, shodně se základnou; mezera k jejímu boku je {FRAME_SIDE/2-FRAME_SKIRT_WIDTH-BASE_SIDE/2:.1f} mm.",
+        f"- Poloměry magnetových kapes A/B/C: {MAGNET_RADII[0]:.3f} / {MAGNET_RADII[1]:.3f} / {MAGNET_RADII[2]:.3f} mm.",
         f"- Pohledový průměr C: Ø {2*R_C_OUTER:.1f} mm.",
         f"- Celková výška sestavy: {ASSEMBLY_TOP_Z:.1f} mm.",
         f"- Šířka ozubení: {GEAR_FACE_WIDTH:.1f} mm.",
@@ -1527,9 +1527,9 @@ def write_markdown_report(report: dict, root: Path) -> None:
         )
 
     lines.extend(["", "## Nezávislé doplňkové kontroly", ""])
-    for filename, title in (("gear_preservation.json", "Shoda zubových profilů s V3"),
+    for filename, title in (("gear_preservation.json", "Shoda zubových profilů s referencí"),
                             ("assembly_sections.json", "Průniky řezů exportovanými STL sestavy"),
-                            ("v5_v6_scope.json", "Rozsah změn proti V5")):
+                            ("change_scope.json", "Rozsah změn proti předchozí pracovní verzi")):
         path = root / "reports" / filename
         if path.exists():
             extra = json.loads(path.read_text(encoding="utf-8"))
@@ -1553,7 +1553,7 @@ def write_markdown_report(report: dict, root: Path) -> None:
             "",
             "Kapsy pro 24 magnetů 6×2 mm mají Ø6,30 mm a hloubku 2,10 mm. Počty A/B/C: 4/8/12. Jde o lepené kapsy, nikoli o garantovaný lisovaný spoj. Mapové díly potřebují protikusy: magnety nebo ocelové podložky.",
             "",
-            "Středový šroub zabírá původní rezervu pro budoucí pohon zespodu; horní imbus 6 mm zůstává. Zajištění proti vypadnutí je geometrické, nikoli zkouška pevnosti. V6 nebyla fyzicky vytištěna a vyzkoušena. Kontrola ozubení používá vzorkování pohybu, nikoli formální důkaz bezkoliznosti ve všech reálných tiskových odchylkách.",
+            "Středový šroub zabírá původní rezervu pro budoucí pohon zespodu; horní imbus 6 mm zůstává. Zajištění proti vypadnutí je geometrické, nikoli zkouška pevnosti. Fyzická zkouška mechanismu není součástí tohoto reportu. Kontrola ozubení používá vzorkování pohybu, nikoli formální důkaz bezkoliznosti ve všech reálných tiskových odchylkách.",
             "",
             "## Tisk",
             "",

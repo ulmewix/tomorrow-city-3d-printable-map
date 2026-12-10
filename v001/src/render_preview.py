@@ -10,10 +10,22 @@ from shapely.geometry import Polygon, GeometryCollection
 from shapely import from_wkb
 from PIL import Image,ImageDraw,ImageFont
 
-import v6_reference_model as v6
+import reference_model as ref
 import base_rounded as model
 
 ROOT=Path(__file__).resolve().parents[1]
+
+
+def dejavu_font_path():
+    """DejaVu Sans z Linuxu, jinak stejné písmo přibalené k matplotlib (Windows)."""
+    linux=Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+    if linux.exists():return str(linux)
+    try:
+        import matplotlib
+        bundled=Path(matplotlib.get_data_path())/"fonts"/"ttf"/"DejaVuSans.ttf"
+        if bundled.exists():return str(bundled)
+    except ImportError:pass
+    return None
 
 
 def section(mesh,level):
@@ -33,22 +45,21 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--reference-base",type=Path)
     args=parser.parse_args()
-    baseline_file=ROOT/"reports/v6_preview_baseline.json"
+    baseline_file=ROOT/"reports/base_circle_preview_baseline.json"
     if args.reference_base:
         old=trimesh.load_mesh(args.reference_base,process=True)
         baseline={"old_outline_section_wkb":section(old,3.50).wkb_hex}
         baseline_file.write_text(json.dumps(baseline),encoding="utf-8")
     else:baseline=json.loads(baseline_file.read_text())
     old=from_wkb(bytes.fromhex(baseline["old_outline_section_wkb"]))
-    # Sloučená first_version/: zaoblená základna je uložená jako base_circle.*.
+    # v001: zaoblená základna je uložená jako base_circle.*.
     mesh=trimesh.load_mesh(ROOT/"exports/base_circle.stl",process=True)
     body=section(mesh,3.50); raised=section(mesh,4.10)
     image=Image.new("RGB",(1500,980),"white")
     draw=ImageDraw.Draw(image)
-    try:
-        fp="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-        title=ImageFont.truetype(fp,30); font=ImageFont.truetype(fp,21); small=ImageFont.truetype(fp,18)
-    except OSError:title=font=small=ImageFont.load_default()
+    fp=dejavu_font_path()
+    if fp:title=ImageFont.truetype(fp,30); font=ImageFont.truetype(fp,21); small=ImageFont.truetype(fp,18)
+    else:title=font=small=ImageFont.load_default()
     def polygons(geom):
         return [geom] if geom.geom_type=="Polygon" else [g for g in geom.geoms if g.geom_type=="Polygon"]
     def mapping(x,y,origin,scale):return origin[0]+scale*x,origin[1]-scale*y
@@ -74,14 +85,14 @@ def main():
     geometry(body,left,scale,fill="#e5f1f7",color="#2481ac")
     geometry(raised,left,scale,color="#8b9ba5")
     geometry(old,left,scale,color="#c0a78b",dotted=True)
-    draw.text((60,35),"V6 · upravená pouze základna",font=title,fill="#25445b")
-    draw.text((60,82),"Původní obrys: přerušovaně. Nový obrys: modře.",font=font,fill="#687a87")
+    draw.text((60,35),"v001 · zaoblená základna proti hranaté",font=title,fill="#25445b")
+    draw.text((60,82),"Hranatá základna: přerušovaně. Zaoblená: modře.",font=font,fill="#687a87")
     # Detail is the actual first-quadrant STL section.
     from shapely.geometry import box
     right=(805,750); detail_scale=4.35
     geometry(body.intersection(box(0,0,125,125)),right,detail_scale,fill="#e5f1f7",color="#2481ac")
     geometry(raised.intersection(box(0,0,125,125)),right,detail_scale,color="#8b9ba5")
-    for index,(x,y) in enumerate(v6.FRAME_BOLT_XYS,1):
+    for index,(x,y) in enumerate(ref.FRAME_BOLT_XYS,1):
         for origin,s in ((left,scale),(right,detail_scale)):
             px,py=mapping(x,y,origin,s); r=4*s
             draw.ellipse((px-r,py-r,px+r,py+r),outline="#078baf",width=3)
@@ -92,8 +103,8 @@ def main():
     draw.text((60,815),"Rozměry stále 248 × 248 mm · tloušťka desky 4 mm",font=font,fill="#25445b")
     draw.text((60,853),"Oblouky R136,5 mm od středu; čtyři krátké přímé boky.",font=font,fill="#25445b")
     draw.text((805,815),"1: (110,70) mm   2: (70,110) mm",font=font,fill="#078baf")
-    draw.text((805,853),"Okolí šroubů, matic a pinů ověřeno proti V6.",font=font,fill="#25445b")
-    draw.text((60,911),"Zobrazeny skutečné řezy nového STL. Celkový rozměrový box je stále čtvercový; vnější obálka má zaoblené rohy.",font=small,fill="#687a87")
+    draw.text((805,853),"Okolí šroubů, matic a pinů shodné s hranatou základnou.",font=font,fill="#25445b")
+    draw.text((60,911),"Zobrazeny skutečné řezy STL zaoblené základny. Celkový rozměrový box je stále čtvercový; vnější obálka má zaoblené rohy.",font=small,fill="#687a87")
     output=ROOT/"previews/base_rounded_comparison.png"
     image.save(output)
     print(output)

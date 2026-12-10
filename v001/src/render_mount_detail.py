@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dimensioned V6 mounting drawing from actual horizontal STL sections."""
+"""Dimensioned mounting drawing of the square base from actual horizontal STL sections."""
 from pathlib import Path
 import math
 import numpy as np
@@ -13,15 +13,27 @@ from verify_assembly_sections import section
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def dejavu_font_path():
+    """DejaVu Sans z Linuxu, jinak stejné písmo přibalené k matplotlib (Windows)."""
+    linux=Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+    if linux.exists():return str(linux)
+    try:
+        import matplotlib
+        bundled=Path(matplotlib.get_data_path())/"fonts"/"ttf"/"DejaVuSans.ttf"
+        if bundled.exists():return str(bundled)
+    except ImportError:pass
+    return None
+
+
 def main():
     bitmap=Image.new("RGB",(1600,890),"white")
     draw=ImageDraw.Draw(bitmap)
-    font_path="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-    try:
+    font_path=dejavu_font_path()
+    if font_path:
         title=ImageFont.truetype(font_path,28)
         font=ImageFont.truetype(font_path,21)
         small=ImageFont.truetype(font_path,18)
-    except OSError:
+    else:
         title=font=small=ImageFont.load_default()
     scale=2.40
     def xy(x,y,origin):
@@ -42,14 +54,14 @@ def main():
                 if fill is not None:
                     draw.polygon(points,fill="white")
                 draw.line(points,fill=outline,width=2)
-    # Sloučená first_version/: hranatá základna je uložená jako base_square.*.
+    # v001: hranatá základna je uložená jako base_square.*.
     base=trimesh.load_mesh(ROOT/"exports/base_square.stl",process=True)
     cover=trimesh.load_mesh(ROOT/"exports/corner_cover.stl",process=True)
     cover.apply_transform(np.array([[1,0,0,0],[0,-1,0,0],[0,0,-1,model.ASSEMBLY_TOP_Z],
                                      [0,0,0,1]],dtype=float))
     base_origin=(385,425); cover_origin=(905,680)
-    draw.text((70,30),"V6 · base: výkusy a nové otvory M3",fill="#263b4b",font=title)
-    draw.text((915,30),"V6 · corner_cover: odpovídající otvory",fill="#263b4b",font=title)
+    draw.text((70,30),"v001 · hranatá základna: výkusy a otvory M3",fill="#263b4b",font=title)
+    draw.text((915,30),"v001 · rohový kryt: odpovídající otvory",fill="#263b4b",font=title)
     geometry(section(base,3.50),base_origin,"#edf0f3","#647684")
     # Preserve the actual raised rails/pins projected from the 4.1 mm slice.
     raised=section(base,4.10)
@@ -74,7 +86,7 @@ def main():
     draw.text((915,755),"1: (110, 70) mm    2: (70, 110) mm",fill="#0788ad",font=font)
     draw.text((915,790),"Od středu základny · 2 šrouby na kryt, celkem 8.",fill="#263b4b",font=small)
     draw.text((70,835),"Zobrazeny skutečné řezy STL. Kryt je pohled v souřadnicích sestavy; otvor pro hlavu je z horní strany.",fill="#647684",font=small)
-    output=ROOT/"previews/v6_mount_detail.png"
+    output=ROOT/"previews/mount_detail.png"
     bitmap.save(output)
     print(output)
     return 0

@@ -2,18 +2,18 @@
 
 Komunikuj česky. Repozitář obsahuje mechanickou 3D tisknutelnou převodovku „Město zítřka“ (Python/CadQuery, exporty STEP/STL). Její díly jsou už fyzicky vytištěné.
 
-Před každou úpravou modelu si přečti [`docs/HANDOFF_cs.txt`](docs/HANDOFF_cs.txt): je tam úplná historie V1–V6, rozhraní, vůle, kontroly a otevřené otázky. Jde o historický předávací text k 10. 12. 2026: jeho pokyny „zatím nic neupravuj“ a „tvůj první krok“ platily jen pro převzetí projektu, konkrétní úkol vždy zadává uživatel.
+Před každou úpravou modelu si přečti [`docs/HANDOFF_cs.txt`](docs/HANDOFF_cs.txt): je tam úplná historie vývoje (pracovní verze V1–V6, z nichž vznikla v001), rozhraní, vůle, kontroly a otevřené otázky. Jde o historický předávací text k 10. 12. 2026: jeho pokyny „zatím nic neupravuj“ a „tvůj první krok“ platily jen pro převzetí projektu, konkrétní úkol vždy zadává uživatel.
 
 ## Hlavní zásada: „Hlavně nic nerozbít.“
 
-- `first_version/` je zmrazená úvodní verze. Nikdy ji neupravuj, nepřepisuj ani znovu negeneruj. Shodu ověříš příkazem `sha256sum -c docs/first_version_SHA256SUMS.txt`. Skripty v ní zapisují do vlastní složky (exporty, reporty, náhledy, SHA256SUMS, ZIP), proto je spouštěj jen na kopii mimo `first_version/`.
+- `v001/` je zmrazená úvodní verze. Nikdy ji neupravuj, nepřepisuj ani znovu negeneruj. Shodu ověříš příkazem `sha256sum -c docs/v001_SHA256SUMS.txt`. Skripty v ní zapisují do vlastní složky (exporty, reporty, náhledy, SHA256SUMS, ZIP), proto je spouštěj jen na kopii mimo `v001/`.
 - Měň jen výslovně zadané díly a vlastnosti. Žádné přidružené optimalizace, redesign ani změny vůlí jen proto, že by se zdály vhodnější.
 - Ozubení je zmrazené: modul 1,25 mm, 20°, posunutí profilu 0, A36 / P18 / B72 a B88 / P44 / C176, osové kružnice R33,75 a R82,50 mm, 6 + 6 mezikol, jejich fáze i vzorkování profilu (INVOLUTE_SAMPLES = 10, TIP/ROOT_ARC_SAMPLES = 3).
 - Vytištěné díly musí zůstat kompatibilní: zachovej souřadnice, průměry, výšky a tvary všech spojovacích a pohyblivých rozhraní.
 - Nezměněné díly převezmi jako existující STEP/STL soubory shodné po bajtech. Znovu je neexportuj.
 - Měřítko vždy 100 %.
 - Skutečný konflikt vysvětli s konkrétním důkazem. Neřeš ho potichu změnou jiného dílu.
-- Nové výstupy ukládej odděleně od `first_version/` i od dřívějších verzí. Závislosti z `requirements.txt` automaticky nepovyšuj.
+- Nové verze ukládej jako samostatné složky `v002/`, `v003/`… vedle `v001/`, nikdy do starší verze. Závislosti z `requirements.txt` automaticky nepovyšuj.
 
 ## Při každém předání napiš
 
@@ -24,9 +24,9 @@ Před každou úpravou modelu si přečti [`docs/HANDOFF_cs.txt`](docs/HANDOFF_c
 
 ## Technické poznámky
 
-- `first_version/` je první verze v jedné ucelené složce: celý model a k němu dvě základny na výběr, `exports/base_square.*` (hranatá) a `exports/base_circle.*` (zaoblená). Obě mají shodná rozhraní; ostatní díly jsou pro obě společné. Zaoblená základna je vytištěná a podle uživatele s ostatními díly sedí a funguje (10. 12. 2026). Uživatel o ní mluví jako o první verzi, ne o V6; popis je v `first_version/README.md`.
-- Uživatel nechce žádné obnovování původních balíčků ani rozložení. Soubory zaoblené základny, které by kolidovaly, mají příponu `_circle` / `_base_circle`. Skripty, `README.md` a vnitřní SHA256SUMS jsou upravené na tyto názvy; modely, reporty a náhledy jsou původní. Některé názvy skriptů a reportů (`build_v6_from_v5.py`, `verify_v5_v6_scope.py`, `v6_reference_model.py`, `v6_*`) jsou historické a souvisí s kontrolami.
-- Generátor modelu `src/city_of_tomorrow.py` a jeho kopii `src/v6_reference_model.py` neupravuj: hlídají je kontroly ozubení (`verify_frozen_gears.py`, `verify_v5_v6_scope.py` a kontrola SHA256 v `build_and_verify.py`). Hranatou základnu sestavuje `src/build_v6_from_v5.py` (ukládá `base_square.*`), zaoblenou `src/build_and_verify.py` (ukládá `base_circle.*`); úplné přegenerování přímo generátorem uloží základnu jako `base.*`. `src/v6_reference_model.py` nespouštěj jako hlavní generátor.
+- `v001/` je první verze v jedné ucelené složce: celý model a k němu dvě základny na výběr, `exports/base_square.*` (hranatá) a `exports/base_circle.*` (zaoblená). Obě mají shodná rozhraní; ostatní díly jsou pro obě společné. Zaoblená základna je vytištěná a podle uživatele s ostatními díly sedí a funguje (10. 12. 2026). Verze se číslují v001, v002…; označení V1–V6 je jen historie (předávací text, uložené reporty, zmrazená kopie generátoru). Popis je v `v001/README.md`.
+- Uživatel nechce žádné obnovování původních balíčků ani rozložení. Soubory zaoblené základny, které by kolidovaly, mají příponu `_circle` / `_base_circle`. Skripty, `README.md` a vnitřní SHA256SUMS jsou upravené na tyto názvy; modely, reporty a náhledy jsou původní. Uložené reporty ve `v001/reports/` jsou z původních běhů a používají dřívější názvy; neupravuj je ručně.
+- Chráněné části generátoru `src/city_of_tomorrow.py` (funkce mimo `verify_model` a `write_markdown_report`, konstanty, ozubení) a celou kopii `src/reference_model.py` (bajtová kopie původního generátoru, SHA256 285c97fe…; od `city_of_tomorrow.py` se liší jen komentáři a texty reportu) neupravuj: hlídají je kontroly `verify_frozen_gears.py`, `verify_change_scope.py` a kontrola SHA256 v `build_and_verify.py`. Hranatou základnu sestavuje `src/build_base_and_cover.py` (ukládá `base_square.*`), zaoblenou `src/build_and_verify.py` (ukládá `base_circle.*`); úplné přegenerování přímo generátorem uloží základnu jako `base.*`. `src/reference_model.py` nespouštěj jako hlavní generátor.
 - `.gitattributes` vypíná konverzi konců řádků pro všechny soubory. Neměň to: na Windows s `core.autocrlf=true` by se jinak měnily bajty STEP, zdrojů a reportů.
 - STEP jednotlivých dílů jsou v konstrukční poloze, STL v tiskové orientaci (A/B/C a kryty pohledovou stranou dolů). Před porovnáním odstraň tiskový flip a posun.
 - `BASE_RADIUS = 124` ve zdroji znamená polovinu šířky čtvercové základny 248 mm, ne kruhovou základnu R124.

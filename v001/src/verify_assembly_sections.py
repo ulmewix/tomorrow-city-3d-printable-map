@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LEVELS = (0.20, 1.20, 2.35, 2.70, 4.10, 4.50, 5.20, 5.85, 6.00, 6.30,
           7.50, 9.50, 10.40, 11.15, 11.50, 12.50)
 AREA_TOLERANCE = 1e-4
-# Sloučená first_version/: hranatá základna je uložená jako base_square.*.
+# v001: hranatá základna je uložená jako base_square.*.
 EXPORT_FILE_NAMES = {"base": "base_square"}
 
 

@@ -1,4 +1,4 @@
-# Město zítřka – první verze
+# Město zítřka – v001 (první verze)
 
 Parametrický model nízké stolní převodovky pro FDM tisk, která slouží jako otočný podklad kruhové mapy. Složka obsahuje celý model a k němu dvě základny na výběr, hranatou a zaoblenou. Vytiskne se jen jedna z nich, všechny ostatní díly jsou pro obě stejné.
 
@@ -6,11 +6,11 @@ Parametrický model nízké stolní převodovky pro FDM tisk, která slouží ja
 
 Při pohledu shora: C o 360° po směru hodinových ručiček znamená B o 720° proti směru a A o 1440° po směru. Pohon je ruční, horním imbusem 6 mm nebo kteroukoli pohyblivou částí. Imbus není určen pro velký utahovací moment.
 
-Ozubení má modul 1,25 mm, tlakový úhel 20°, šířku zubů 5 mm a celkový backlash 0,30 mm jednoho záběru. Evolventní profily všech šesti typů ozubení vytváří vlastní generátor. Počty zubů, výška zubů, profily i osové kružnice mezikol R33,75 a R82,50 mm jsou zmrazené a hlídají je kontroly `src/verify_frozen_gears.py` a `src/verify_v5_v6_scope.py`. Změny objímek, otvorů, nosného materiálu a pohledových ploch nejsou změnou zubových profilů.
+Ozubení má modul 1,25 mm, tlakový úhel 20°, šířku zubů 5 mm a celkový backlash 0,30 mm jednoho záběru. Evolventní profily všech šesti typů ozubení vytváří vlastní generátor. Počty zubů, výška zubů, profily i osové kružnice mezikol R33,75 a R82,50 mm jsou zmrazené a hlídají je kontroly `src/verify_frozen_gears.py` a `src/verify_change_scope.py`. Změny objímek, otvorů, nosného materiálu a pohledových ploch nejsou změnou zubových profilů.
 
 Mechanismus má šest malých a šest velkých mezikol, 0,5mm horní mezery, zajišťovací lemy, čtyři pevné kryty a uchycení M3. Pozitivní zajištění dovoluje otočit sestavu vzhůru nohama bez spoléhání pouze na gravitaci; zkouška pevnosti zajištění zatížené mapy zatím provedena nebyla.
 
-![Sestava první verze](previews/assembly_isometric.png)
+![Sestava v001](previews/assembly_isometric.png)
 
 ## Dvě základny
 
@@ -30,17 +30,21 @@ Zaoblená základna vznikla kvůli kontrole zakázané zóny v Bambu Studiu. Ta 
 
 Každý rohový kryt drží dva šrouby M3. Jejich středy jsou v první čtvrtině (110,70) a (70,110) mm vzhledem ke středu základny, ostatní čtvrtiny jsou otočené o 90°, 180° a 270°. Základna má osm průchozích otvorů Ø3,40 mm a zespodu kapsy pro matice 5,80 mm přes plochy, kryt má odpovídající otvory Ø3,40 mm a zahloubení pro hlavy Ø6,20×2,90 mm. Piny, drážka držící C, úhlové značky i 10mm spodní podpěrný lem krytu jsou pro obě základny stejné.
 
-![Výkusy a otvory M3 hranaté základny](previews/v6_mount_detail.png)
+![Výkusy a otvory M3 hranaté základny](previews/mount_detail.png)
+
+## Označení a historie
+
+v001 je první verze v tomto repozitáři. Odpovídá pracovní verzi V6 z předávacího textu [`docs/HANDOFF_cs.txt`](../docs/HANDOFF_cs.txt), doplněné o zaoblenou základnu; další verze budou v002, v003 a tak dál. Označení V1–V6 zůstává jen jako historie vývoje: v předávacím textu, v uložených reportech ve `reports/` (pocházejí z původních běhů kontrol, proto v nich zůstávají dřívější názvy kontrol i souborů, například `base.stl` nebo `v5_v6_scope.json`) a ve zmrazené kopii generátoru `src/reference_model.py`, kterou hlídá kontrolní součet SHA256. Referenční data v `reports/` (`gear_baseline.json`, `scope_baseline.json`, `base_circle_baseline.json`, `base_circle_preview_baseline.json`) mají jen nové názvy, obsah je původní.
 
 ## Soubory
 
 - `src/city_of_tomorrow.py`: parametrický CadQuery generátor celého modelu, export a základní kontroly.
-- `src/build_v6_from_v5.py`: sestaví hranatou základnu a rohový kryt, ostatní díly převezme z `exports/` a zkontroluje celý model. Hranatou základnu ukládá jako `base_square.*`.
-- `src/base_rounded.py` a `src/build_and_verify.py`: zaoblený obrys a sestavení zaoblené základny s kontrolami proti hranaté; ukládá `base_circle.*`. `src/v6_reference_model.py` je jejich pomocná kopie generátoru, samostatně se nespouští.
+- `src/build_base_and_cover.py`: sestaví hranatou základnu a rohový kryt, ostatní díly převezme z `exports/` a zkontroluje celý model. Hranatou základnu ukládá jako `base_square.*`.
+- `src/base_rounded.py` a `src/build_and_verify.py`: zaoblený obrys a sestavení zaoblené základny s kontrolami proti hranaté; ukládá `base_circle.*`. `src/reference_model.py` je jejich pomocná zmrazená kopie původního generátoru, samostatně se nespouští; od `src/city_of_tomorrow.py` se liší jen komentáři a texty reportu.
 - `src/verify_frozen_gears.py`: porovnání ozubení s uloženou referencí.
 - `src/verify_assembly_sections.py`: nezávislá kontrola průniků v řezech exportovaných STL.
-- `src/verify_v5_v6_scope.py`: kontrola, že se proti předchozí pracovní verzi změnily jen povolené oblasti základny a krytu.
-- `src/render_previews.py`, `src/render_v6_mount_detail.py`, `src/render_preview.py`: náhledy ve `previews/`.
+- `src/verify_change_scope.py`: kontrola, že se proti předchozí pracovní verzi změnily jen povolené oblasti základny a krytu.
+- `src/render_previews.py`, `src/render_mount_detail.py`, `src/render_preview.py`: náhledy ve `previews/`.
 - `src/package_project.py`, `src/package_base.py`: kontrolní součty a archivy.
 - `exports/`: STEP a STL každého tisknutelného dílu včetně obou základen, `complete_assembly.step` a `complete_assembly_reference.stl` (sestava s hranatou základnou).
 - `reports/`: reporty kontrol; `verification_report_base_circle.json` patří zaoblené základně.
@@ -173,13 +177,13 @@ Skripty byly naposledy vyzkoušené 10. 12. 2026 s Pythonem 3.12, CadQuery 2.7.0
 ```bash
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python src/build_v6_from_v5.py          # hranatá základna a kryt, kontroly celého modelu
+.venv/bin/python src/build_base_and_cover.py      # hranatá základna a kryt, kontroly celého modelu
 .venv/bin/python src/build_and_verify.py          # zaoblená základna
 .venv/bin/python src/verify_frozen_gears.py
-.venv/bin/python src/verify_v5_v6_scope.py
+.venv/bin/python src/verify_change_scope.py
 .venv/bin/python src/verify_assembly_sections.py
 .venv/bin/python src/render_previews.py
-.venv/bin/python src/render_v6_mount_detail.py
+.venv/bin/python src/render_mount_detail.py
 .venv/bin/python src/render_preview.py
 .venv/bin/python src/package_base.py
 .venv/bin/python src/package_project.py
@@ -187,7 +191,7 @@ python -m venv .venv
 
 Ve Windows použijte `.venv\Scripts\python.exe`. Uživatelské a konstrukční parametry jsou na začátku hlavního zdroje. Změny rozměrů vyžadují nové exporty a všechny kontroly; při změně chráněných parametrů porovnání ozubení správně nahlásí FAIL. Neměňte měřítko STL ve sliceru a neměňte ozubení kvůli rozměrům mapy.
 
-**Skripty zapisují své výstupy do této složky** (exporty, reporty, náhledy, kontrolní součty, archivy vedle složky). Dokud má první verze zůstat beze změny, spouštějte je na kopii složky. Nově vyexportované STEP/STL mají jiné bajty než uložené, i když je geometrie stejná. Úplně nový model všech dílů vytvoří přímo generátor `src/city_of_tomorrow.py`; základnu ale uloží pod názvem `base.*`, protože generátor hlídaný kontrolami ozubení se nemění. Kontrola rozsahu změn je úmyslně přísná a nové exporty ostatních dílů označí jako FAIL; referenční data v `reports/` neupravujte, abyste chybu zakryli.
+**Skripty zapisují své výstupy do této složky** (exporty, reporty, náhledy, kontrolní součty, archivy vedle složky). Dokud má v001 zůstat beze změny, spouštějte je na kopii složky. Nově vyexportované STEP/STL mají jiné bajty než uložené, i když je geometrie stejná. Úplně nový model všech dílů vytvoří přímo generátor `src/city_of_tomorrow.py`; základnu ale uloží pod názvem `base.*`, protože generátor hlídaný kontrolami ozubení se nemění. Kontrola rozsahu změn je úmyslně přísná a nové exporty ostatních dílů označí jako FAIL; referenční data v `reports/` neupravujte, abyste chybu zakryli.
 
 Kontrola ozubení `src/verify_frozen_gears.py` porovnává bitově přesné otisky souřadnic profilů. Na Windows hlásí FAIL i u nezměněného generátoru, nejspíš kvůli rozdílům v posledních bitech výpočtu proti Linuxu, kde reference vznikla; ostatní kontroly na Windows procházejí. Balicí skript `package_project.py` po takovém FAIL odmítne zabalit složku.
 

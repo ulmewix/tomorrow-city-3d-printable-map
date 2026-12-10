@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package only a passing first version; generate checksums and verify ZIP CRC."""
+"""Package only a passing v001; generate checksums and verify ZIP CRC."""
 from pathlib import Path
 import hashlib
 import json
@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> int:
-    for name in ("verification_report.json", "gear_preservation.json", "assembly_sections.json", "v5_v6_scope.json"):
+    for name in ("verification_report.json", "gear_preservation.json", "assembly_sections.json", "change_scope.json"):
         report = json.loads((ROOT / "reports" / name).read_text(encoding="utf-8"))
         if not report["all_checks_passed"]:
             raise RuntimeError(f"Refusing to package failing project: {name}")
@@ -25,7 +25,7 @@ def main() -> int:
     checksum_path = ROOT / "SHA256SUMS.txt"
     checksum_path.write_text("\n".join(sums)+"\n", encoding="utf-8", newline="\n")
     files.append(checksum_path)
-    archive = ROOT.parent / "Mesto_zitrka_prvni_verze.zip"
+    archive = ROOT.parent / "Mesto_zitrka_v001.zip"
     with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as output:
         for path in files:
             output.write(path,arcname=f"{ROOT.name}/{path.relative_to(ROOT).as_posix()}")

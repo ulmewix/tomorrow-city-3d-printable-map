@@ -5,7 +5,7 @@
 * -text
 
 # Zmrazená úvodní verze – výslovně bez jakékoli konverze.
-first_version/** -text
+v001/** -text
 
 # CAD, tiskové a obrazové soubory jsou binární (bez textového diffu a merge).
 *.step binary

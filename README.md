@@ -6,7 +6,7 @@ Nízká stolní převodovka pro FDM tisk, která slouží jako otočný podklad 
 
 Když se C otočí o 360° po směru hodinových ručiček, B se otočí o 720° proti směru a A o 1440° po směru. Pohon je ruční: otočením kterékoli části, nebo imbusovým klíčem 6 mm zasunutým shora do kruhu A. Model je parametrický (Python + CadQuery), výstupy jsou STEP a STL.
 
-![Sestava první verze](first_version/previews/assembly_isometric.png)
+![Sestava v001](v001/previews/assembly_isometric.png)
 
 ## Mechanismus v kostce
 
@@ -22,30 +22,30 @@ Když se C otočí o 360° po směru hodinových ručiček, B se otočí o 720°
 
 | Cesta | Obsah |
 |---|---|
-| `first_version/` | první verze v jedné ucelené složce: celý model a k němu dvě základny na výběr, hranatá a zaoblená; **dál se nemění** |
-| `first_version/README.md` | popis první verze: obě základny, kusovník, rozměry, vůle, tisk, montáž a ověření |
-| `first_version/exports/` | STEP a STL všech dílů včetně obou základen (`base_square.*` hranatá, `base_circle.*` zaoblená) a sestavy |
-| `first_version/src/` | zdroj CadQuery a skripty pro sestavení, kontroly a náhledy |
-| `first_version/reports/`, `first_version/previews/` | reporty kontrol a náhledy |
+| `v001/` | první verze v jedné ucelené složce: celý model a k němu dvě základny na výběr, hranatá a zaoblená; **dál se nemění** |
+| `v001/README.md` | popis verze v001: obě základny, kusovník, rozměry, vůle, tisk, montáž a ověření |
+| `v001/exports/` | STEP a STL všech dílů včetně obou základen (`base_square.*` hranatá, `base_circle.*` zaoblená) a sestavy |
+| `v001/src/` | zdroj CadQuery a skripty pro sestavení, kontroly a náhledy |
+| `v001/reports/`, `v001/previews/` | reporty kontrol a náhledy |
 | `docs/HANDOFF_cs.txt` | předávací text projektu k 10. 12. 2026: historie vývoje, zásady úprav, rozhraní, vůle a otevřené otázky |
-| `docs/first_version_SHA256SUMS.txt` | kontrolní součty všech souborů ve `first_version/` |
+| `docs/v001_SHA256SUMS.txt` | kontrolní součty všech souborů ve `v001/` |
 | `CLAUDE.md` | pracovní zásady pro úpravy modelu s Claude Code |
 | `LICENSE` | plné znění licence CC BY-NC 4.0 |
 
-Další vývoj navazuje na `first_version/`, která zůstává jako neměnná reference.
+Verze se číslují v001, v002, v003 a tak dál, každá ve vlastní složce. Další vývoj navazuje na `v001/`, která zůstává jako neměnná reference. Označení V1–V6 v předávacím textu a v uložených reportech je historie vývoje před v001.
 
-## Tisk první verze
+## Tisk v001
 
-Ve složce `first_version/exports/` je celý model a k němu dvě základny. **Vyberte si jednu základnu a tu vytiskněte**, všechny ostatní díly jsou pro obě stejné.
+Ve složce `v001/exports/` je celý model a k němu dvě základny. **Vyberte si jednu základnu a tu vytiskněte**, všechny ostatní díly jsou pro obě stejné.
 
 | Základna | Soubor | Obrys |
 |---|---|---|
-| hranatá | `first_version/exports/base_square.stl` | čtverec 248×248 mm s výkusy 28×28 mm v rozích |
-| zaoblená | `first_version/exports/base_circle.stl` | čtverec 248×248 mm oříznutý kruhem R136,5 mm od středu |
+| hranatá | `v001/exports/base_square.stl` | čtverec 248×248 mm s výkusy 28×28 mm v rozích |
+| zaoblená | `v001/exports/base_circle.stl` | čtverec 248×248 mm oříznutý kruhem R136,5 mm od středu |
 
 Obě základny mají shodné osy mezikol, kruhová vedení, piny a úchyty M3 rámu i středové uložení, takže pasují ke stejným ostatním dílům. Zaoblená vznikla kvůli kontrole zakázané zóny v Bambu Studiu. Ta pracuje s konvexní obálkou půdorysu, takže rohové výkusy hranaté základny nemusejí pomoct. Rozměrový box zůstává u obou 248×248 mm. Zaoblená základna je už vytištěná a v praxi vyzkoušená: sedí a funguje s ostatními díly.
 
-![Zaoblená základna proti hranaté](first_version/previews/base_rounded_comparison.png)
+![Zaoblená základna proti hranaté](v001/previews/base_rounded_comparison.png)
 
 Celý tisk:
 
@@ -66,27 +66,27 @@ Celkem 21 výtisků. Dokupuje se 24 magnetů Ø6×2 mm, 8 šroubů M3×10 ISO 73
 - `complete_assembly_reference.stl` se netiskne, je to jen kontrolní síť celé sestavy.
 - Základna 248×248 mm se na podložku 250×250 mm vejde jen s rezervou 1 mm na každé straně.
 
-Podrobný kusovník, rozměry, vůle, tisková doporučení a montážní postup jsou v [`first_version/README.md`](first_version/README.md).
+Podrobný kusovník, rozměry, vůle, tisková doporučení a montážní postup jsou v [`v001/README.md`](v001/README.md).
 
-## Kontrola, že se první verze nezměnila
+## Kontrola, že se v001 nezměnila
 
 V Git Bash, Linuxu nebo macOS spusťte z kořene repozitáře:
 
 ```bash
-sha256sum -c docs/first_version_SHA256SUMS.txt
+sha256sum -c docs/v001_SHA256SUMS.txt
 ```
 
-Na macOS bez GNU coreutils: `shasum -a 256 -c docs/first_version_SHA256SUMS.txt`.
+Na macOS bez GNU coreutils: `shasum -a 256 -c docs/v001_SHA256SUMS.txt`.
 
 ## Zdroj a znovuvygenerování
 
-Zdroj je v Pythonu 3.12 s CadQuery 2.7.0, závislosti jsou ve `first_version/requirements.txt`. Hranatou základnu sestavuje `first_version/src/build_v6_from_v5.py` a ukládá ji jako `base_square.*`, zaoblenou `first_version/src/build_and_verify.py` jako `base_circle.*`. Celý postup je v [`first_version/README.md`](first_version/README.md).
+Zdroj je v Pythonu 3.12 s CadQuery 2.7.0, závislosti jsou ve `v001/requirements.txt`. Hranatou základnu sestavuje `v001/src/build_base_and_cover.py` a ukládá ji jako `base_square.*`, zaoblenou `v001/src/build_and_verify.py` jako `base_circle.*`. Celý postup je v [`v001/README.md`](v001/README.md).
 
-**Skripty při spuštění přepisují své výstupy ve `first_version/`** (exporty, reporty, náhledy, kontrolní součty). Dokud má první verze zůstat beze změny, spouštějte je na kopii složky.
+**Skripty při spuštění přepisují své výstupy ve `v001/`** (exporty, reporty, náhledy, kontrolní součty). Dokud má v001 zůstat beze změny, spouštějte je na kopii složky.
 
 ## Stav ověření
 
-Digitální kontroly první verze (převod, fáze mezikol, kolize zubů ve 385 polohách, vůle, validita STEP/STL, řezy sestavou) popisují reporty ve `first_version/reports/`. Nejde o fyzické zkoušky: plynulost chodu, tření, pevnost zajištění ani chování na konkrétní tiskárně tím ověřené nejsou. Zaoblená základna je kromě digitálních kontrol vyzkoušená i fyzicky: autor ji vytiskl a s ostatními díly sedí a funguje.
+Digitální kontroly v001 (převod, fáze mezikol, kolize zubů ve 385 polohách, vůle, validita STEP/STL, řezy sestavou) popisují reporty ve `v001/reports/`. Nejde o fyzické zkoušky: plynulost chodu, tření, pevnost zajištění ani chování na konkrétní tiskárně tím ověřené nejsou. Zaoblená základna je kromě digitálních kontrol vyzkoušená i fyzicky: autor ji vytiskl a s ostatními díly sedí a funguje.
 
 ## Licence
 

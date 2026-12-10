@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Compare the V6 tooth generator and all six profiles against recovered V3.
+"""Compare the tooth generator and all six profiles against the frozen reference.
 
-First use: --reference /path/to/V3/src/city_of_tomorrow.py
-Subsequent use: the bundled V3 baseline is sufficient.
+First use: --reference /path/to/reference/src/city_of_tomorrow.py
+Subsequent use: the bundled baseline reports/gear_baseline.json is sufficient.
 Hole diameters, gear backing material, and upper plates are not tooth profiles.
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ import sys
 import city_of_tomorrow as model
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINE = ROOT / "reports" / "v3_gear_baseline.json"
+BASELINE = ROOT / "reports" / "gear_baseline.json"
 PARAMETERS = ("MODULE", "PRESSURE_ANGLE", "BACKLASH", "GEAR_FACE_WIDTH",
               "PROFILE_SHIFT", "DEDENDUM_FACTOR", "INVOLUTE_SAMPLES",
               "TIP_ARC_SAMPLES", "ROOT_ARC_SAMPLES", "N_A", "N_AB_IDLER",
@@ -51,7 +51,7 @@ def main() -> int:
     parser.add_argument("--reference", type=Path)
     args = parser.parse_args()
     if args.reference:
-        spec = importlib.util.spec_from_file_location("city_v3_reference", args.reference)
+        spec = importlib.util.spec_from_file_location("city_gear_reference", args.reference)
         reference = importlib.util.module_from_spec(spec)
         sys.modules[spec.name] = reference
         spec.loader.exec_module(reference)
@@ -63,11 +63,11 @@ def main() -> int:
     passed = current == baseline
     report = {"all_checks_passed": passed,
               "scope": "All protected parameters, ten generator functions (AST), and six exact sampled involute outlines",
-              "reference": "Recovered original V3 ZIP; SHA256 bd756fd0c59cc989f9dd19e4e586e83b09f9b6b1cb51acf3df0a67067c82719e",
-              "v3_baseline": baseline, "v6_actual": current}
+              "reference": "Frozen reference recovered from an earlier working version; ZIP SHA256 bd756fd0c59cc989f9dd19e4e586e83b09f9b6b1cb51acf3df0a67067c82719e",
+              "reference_baseline": baseline, "current": current}
     (ROOT / "reports" / "gear_preservation.json").write_text(
         json.dumps(report, indent=2), encoding="utf-8")
-    print(f"V3/V6 protected gear comparison: {'PASS' if passed else 'FAIL'}", flush=True)
+    print(f"Protected gear comparison: {'PASS' if passed else 'FAIL'}", flush=True)
     return 0 if passed else 2
 
 

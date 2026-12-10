@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Rebuild only base and corner_cover, preserving all other V5 exports.
+"""Rebuild only the square base and corner_cover, preserving all other exports.
 
-Run on the supplied V6 project. The six unchanged unique parts are imported
+Run on v001. The six unchanged unique parts are imported
 for assembly export but their individual STEP and STL files are not rewritten.
 """
 from pathlib import Path
@@ -20,10 +20,10 @@ def main() -> int:
             print(f"Building edited part {name}",flush=True)
             parts[name] = CHANGED[name]()
         else:
-            print(f"Loading unchanged V5 part {name}",flush=True)
+            print(f"Loading unchanged part {name}",flush=True)
             parts[name] = cq.importers.importStep(str(ROOT/"exports"/f"{name}.step"))
     created = model.export_models(parts, ROOT, only_names=CHANGED)
-    # Sloučená first_version/: hranatá základna se ukládá jako base_square.*,
+    # v001: hranatá základna se ukládá jako base_square.*,
     # vedle zaoblené base_circle.*.
     for ext in ("step", "stl"):
         target = ROOT/"exports"/f"base_square.{ext}"

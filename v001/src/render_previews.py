@@ -16,7 +16,7 @@ import city_of_tomorrow as model
 ROOT = Path(__file__).resolve().parents[1]
 EXPORTS = ROOT / "exports"
 PREVIEWS = ROOT / "previews"
-# Sloučená first_version/: hranatá základna je uložená jako base_square.*.
+# v001: hranatá základna je uložená jako base_square.*.
 EXPORT_FILE_NAMES = {"base": "base_square"}
 
 COLORS = {
