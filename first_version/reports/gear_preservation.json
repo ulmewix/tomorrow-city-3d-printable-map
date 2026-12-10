@@ -1,0 +1,119 @@
+{
+  "all_checks_passed": true,
+  "scope": "All protected parameters, ten generator functions (AST), and six exact sampled involute outlines",
+  "reference": "Recovered original V3 ZIP; SHA256 bd756fd0c59cc989f9dd19e4e586e83b09f9b6b1cb51acf3df0a67067c82719e",
+  "v3_baseline": {
+    "parameters": {
+      "MODULE": 1.25,
+      "PRESSURE_ANGLE": 20.0,
+      "BACKLASH": 0.3,
+      "GEAR_FACE_WIDTH": 5.0,
+      "PROFILE_SHIFT": 0.0,
+      "DEDENDUM_FACTOR": 1.25,
+      "INVOLUTE_SAMPLES": 10,
+      "TIP_ARC_SAMPLES": 3,
+      "ROOT_ARC_SAMPLES": 3,
+      "N_A": 36,
+      "N_AB_IDLER": 18,
+      "N_B_INNER": 72,
+      "N_B_OUTER": 88,
+      "N_BC_IDLER": 44,
+      "N_C": 176
+    },
+    "function_ast_sha256": {
+      "gear_dimensions": "ae7d3c11f7283b60914aaa9f9f105fccf9f8e9a26039257a26a84d0aa5ab24c2",
+      "_involute_polar_angle": "c704521c6ad6255d9f1915c34cec78c4e50928023b922fbdc15702fc5ba943b3",
+      "_polar": "af3172d7e721f227b7185deb47cf6eeca95a022b2c800ecc8a44099bed57022f",
+      "_angle_samples": "fc3c08699de8e327caac0ea5bf070d8b1f2d180b4debfe3b47d5f4c578d24348",
+      "external_gear_outline": "3f7b578df6ab3b8764a6877e594ec004835c3d92b65ab920d1eae19f2e2e27ee",
+      "internal_gear_void_outline": "35b64a0ab70aff5e0f325297bc3161d50893a1b0486dc0e26968d69638545fd8",
+      "_face_from_outline": "c2b0a3db50763856ee36523fb0330b2f39774641b54a8fe18e830c4afefb6e8b",
+      "_extrude_outline": "f25c4edf3d9a4c8f16b9bb9270adbc8b5380231544bfc9c272894af9f6342a19",
+      "make_external_gear": "a0ea49013970b851ff6f4b5a0a24b936323afbfba07fe2c3f169ab633b9a85d9",
+      "make_internal_void": "e2a66fef329075a78929a4d2522df7c8c989502395971dcdb7e19a631b96e031"
+    },
+    "profile_sha256": {
+      "A36": {
+        "vertices": 937,
+        "sha256": "eb297b94bbdef9e8c23e01bb17bbd0bf664e929c024571961daa6c1547362060"
+      },
+      "P18": {
+        "vertices": 469,
+        "sha256": "81537bbe0c71514ef8e47da7cb69e3d31cf863dcfe0fa778c1eabb4d8a9a7b25"
+      },
+      "B72": {
+        "vertices": 1729,
+        "sha256": "2d71e90bcaaf25344c6ff127b1ba2268e1d8102936011b1c8818c2e42df714f7"
+      },
+      "B88": {
+        "vertices": 2113,
+        "sha256": "9f85668b973c80638a5005caa99e12707a5623606dc3201fdc9808d355c388a1"
+      },
+      "P44": {
+        "vertices": 1057,
+        "sha256": "b41ed5b637080df0e2decbaaa804e126de4f36577e710728616d491795870f1d"
+      },
+      "C176": {
+        "vertices": 4225,
+        "sha256": "99a5e8baa917f188f88f2f345bf9e0738e1b32d929471df7bef488b13f7da016"
+      }
+    }
+  },
+  "v6_actual": {
+    "parameters": {
+      "MODULE": 1.25,
+      "PRESSURE_ANGLE": 20.0,
+      "BACKLASH": 0.3,
+      "GEAR_FACE_WIDTH": 5.0,
+      "PROFILE_SHIFT": 0.0,
+      "DEDENDUM_FACTOR": 1.25,
+      "INVOLUTE_SAMPLES": 10,
+      "TIP_ARC_SAMPLES": 3,
+      "ROOT_ARC_SAMPLES": 3,
+      "N_A": 36,
+      "N_AB_IDLER": 18,
+      "N_B_INNER": 72,
+      "N_B_OUTER": 88,
+      "N_BC_IDLER": 44,
+      "N_C": 176
+    },
+    "function_ast_sha256": {
+      "gear_dimensions": "ae7d3c11f7283b60914aaa9f9f105fccf9f8e9a26039257a26a84d0aa5ab24c2",
+      "_involute_polar_angle": "c704521c6ad6255d9f1915c34cec78c4e50928023b922fbdc15702fc5ba943b3",
+      "_polar": "af3172d7e721f227b7185deb47cf6eeca95a022b2c800ecc8a44099bed57022f",
+      "_angle_samples": "fc3c08699de8e327caac0ea5bf070d8b1f2d180b4debfe3b47d5f4c578d24348",
+      "external_gear_outline": "3f7b578df6ab3b8764a6877e594ec004835c3d92b65ab920d1eae19f2e2e27ee",
+      "internal_gear_void_outline": "35b64a0ab70aff5e0f325297bc3161d50893a1b0486dc0e26968d69638545fd8",
+      "_face_from_outline": "c2b0a3db50763856ee36523fb0330b2f39774641b54a8fe18e830c4afefb6e8b",
+      "_extrude_outline": "f25c4edf3d9a4c8f16b9bb9270adbc8b5380231544bfc9c272894af9f6342a19",
+      "make_external_gear": "a0ea49013970b851ff6f4b5a0a24b936323afbfba07fe2c3f169ab633b9a85d9",
+      "make_internal_void": "e2a66fef329075a78929a4d2522df7c8c989502395971dcdb7e19a631b96e031"
+    },
+    "profile_sha256": {
+      "A36": {
+        "vertices": 937,
+        "sha256": "eb297b94bbdef9e8c23e01bb17bbd0bf664e929c024571961daa6c1547362060"
+      },
+      "P18": {
+        "vertices": 469,
+        "sha256": "81537bbe0c71514ef8e47da7cb69e3d31cf863dcfe0fa778c1eabb4d8a9a7b25"
+      },
+      "B72": {
+        "vertices": 1729,
+        "sha256": "2d71e90bcaaf25344c6ff127b1ba2268e1d8102936011b1c8818c2e42df714f7"
+      },
+      "B88": {
+        "vertices": 2113,
+        "sha256": "9f85668b973c80638a5005caa99e12707a5623606dc3201fdc9808d355c388a1"
+      },
+      "P44": {
+        "vertices": 1057,
+        "sha256": "b41ed5b637080df0e2decbaaa804e126de4f36577e710728616d491795870f1d"
+      },
+      "C176": {
+        "vertices": 4225,
+        "sha256": "99a5e8baa917f188f88f2f345bf9e0738e1b32d929471df7bef488b13f7da016"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Výstupy sliceru (vázané na konkrétní tiskárnu)
+*.gcode
+*.bgcode
+*.gcode.3mf
+
+# Systém a editory
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Místní nastavení Claude Code
+.claude/settings.local.json

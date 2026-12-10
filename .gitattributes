@@ -1,0 +1,21 @@
+# Repozitář ukládá a vrací všechny soubory bajtově přesně:
+# žádná konverze konců řádků (LF/CRLF) při commitu ani při checkoutu.
+# Díky tomu zůstávají STEP/STL, zdroje i reporty shodné po bajtech
+# a sedí kontrolní součty SHA256 i na Windows s core.autocrlf=true.
+* -text
+
+# Zmrazená úvodní verze – výslovně bez jakékoli konverze.
+first_version/** -text
+
+# CAD, tiskové a obrazové soubory jsou binární (bez textového diffu a merge).
+*.step binary
+*.STEP binary
+*.stp binary
+*.STP binary
+*.stl binary
+*.STL binary
+*.3mf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary

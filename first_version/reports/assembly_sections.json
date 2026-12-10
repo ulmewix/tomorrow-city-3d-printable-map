@@ -1,0 +1,29 @@
+{
+  "all_checks_passed": true,
+  "plastic_instances": 21,
+  "fastener_envelopes": 18,
+  "sampled_section_levels_mm": [
+    0.2,
+    1.2,
+    2.35,
+    2.7,
+    4.1,
+    4.5,
+    5.2,
+    5.85,
+    6.0,
+    6.3,
+    7.5,
+    9.5,
+    10.4,
+    11.15,
+    11.5,
+    12.5
+  ],
+  "upper_plate_rotation_samples": 8,
+  "pairwise_intersection_tests": 7625,
+  "area_tolerance_mm2": 0.0001,
+  "maximum_overlap_area_mm2": 0.0,
+  "failures": [],
+  "limits": "Sampled STL sections and nominal fastener envelopes only; no strength or physical print validation"
+}

@@ -1,0 +1,693 @@
+PŘEDÁNÍ PROJEKTU „PŘEVODOVKA / MĚSTO ZÍTŘKA“ DO CLAUDE
+Historie tohoto pracovního vlákna a stav předání k 10. 12. 2026
+
+Přebíráš existující mechanický a CAD projekt, na kterém jsem pracoval s ChatGPT/Codex ve Work. Potřebuji, abys znal dosavadní zadání, konstrukční logiku, postupné verze, zkušenosti z tisku, vyřešené problémy i otevřené otázky. Tento text je podrobný kontext pro navazující práci, nikoli požadavek navrhnout mechanismus znovu.
+
+Jsi zkušený konstruktér mechanismů, specialista na evolventní ozubení, parametrické modelování v CadQuery/Python a funkční díly pro FDM tisk. Komunikuj se mnou česky, konkrétně a srozumitelně.
+
+ZATÍM NIC NEUPRAVUJ. Nejdříve převezmi a pochop existující stav a dostupné soubory. Konkrétní další úpravu zadám samostatně. Pokud ti předám novější repozitář nebo soubory než zde popsané, nejprve porovnej jejich stav s tímto předáním; nevracej je automaticky na starší verzi.
+
+1. NEJDŮLEŽITĚJŠÍ ZÁSADA PROJEKTU
+
+Moje opakované zadání zní: „Hlavně nic nerozbít.“
+
+Prototypy už byly skutečně vytištěné. Při posledních úpravách jsem výslovně uvedl, že ostatní díly už mám vytištěné a musí zůstat kompatibilní. Drobné nedodržení původně ideálních rozměrů je přijatelnější než narušení funkce nebo nutnost přetisknout celou sestavu.
+
+Proto:
+- Zachovávej funkční základ a měň pouze výslovně zadané díly nebo vlastnosti.
+- Neprováděj přidružené optimalizace, redesign, změny vůlí nebo změny ozubení jen proto, že by ti připadaly vhodnější.
+- Pokud zadám jen base, úprava se týká pouze base. Pokud jen base a corner_cover, ostatní díly se nemění.
+- Kompatibilita znamená zachování skutečných souřadnic, průměrů, výšek a tvarů všech spojovacích a pohyblivých rozhraní.
+- Ozubení, modul, počty zubů, osové vzdálenosti a převod jsou pevný základ. Neměň je bez samostatného výslovného zadání.
+- Rozlišuj změnu horní pohledové plochy, spodní nosné geometrie, vodicího uložení a skutečného profilu zubů. Nejde o totéž.
+- Při předání další verze jednoznačně napiš, co je třeba přetisknout a co lze ponechat.
+- Při požadavku na nezměněné ostatní díly zachovej jejich existující STEP/STL soubory přímo, pokud je to možné. Pouhé nové vyexportování může změnit hlavičky, tessellaci nebo kontrolní součty, i když je CAD geometrie stejná.
+- Pokud narazíš na skutečný konflikt, vysvětli ho a ukaž konkrétní důkaz. Nevyřeš ho potichu změnou jiného dílu.
+
+2. CO MODEL PŘEDSTAVUJE
+
+Model „Město zítřka“ je nízká stolní převodovka tvořící podklad pro kruhovou mapu. Má tři souosé pohyblivé části:
+- A / ring_A: plný vnitřní kruh.
+- B / ring_B: prostřední prstenec.
+- C / ring_C: vnější prstenec.
+
+Na jejich horních plochách mají ležet mapové části, kartonová mapa nebo případné plastické 3D mapové sektory. Magnety je mají přidržovat na příslušné pohyblivé části. Model nemá sám obsahovat budovy nebo dekorativní město. Původní zadání hladkých technických ploch bylo později doplněno o magnetové kapsy a horní imbusový otvor.
+
+Všechny tři mapové části se otáčejí kolem společné svislé osy Z. Horní pohledové plochy jsou v jedné výšce. Ozubení a mezikola jsou ve spodní vrstvě, horní mapové desky je mohou překrývat.
+
+Pohon je ruční. Lze otáčet některou pohyblivou částí nebo vnitřním kruhem A pomocí vlastního imbusového klíče 6 mm. Imbus slouží jako klička, nikoli pro velký utahovací moment.
+
+3. KINEMATIKA – NEMĚNNÝ ZÁKLAD
+
+Požadovaný vztah při pohledu shora je:
+
+A : B : C = +4 : −2 : +1.
+
+V uživatelském popisu znamená plus otáčení po směru hodinových ručiček a minus proti směru. CAD může mít jinou konvenci kladného úhlu; relativní směry a poměry musí zůstat stejné.
+
+Pokud se C otočí o 360° po směru hodinových ručiček:
+- B se otočí o 720° proti směru hodinových ručiček.
+- A se otočí o 1440° po směru hodinových ručiček.
+
+Mechanismus musí být obousměrný a vzájemně přenosný: ruční otáčení A, B nebo C musí odpovídajícím způsobem pohybovat zbývajícími dvěma částmi.
+
+Nejde o planetový mechanismus s obíhajícím unášečem. Středy mezikol jsou pevně spojeny se základnou. Mezikola se pouze volně otáčejí na svých pevných osách; neobíhají kolem středu sestavy.
+
+4. OZUBENÍ A DVA PŘEVODOVÉ STUPNĚ
+
+První stupeň:
+A36, vnější ozubení → malá mezikola P18 → B72, vnitřní ozubení.
+
+Druhý stupeň:
+B88, vnější ozubení → velká mezikola P44 → C176, vnitřní ozubení.
+
+B je jeden tuhý díl se současným vnitřním ozubením 72 zubů a vnějším ozubením 88 zubů. Obě ozubení mají stejnou úhlovou rychlost.
+
+Pevné parametry:
+- MODULE = 1.25 mm.
+- PRESSURE_ANGLE = 20°.
+- PROFILE_SHIFT = 0.
+- Standardní plná výška zubu, DEDENDUM_FACTOR = 1.25.
+- GEAR_FACE_WIDTH = 5.0 mm.
+- BACKLASH = 0.30 mm celkové tangenciální vůle jednoho záběru.
+- PER_GEAR_TOOTH_THINNING = 0.15 mm v existujícím generátoru.
+
+Počty zubů a roztečné poloměry:
+  A vnější:       36 zubů, R22.50 mm.
+  malé mezikolo:  18 zubů, R11.25 mm.
+  B vnitřní:      72 zubů, R45.00 mm.
+  B vnější:       88 zubů, R55.00 mm.
+  velké mezikolo: 44 zubů, R27.50 mm.
+  C vnitřní:     176 zubů, R110.00 mm.
+
+Osové kružnice:
+- Malá mezikola: R33.75 mm = 22.50 + 11.25.
+- Velká mezikola: R82.50 mm = 55.00 + 27.50.
+
+Převody při pevných osách mezikol:
+  ωB / ωA = −36 / 72 = −0.5.
+  ωC / ωB = −88 / 176 = −0.5.
+
+Jde o skutečnou matematickou evolventu numericky vzorkovanou do CAD profilu, nikoli o dekorativní trojúhelníkové nebo obdélníkové zuby. Projekt má vlastní generátor; není založen na dodatečně potřebné knihovně cq_gears. Existující profily jsou diskretizované, proto je nepopisuj jako přesné analytické hladké plochy bez aproximace.
+
+Zmrazené nastavení vzorkování v posledním úplném modelu:
+- INVOLUTE_SAMPLES = 10.
+- TIP_ARC_SAMPLES = 3.
+- ROOT_ARC_SAMPLES = 3.
+- STL_LINEAR_TOLERANCE = 0.035 mm.
+- STL_ANGULAR_TOLERANCE = 0.08.
+
+Ani „vylepšení hladkosti“ zubového generátoru nebo změna počtu vzorků není automaticky dovolená. U již vytištěných protikusů může taková změna narušit shodu referenčních profilů.
+
+5. ROZMÍSTĚNÍ MEZIKOL A ZUBOVÁ FÁZE
+
+V1–V3 měly tři malá a tři velká mezikola:
+- Malá na 0°, 120°, 240°.
+- Velká na 60°, 180°, 300°.
+
+Od V4 je šest malých a šest velkých mezikol, dohromady 12:
+- Malá na 0°, 60°, 120°, 180°, 240°, 300°.
+- Velká také na 0°, 60°, 120°, 180°, 240°, 300°.
+- Osové poloměry R33.75 a R82.50 mm se nezměnily.
+
+Nezaměňuj požadavek „šest podpěrných kol“ za šest nových neozubených kladek nebo za 18 mezikol. V tomto návrhu jde o dvě skupiny po šesti ozubených mezikolech.
+
+Fázová kompatibilita:
+- Pro původní trojice: (36 + 72) / 3 = 36 a (88 + 176) / 3 = 88.
+- Pro současné šestice: (36 + 72) / 6 = 18 a (88 + 176) / 6 = 44.
+
+To ale nenahrazuje správné nastavení skutečné fáze všech kol. Zachovej existující fáze v generátoru a sestavě. U současné sestavy se kontroluje 24 fázových rovnic. Při zkoušce kinematiky musíš otáčet i mezikoly odpovídajícím způsobem; není korektní otáčet A/B/C a mezikola držet ve výchozí poloze.
+
+6. PROČ JE KONSTRUKCE DVOUVRSTVÁ
+
+Horní mapové desky jsou větší nebo jinak umístěné než příslušné roztečné kružnice ozubení. Mohou překrývat mezikola v půdorysu, ale nesmějí do nich zasahovat ve výšce.
+
+V původní koncepci proto vznikla:
+- Základna.
+- Spodní převodová vrstva s ozubením a mezikoly.
+- Volná výška nad mezikoly.
+- Horní pohledové/mapové desky.
+
+Spojení ozubení s horními deskami je souosé a umístěné mimo obálky rotujících mezikol. U B je zvlášť důležité nepřidat svévolně radiální žebra, která by při otáčení narazila do mezikol s pevnými středy. Funkční nosné pásy a límce jsou rotačně symetrické.
+
+Současná výšková skladba v sestavě:
+- Základna: z=0–4.0 mm.
+- Kluzná osazení: výška 0.4 mm nad základnou.
+- Spodek ozubení a mezikol: z=4.4 mm.
+- Vrch mezikol: z=9.4 mm.
+- Spodní strana hlavních horních mapových desek: z=9.9 mm.
+- Svislá vůle nad mezikoly: 0.5 mm.
+- Horní desky: tloušťka 3.0 mm.
+- Horní rovina sestavy: z=12.9 mm.
+- Osy vystupují 5.65 mm nad základnu, končí v z=9.65 mm.
+- Mezi špičkou osy a spodkem horní desky je nominálně 0.25 mm.
+
+Samostatná základna tedy není jen 4mm deska: včetně os má výšku 9.65 mm. Celá sestava má výšku 12.9 mm.
+
+7. PŮVODNÍ ZADÁNÍ A V1
+
+Na začátku byl papírový náčrt mechanismu. Proběhlo technické odvození převodu, volba modulu a počtů zubů, řešení dvou vrstev a příprava podrobného zadání. Zvažovaly se různé CAD nástroje; pro skutečnou realizaci byl zvolen CadQuery/Python, protože bylo potřeba deterministickou geometrii opravdu spustit, kontrolovat a exportovat, ne vytvořit jen obrázek nebo nevyzkoušený skript.
+
+Práce pokračovala v témže projektovém vlákně ve Work. Vznikly skutečné STEP/STL soubory, zdrojový model, náhledy a kontrolní reporty.
+
+Původní podmínky:
+- Tisková plocha 250×250 mm.
+- Běžná FDM tiskárna, tryska přibližně 0.4 mm, vrstva přibližně 0.20 mm, PLA nebo PETG.
+- Preferovat tisk bez podpor a bez velmi tenkých stěn; běžná nosná tloušťka přibližně 2.0–2.4 mm.
+- Původně čistě plastový model bez šroubů, kovových os a ložisek.
+- A/B/C původně nasazovací a vyjímatelné, držené gravitací.
+- Ruční pohon, s původní rezervou pro případný budoucí motor zespodu.
+- Hladké horní plochy bez budov a textur.
+
+V1 měla:
+- Kruhovou základnu Ø238 mm, tloušťku 4 mm.
+- A: R0–50 mm.
+- B: R55–90 mm.
+- C: R95–118 mm; vnější pohledový Ø236 mm.
+- Mezery A–B i B–C po 5 mm.
+- Tři malá a tři velká mezikola.
+- Nominální osy Ø6.0 mm a otvory mezikol Ø6.5 mm.
+- Vyjímatelný plastový center_pivot_prototype.
+- Sedm unikátních tisknutelných dílů, celkem 11 výtisků.
+
+V1 měla digitální kontrolu PASS. Následně jsme prototyp skutečně vytiskli. Já jsem napsal, že vypadá, že by mohl fungovat, ale je třeba několik dílčích úprav. To není potvrzení dlouhodobě spolehlivého ani dokonale plynulého chodu celého mechanismu.
+
+8. FYZICKÉ PROBLÉMY V1 A ÚPRAVY VE V2
+
+Nahlásil jsem čtyři problémy/požadavky:
+
+A) Mezikola seděla na čepech příliš těsně a neotáčela se.
+Chtěl jsem zvětšit otvory idler_small a idler_large tak, aby chod byl příjemný, ale nevznikl zbytečně velký vakl.
+
+B) Chtěl jsem stejné radiální šířky horních prstenců a poloměr vnitřního disku rovný šířce prstence.
+Spodní ozubené části měly zůstat na svých místech. Změnit se měly horní mapové plochy. Upozorňoval jsem také na vzájemné opírání/nasedání prostředního dílu na středový; to se nemělo dít.
+
+C) Chtěl jsem pro A, B a C kruhové vedení.
+Na základně má být vystouplá kruhová lišta, do níž zapadne drážka ve spodní straně příslušného pohyblivého dílu, s vůlí pro volné otáčení.
+
+D) Chtěl jsem shora otvor pro vlastní imbusový klíč 4 nebo 6 mm jako ruční kličku. Zvolen byl imbus 6 mm.
+
+Schválil jsem variantu: stejné šířky 36 mm, mezery 5 mm, celkový pohledový Ø236 mm. Ve skutečné V2 to znamenalo:
+- A: R0–36 mm.
+- B: R41–77 mm.
+- C: R82–118 mm.
+- Osy nadále Ø6.0 mm.
+- Otvory mezikol zvětšené na Ø6.8 mm.
+- Diametrální vůle 0.8 mm, tedy 0.4 mm na stranu.
+- Kruhová vedení A/B/C na R14 / R50 / R115 mm.
+- Vodicí jazyk široký 1.2 mm a vysoký 1.2 mm nad kluzným osazením.
+- Vodicí drážky široké 1.8 mm, hluboké 1.5 mm.
+- Nominální radiální vůle vedení 0.3 mm na stranu, svislá vůle 0.3 mm.
+- Horní šestihran A: 6.3 mm přes plochy, hloubka 4 mm, pro imbus 6 mm.
+
+Ozubení, jeho polohy a převod zůstaly zachované. Nezaměňuj tehdejší fyzický problém s automatickým oprávněním dnes zvětšovat otvory: od V4 byla tato vůle později na moje přání znovu změněna.
+
+9. V3 – POUZE ZÚŽENÍ HORNÍCH MEZER Z 5 NA 2 MM
+
+Další zadání bylo přesně vymezené:
+- Vnější/modrý prstenec rozšířit dovnitř o 1.5 mm.
+- Prostřední/zelený prstenec rozšířit na obě strany o 1.5 mm, tedy celkem o 3 mm.
+- Vnitřní kruh rozšířit ven o 1.5 mm.
+- Na nic dalšího nesahat.
+
+Skutečná V3:
+- A: R0–37.5 mm.
+- B: R39.5–78.5 mm.
+- C: R80.5–118 mm.
+- Obě pohledové mezery 2 mm.
+- Spodní geometrie převzatá z V2.
+- Otvory mezikol nadále Ø6.8 mm, osy Ø6.0 mm.
+- Stále pouze tři malá a tři velká mezikola.
+
+Po tomto rozšíření nejsou všechny horní radiální šířky stejné: A má poloměr 37.5 mm, B šířku 39 mm a C šířku 37.5 mm. Nepřepisuj tuto historii zpětně podle pozdějších požadavků V4.
+
+V3 se později stala referencí pro zmrazené zubové profily a generátor ozubení.
+
+10. V4 – VĚTŠÍ ROZŠÍŘENÍ FUNKCE MAPY
+
+Pro V4 jsem požadoval:
+- Šest mezikol místo tří v každé ze dvou skupin.
+- Mapové hranice na poloměrech 4, 8 a 12 cm, tedy nominálně R40/R80/R120 mm.
+- Základnu původně 250×250 mm, případně seříznuté rohy; později výslovně rezervu a rozměr 248×248 mm.
+- Alespoň tři upevňovací piny v každé čtvrtině vně největšího pohyblivého kruhu.
+- Magnety v horních mapových plochách, minimálně 4 v A, 8 v B, 12 v C.
+- Pozitivní zajištění A/B/C, aby se při otočení mapy vzhůru nohama nevysypaly.
+- Čtyři vnější rohové kryty, celkovou mapovou plochu raději 280×280 než 260×260 mm.
+- Zúžení pohledových mezer na 0.5 mm nebo méně.
+- Celkem 36 úhlových směrů po 10° na vnějším rámu, ideálně jako jemné drážky pro zvýraznění fixem.
+
+Tehdy jsem zmiňoval přibližně naměřené průměry starých výtisků: otvor asi 6.4 mm a osa asi 5.8 mm, s úvahou zvětšit osu na 6.1 nebo 6.2 mm. Chvíli se zvažovalo využití starých 3+3 mezikol spolu s novými.
+
+Následně jsem výslovně rozhodl:
+- Magnety budou 6×2 mm.
+- Stará a nová mezikola se kombinovat nebudou; model se vytiskne celý znovu.
+- Otvor a čep vrátit na první verzi: nominálně osa Ø6.0 mm, otvor Ø6.5 mm.
+- Šroub M3 s matkou je přípustný.
+- Imbus 6 mm ponechat.
+- Malý ústupek v ideálních hranicích polí je přijatelný ve prospěch funkce.
+- Tisková plocha zůstává 250×250 mm, základna 248×248 mm.
+
+Původní zákaz všech kovových šroubů tedy od V4 už neplatí. Kovová ložiska ani kovové osy však nejsou součástí tohoto návrhu.
+
+11. SKUTEČNÉ POHLEDOVÉ ROZMĚRY OD V4
+
+Kvůli reálným 0.5mm spárám kolem nominálních hranic R40 a R80 byly přijaty tyto rozměry:
+- A: R0–39.75 mm, pohledový Ø79.5 mm.
+- B: R40.25–79.75 mm, pohledová radiální šířka 39.5 mm.
+- C: R80.25–120 mm, pohledová radiální šířka 39.75 mm, pohledový Ø240 mm.
+- Mezera A–B = 0.5 mm.
+- Mezera B–C = 0.5 mm.
+
+Nominální hranice mapy tedy zůstávají 40/80/120 mm, ale A a B/C nemají všechny přesně 40mm radiální šířky. To je schválený kompromis.
+
+Rozlišuj pohledový rozměr a skutečný bounding box dílu:
+- B má navíc skryté přesahující pásy; jeho skutečný vnější Ø může být 163.5 mm.
+- C má skrytý spodní vnější lem až na R122 mm, tedy skutečný Ø244 mm.
+- Proto „C má Ø240 mm“ znamená horní viditelnou mapovou plochu, nikoli celou tiskovou obálku.
+
+Nezvětšuj svévolně pohledové mezery pomocí sražení. Od V4 je TOP_CHAMFER = 0, aby se horní 0.5mm mezery sražením nerozšiřovaly.
+
+12. SOUČASNÉ VŮLE A ULOŽENÍ
+
+Od V4 platí:
+- Osové čepy mezikol Ø6.0 mm.
+- Otvory mezikol Ø6.5 mm.
+- Diametrální vůle 0.5 mm, radiálně 0.25 mm na stranu.
+- Kruhová vedení na R14, R50 a R115 mm.
+- Kluzná podpěrná plocha vedení široká 3 mm, zvýšená o 0.4 mm.
+- Vodicí jazyk široký 1.2 mm, vysoký 1.2 mm nad podpěrou.
+- Vodicí drážka široká 1.6 mm a hluboká 1.5 mm.
+- Radiální vůle vedení 0.2 mm na stranu, svislá 0.3 mm.
+
+Proč se vodicí drážka zúžila z 1.8 na 1.6 mm: při původní radiální vůli 0.3 mm na stranu by se dvě sousední pohyblivé části mohly vzájemně posunout až o 0.6 mm a zavřít 0.5mm spáru. Při nové vůli 0.2 mm na stranu je maximální relativní posun 0.4 mm a nominálně zbývá 0.1 mm spáry. Tato rezerva neobsahuje odchylky konkrétního tisku.
+
+Otvor Ø6.5 mm od V4 je vědomý návrat k první verzi, přestože se dříve řešila přílišná těsnost výtisků. Není dovoleno ho automaticky „opravit“ zpět na Ø6.8 mm podle historie V2/V3.
+
+13. ZAJIŠTĚNÍ PROTI VYPADNUTÍ A STŘEDOVÉ UCHYCENÍ
+
+Požadoval jsem, aby mapa šla otočit vzhůru nohama bez vypadnutí kruhů.
+
+Řetězec zajištění od V4:
+- A drží středový otočný náboj a spodní tištěná zajišťovací podložka se šroubem a maticí M3.
+- C drží spodní vnější lem překrytý pevnými čtyřmi kryty rámu.
+- B má skryté pásy na vnitřním i vnějším okraji zasunuté pod horní lemy A a C.
+
+Skryté pásy B:
+- Nominální radiální přesah 2 mm.
+- Tloušťka 1.1 mm.
+- Skutečné překrytí A/B a B/C 1.5 mm kvůli 0.5mm pohledové spáře.
+- Svislá vůle 0.3 mm.
+- Horní lemy A/C mají tloušťku přibližně 1.6 mm.
+
+Vnější spodní lem C:
+- Sahá na R122 mm.
+- Tloušťka 1.4 mm.
+- Překrytí rámem 1.5 mm.
+- Radiální vůle vůči vnější stěně drážky rámu 0.4 mm.
+- Svislá vůle pod zachycovacím lemem rámu 0.35 mm.
+- Vnitřní pohledová hrana pevného rámu je na R120.5 mm.
+- Vnější stěna spodní drážky rámu je na R122.4 mm.
+
+Střed:
+- Integrovaný otočný náboj A Ø9.4 mm prochází otvorem základny Ø10 mm.
+- Spodní tištěný center_retainer má Ø16 mm a tloušťku 2.2 mm.
+- Je uložen v zahloubení základny Ø16.6 mm, hlubokém 2.5 mm.
+- Axiální vůle podložky vůči základně je 0.3 mm.
+- Středový šroub M3×8 má zápustnou hlavu, DIN 7991.
+- Matice M3 se vloží do A shora přes imbusový otvor a dosedne do nižší kapsy.
+- Horní unašeč nadále 6.3 mm přes plochy, hloubka 4 mm, pro imbus 6 mm.
+- Špička správného M3×8 zůstává pod prostorem pro imbus; nominální odstup je přibližně 0.9 mm.
+
+Zcela zásadní: spodní podložka se musí utahovat proti otočnému náboji A. Nesmí přitisknout A k základně a sevřít neotáčivou základnu. Podložka, středový šroub a A se mají otáčet spolu.
+
+Původní center_pivot_prototype z V1–V3 se v současné sestavě nepoužívá.
+
+Důsledek pro budoucí motor: nynější náboj, podložka a šroub zabírají původně rezervovaný prostor pro pohon A zespodu. Není správné tvrdit, že současná V6 je bez dalšího připravená na libovolnou centrální motorovou hřídel. Případný motor vyžaduje samostatný návrh tohoto rozhraní. Horní ruční imbus zůstává použitelný.
+
+14. PEVNÝ RÁM, PINY A ÚHLOVÉ ZNAČKY
+
+Celková mapová plocha s rámem je 280×280 mm. Rám tvoří čtyři stejné díly corner_cover, při sestavení otočené o 0°, 90°, 180° a 270°. Jeden kryt má půdorys přibližně 139.8×139.8 mm. Spáry mezi kryty jsou 0.4 mm.
+
+Základna má 12 polohovacích pinů krytů:
+- Tři na každou čtvrtinu.
+- Osy na R128 mm.
+- V první čtvrtině úhly 20°, 45°, 70°.
+- Další čtvrtiny otočené po 90°.
+- Piny Ø4 mm, výška 3 mm nad deskou.
+- Odpovídající slepé otvory krytu Ø4.4 mm, hloubka přibližně 3.5 mm, s náběhem.
+
+Původně jsem zvažoval nasazení natěsno, lepení pinů, magnety místo šroubů a případně alespoň pět magnetů na čtvrtinu. Realizované řešení používá vodicí piny pro polohu a M3 šrouby pro držení. Magnety rám–základna nejsou realizovaná varianta a nesmějí být zaměněny s mapovými magnety v A/B/C.
+
+Úhlové značky:
+- Požadováno celkem 36 směrů po 10°.
+- Reálně je na každém krytu osm vnitřních drážek na 10°, 20°, …, 80°.
+- Další čtyři směry tvoří společné hranice čtvrtin: dohromady 32 + 4 = 36 unikátních směrů.
+- Není to 40 samostatných zdvojených krajních čar.
+- Šířka drážek 0.6 mm, hloubka 0.3 mm, viditelná délka přibližně 8 mm.
+- Čísla se netisknou, drážky lze zvýraznit a očíslovat fixem.
+- V CAD řezač drážky mírně přesahuje přes vnitřní obloukovou hranu. Začínat přesně tečně na hraně dříve vytvářelo bodový kontakt/degeneraci; tento konstrukční detail zachovej.
+
+15. MAGNETY A ÚPRAVA V5
+
+Pro mapové díly jsou magnety Ø6×2 mm.
+- Kapsy Ø6.3 mm, hloubka 2.1 mm.
+- Jde o kapsy pro lepení s vůlí, ne o garantovaný lisovaný spoj.
+- Magnet nominálně končí 0.1 mm pod horní plochou.
+- Pod dnem kapsy v 3mm horní desce zůstává nejméně 0.9 mm materiálu.
+- Počty: A 4, B 8, C 12, celkem 24.
+- Úhlové posunutí první kapsy: A 45°, B 22.5°, C 15°; další pravidelně po celém kruhu.
+- Mapové sektory potřebují vlastní magnety nebo ocelové protikusy. Ty nejsou automaticky součástí tohoto CAD modelu.
+- Mapový díl nesmí překlenout pohyblivou spáru a slepit dva prstence do jednoho.
+
+Ve V4 ležely kapsy na poloměrech A/B/C = 16 / 50 / 115.5 mm.
+
+Pro V5 jsem zadal pouze dvě lehké úpravy:
+1. Posunout magnetové kapsy A/B/C více do středu jejich horních radiálních šířek.
+2. Podepřít část corner_cover přesahující mimo základnu; jeho spodní hrana měla být ve stejné úrovni jako spodek base.
+
+Skutečná V5:
+- Magnetové poloměry přesně 19.875 / 60.000 / 100.125 mm.
+- Výpočet: R_A/2, (R_B_INNER+R_B_OUTER)/2 a (R_C_INNER+R_C_OUTER)/2.
+- Počty, průměry, hloubky a úhlové fáze kapes se neměnily.
+- Každý kryt získal podél dvou vnějších rovných hran 10mm široký spodní podpěrný lem.
+- Lem sahá z=0–4 mm; spodní plocha je tedy v úrovni spodku základny.
+- V první čtvrtině leží přímé pásy lemu v x=130–140 mm nebo y=130–140 mm.
+- Od původního boku základny na x/y=124 mm zbývá k lemu 6 mm mezery.
+- Výška krytu od jeho nového spodku je 12.9 mm.
+- Drážka pro C, piny a tehdejší šroubové otvory se při V5 neměnily.
+
+V5 upravila ring_A, ring_B, ring_C a corner_cover. Base, idler_small, idler_large a center_retainer měly STEP i STL přímo zachované z V4 po bajtech. Celá sestava se pochopitelně musela nově vyexportovat.
+
+16. V6 – ROHOVÉ VÝKUSY A PŘESUN ŠROUBŮ
+
+V další zprávě jsem označil na screenshotu červené rohové výkusy základny a modré přibližné pozice přesunutých šroubů. Napsal jsem, že výkus zasahuje přibližně do poloviny stávajícího otvoru pro šroub. Zadání bylo změnit pouze base a corner_cover; ostatní díly nechat.
+
+Skutečná V6 vyšla z V5:
+- Čtyři pravoúhlé výkusy v základně, nominálně 28×28 mm od teoretických rohů čtverce 248×248 mm.
+- V první čtvrtině je výkus x=96–124 mm, y=96–124 mm.
+- Prochází celou 4mm deskou.
+- Nahradil v dané oblasti původní šikmé seříznutí rohu o 20 mm.
+- Původní otvor jednoho rohového šroubu byl ve V4/V5 v bodě (108,108) mm a jeho třech otočených kopiích.
+- Ve V6 jsou dva šrouby na každý kryt: (110,70) a (70,110) mm v první čtvrtině.
+- Ostatní polohy vzniknou otočením o 90°, 180° a 270° kolem středu základny.
+- Celkem osm otvorů pro rohové šrouby, nikoli čtyři.
+- Odpovídající dva otvory se přesunuly i v corner_cover; jeho starý otvor (108,108) se vyplnil.
+- Všech 12 polohovacích pinů zůstalo na původních místech.
+
+Detaily rohového upevnění:
+- Průchozí otvory Ø3.4 mm.
+- Kapsy matic M3 zespodu základny: 5.8 mm přes plochy, hloubka 2.6 mm.
+- Otvory pro hlavy v krytu: Ø6.2 mm, hloubka 2.9 mm.
+- Šrouby M3×10 s čočkovou hlavou ISO 7380-1.
+- Běžná matice M3: přibližně 5.5 mm přes plochy, tloušťka 2.4 mm.
+- Nevyměňuj bez ověření hlavu za vysokou válcovou nebo matici za pojistnou, které se do stejných kapes nemusejí vejít.
+
+V6 upravila jen base a corner_cover. STEP/STL ring_A, ring_B, ring_C, idler_small, idler_large a center_retainer byly převzaty přímo z V5, celkem 12 souborů shodných po bajtech.
+
+Pozor na orientaci šestihranných kapes: původní generátor dává všem kapsám matic základny stejnou globální orientaci. Referenční matice v sestavě tomu odpovídají. Nestačí bezmyšlenkovitě otáčet celý komplet matice o 90° spolu s každou čtvrtinou; šestihran nemá 90° rotační symetrii.
+
+17. POSLEDNÍ ÚPRAVA: SAMOSTATNÁ ZAOBLENÁ ZÁKLADNA PRO V6
+
+Po V6 jsem nahlásil problém v Bambu Studiu: i s vystřiženým rohem díl podle kontroly obálky zasahuje do no-go zóny. Navrhl jsem výrazně zakulatit rohy podle dalšího screenshotu.
+
+Výslovně jsem omezil zadání:
+- Vzít base z V6.
+- Měnit pouze vnější obrys base.
+- Ostatní díly už jsou vytištěné a nesmějí se upravit.
+- Zachovat osy, otvory, piny, vedení a všechna rozhraní kvůli kompatibilitě.
+
+Vznikl samostatný balíček Mesto_zitrka_V6_base_zaoblena.zip.
+
+Nejde o kompletní V7. Poslední známý složený stav tohoto vlákna je:
+  Kompletní V6 + náhrada jediného dílu base ze samostatného balíčku zaoblené základny.
+
+Skutečný konečný obrys zaoblené základny:
+- Průnik původního čtverce 248×248 mm s kruhem R136.5 mm kolem středu převodovky.
+- Téměř kruhový obrys se čtyřmi krátkými přímými boky.
+- R136.5 je poloměr od společného středu, nikoli poloměr filletu každého rohu.
+- Není to jednoduchá kruhová základna Ø273 mm; ta by se na tiskovou plochu nevešla. Kruh je omezen původním čtvercem.
+- Není to hotová varianta s rohovým filletovým R80. Konečný export a report patří obrysu R136.5 omezenému čtvercem.
+- Původní pravoúhlé výkusy jsou nahrazeny souvislým konvexním obrysem. Malé části bývalých výkusů se tím vyplní.
+- Oblouky se s původními přímými boky spojují s malou změnou tečny; nejde o čtyři přesně tečné rohové filletové oblouky.
+- Všechny změny materiálu jsou v obvodové oblasti mimo R124 mm a ve výšce z=0–4 mm.
+- Uvnitř R124 mm a nad z=4 mm je geometrie shodná s původním STEPem V6.
+- U všech 12 pinů bylo ověřeno i nezměněné okolí o poloměru 3.6 mm.
+- U všech osmi M3 úchytů bylo zachováno okolí zahrnující kapsu matice a minimálně 2.4 mm materiálu.
+- Konzervativní nejmenší radiální stěna u kapsy matice vůči novému oblouku vyšla přibližně 2.767 mm.
+- Výsledný rozměr dílu zůstává 248×248×9.65 mm včetně os.
+
+Při této poslední úpravě nebyly vyexportovány žádné další tisknutelné díly a nevznikla nová kompletní sestava STEP s už nahrazenou základnou. Kompletní STEP ve V6 stále obsahuje původní V6 base s výkusy. Pro sestavu se zaoblenou základnou se musí base nahradit, ne přidat jako druhá základna.
+
+Přetiskovat se má pouze nová base 1×. Kryty, prstence, mezikola a středová podložka zůstávají z V6. Nesmí se vrátit kryty V5 se starým jediným otvorem na čtvrtinu, protože by neseděly na rohové upevnění V6.
+
+18. BAMBU STUDIO: CO VÍME A CO POTVRZENO NENÍ
+
+Při řešení no-go zóny byl kontrolován veřejný zdrojový kód Bambu Studia. V příslušné kontrole se používá konvexní obálka půdorysu, která může překlenout konkávní výkusy. Proto původní lokální výkus nemusí odstranit kolizi obálky se zakázanou zónou.
+
+Rozlišuj:
+- Osově orientovaný obdélníkový bounding box: stále 248×248 mm.
+- Konvexní vnější obálku půdorysu: po zaoblení podstatně menší v rozích.
+- Skutečný obrys materiálu.
+
+Zaoblení nemůže samo zmenšit čtvercový rozměrový box, pokud zůstává maximální šířka a délka 248 mm. Pokud konkrétní verze/profil sliceru opravdu odmítá obdélníkový box, je třeba ověřit přesnou kontrolu; neslibuj, že libovolné zaoblení vždy problém vyřeší.
+
+U zaoblené základny byly provedeny geometrické příklady:
+- Vycentrovaná základna na ploše 250×250 a 256×256 mm.
+- Předpokládaná rohová zakázaná zóna 18×28 mm a alternativně 28×28 mm.
+- V těchto čtyřech příkladech nový STL půdorys/konvexní obálka nezasahovaly do zóny.
+- Pro 250mm plochu a zónu 28×28 mm zbývala jen asi 0.68 mm geometrická rezerva; to není univerzální potvrzení reálného tisku.
+
+Přesný model mojí tiskárny a skutečný profil nebyly v tomto vlákně potvrzené. Ve výběru jsem uvedl „Jiný model“, ale konkrétní název nedoplnil. Neodvozuj tedy automaticky A1, P1, X1 ani jiný model.
+
+Není zde potvrzeno:
+- Že poslední zaoblená základna už byla fyzicky vytištěna.
+- Že ji konkrétní uživatelův profil Bambu Studia přijal bez chyby.
+- Že byla otestována v uživatelově běžící instalaci sliceru.
+
+Při dalším řešení sliceru bude potřeba skutečný model tiskárny, nastavený profil, přesná chyba a podle potřeby projekt 3MF nebo rozměry zakázané zóny. Dosavadní geometrické příklady nezaměňuj za tyto chybějící údaje.
+
+19. AKTUÁLNÍ KUSOVNÍK A MONTÁŽ
+
+Od V4 je osm unikátních plastových tisknutelných dílů:
+  base:             1×.
+  ring_A:           1×.
+  ring_B:           1×.
+  ring_C:           1×.
+  idler_small:      6×.
+  idler_large:      6×.
+  center_retainer:  1×.
+  corner_cover:     4×.
+
+Celkem 21 plastových výtisků. Pro aktuální složený stav se použije pouze nová zaoblená base, ostatní soubory z V6.
+
+Nakupovaný materiál pro V6:
+- 24 magnetů Ø6×2 mm.
+- 8 šroubů M3×10 ISO 7380-1 pro rám.
+- 1 šroub M3×8 DIN 7991 pro středovou zajišťovací podložku.
+- 9 běžných matic M3: osm v základně, jedna v A.
+- Lepidlo na magnety podle potřeby.
+
+Před V6 byly pro rám čtyři šrouby a celkem pět matic včetně středu. Nemíchej starý a nový kusovník.
+
+Současné montážní pořadí:
+1. Očistit výtisky a zkusit volné mezikolo na ose.
+2. Vložit osm matic do spodních kapes základny a jednu do A.
+3. Nasadit šest malých a šest velkých mezikol.
+4. Nejprve nasadit B na vedení R50 a do záběrů.
+5. Nasadit C na vedení R115 tak, aby jeho lem překryl vnější pás B.
+6. Nasadit A na vedení R14 a středový otvor tak, aby překryl vnitřní pás B.
+7. Nasadit čtyři kryty na piny, překrýt jimi spodní lem C a lehce připevnit dvěma M3×10 každý kryt.
+8. Zespodu zajistit A podložkou a M3×8 do matice v A. Podložka nesmí sevřít základnu.
+9. Ručně ověřit obousměrný chod a opatrně zajištění proti vypadnutí.
+10. Magnety lepit až po ověření chodu; nepřeklenout mapou spáry mezi různými pohyblivými díly.
+
+Původní pořadí A→B→C z V1–V3 už kvůli novým překrývacím lemům nelze bezmyšlenkovitě použít. B nelze nasadit shora pod předem osazený lem A.
+
+20. TISKOVÉ ORIENTACE A SOUŘADNICE
+
+STL soubory jednotlivých dílů jsou připravené v tiskové orientaci:
+- Base osami nahoru, spodní plochou na podložce.
+- Mezikola osou kolmo na podložku.
+- A/B/C pohledovou stranou dolů, ozubením nahoru.
+- Rohové kryty rovněž horní pohledovou stranou dolů.
+- Center_retainer v připravené tiskové poloze.
+
+STEP a STL stejného dílu nemusejí mít stejnou orientaci. Přirozená konstrukční poloha A/B/C je jiná než tisková. V sestavě se jejich lokální ozubené části umísťují do z=4.4 mm. U A navíc náboj zasahuje pod lokální z=0. Kryt se v CAD vztahuje ke středu města, není lokálně centrovaný do svého vlastního obdélníku.
+
+Při porovnávání nebo sestavování z STL proto nejprve správně odstraň tiskový flip a posun. Jinak můžeš dostat falešné kolize, nesouosé otvory nebo obrácené díly.
+
+Orientace STL může z konstrukční souřadnice přesunout kryt do záporného Y; to samo neznamená chybný model. Při tisku ho slicer obvykle přeloží na podložku.
+
+Zachovej měřítko 100 %. Zmenšení celého STL kvůli podložce současně mění ozubení, vůle a polohy již vytištěných protikusů. To není přípustná náhrada parametrické konstrukční úpravy.
+
+Dosavadní doporučení:
+- Tryska přibližně 0.4 mm, vrstva 0.20 mm.
+- PLA/PETG, čtyři perimetry, pět horních a spodních vrstev, 20–30 % výplně.
+- Podpěry nejsou u výchozích orientací zamýšlené; ověřit konkrétní náhled mostů a kapes ve sliceru.
+- Zkontrolovat otřepy a kompenzaci rozšířené první vrstvy.
+- U základny 248 mm na 250mm ploše zbývá jen 1 mm na stranu v rozměrovém boxu. Vnější brim, skirt nebo purge line může tuto rezervu spotřebovat.
+- Celek 280×280 mm se netiskne v jednom kuse, jeho čtyři rohy se tisknou samostatně.
+
+21. TECHNOLOGIE, PARAMETRIZACE A EXPORTY
+
+Primární pracovní forma je Python/CadQuery, nikoli ruční editace STL. Pro konstrukční úpravy preferuj zdrojový model a STEP. STL je tiskový výstup a zdroj pro nezávislou kontrolu sítě.
+
+Poslední úplný projekt používá mimo jiné:
+- cadquery==2.7.0.
+- Pillow==12.3.0.
+- numpy==2.3.5.
+- shapely==2.1.2.
+- trimesh==5.1.0.
+- networkx==3.5.
+- Zaznamenané prostředí generování: Python 3.12.14.
+
+Závislosti nejprve ověř v předaném requirements.txt a v dostupném prostředí. Není důvod je automaticky aktualizovat.
+
+Uživatelské parametry jsou na začátku zdroje, odvozené rozměry se počítají. Pozor na zděděný název BASE_RADIUS: od V4 znamená hodnotou 124 mm polovinu šířky čtvercové základny, nikoli pokyn vytvořit kruhovou základnu R124.
+
+Výstupní struktura úplné V6:
+- src/city_of_tomorrow.py.
+- src/build_v6_from_v5.py.
+- src/verify_frozen_gears.py.
+- src/verify_v5_v6_scope.py.
+- src/verify_assembly_sections.py.
+- src/render_previews.py.
+- src/render_v6_mount_detail.py.
+- src/package_project.py.
+- exports/: jednotlivé STEP/STL osmi unikátních dílů.
+- exports/complete_assembly.step.
+- exports/complete_assembly_reference.stl.
+- reports/, previews/, README.md, requirements.txt, SHA256SUMS.txt.
+
+Complete_assembly_reference.stl je kontrolní společná síť celé sestavy a netiskne se jako jeden kus. Je záměrně složená z více těl. Požadavek jediného propojeného objemu platí pro každý samostatný tisknutelný díl, ne pro celou rozložitelnou sestavu.
+
+Sestava V6 má 21 plastových instancí a 18 jednoduchých referenčních těles šroubů/matic. Kovové závity se netisknou a nejsou modelovány jako skutečné závitové plochy. Magnety nejsou v sestavě fyzická tělesa, reprezentují je kapsy.
+
+Samostatná zaoblená základna má jiný vstupní skript:
+- src/base_rounded.py: parametrický obrys.
+- src/v6_reference_model.py: původní kompletní zdroj V6, převzatý beze změny po bajtech jako pomocný modul.
+- src/build_and_verify.py: sestaví a vyexportuje pouze base.
+- src/render_preview.py.
+- src/package_base.py.
+- exports/base.step a exports/base.stl.
+
+Nespouštěj v tomto malém balíčku přímo v6_reference_model.py jako nový hlavní generátor. Je to původní V6 se starou základnou a dalšími částmi. Pro zaoblenou base se používá build_and_verify.py.
+
+Obdobně úplné spuštění city_of_tomorrow.py v kompletním V6 neaplikuje samostatnou zaoblenou základnu. Nesmíš omylem přepsat nejnovější base starším generováním s výkusy.
+
+22. JAKÉ KONTROLY SKUTEČNĚ EXISTUJÍ
+
+Model nebyl jen napsán jako návrh kódu. Existují vygenerované STEP/STL a reporty spuštěných kontrol. Níže jde o výsledky uložené v archivech, ne o tvrzení, že byly všechny testy nově spuštěny při tomto předání.
+
+Úplné modely kontrolují:
+- Převod, počty zubů a osové vzdálenosti.
+- Správnou fázi všech mezikol.
+- Kolize zubových profilů v kontrolních polohách.
+- Obálky mezikol a rotačně symetrických nosných částí.
+- Výškové vůle os, mezikol a horních desek.
+- Vedení, překrývací lemy a zajištění proti vypadnutí.
+- Velikost každého tisknutelného dílu.
+- Zpětné načtení exportovaných STEP, validitu BRep a jeden solid na samostatný díl.
+- STL watertight/manifold, konzistentní orientaci a jeden propojený objem.
+
+V1–V3 používaly 73 poloh během otáčky C. Od V4 se kontrola zpřesnila na 385 poloh: celá otáčka C a hustší vzorkování obou zubových period, po 64 vzorcích na kontaktní periodu. Pouhé velké pravidelné kroky mohou u ozubení opakovat stejnou relativní zubovou fázi a přehlédnout problém.
+
+Od V4 existuje také kontrola neměnnosti ozubení proti skutečně obnovené V3:
+- Chráněné parametry.
+- AST podpisy deseti funkcí generátoru.
+- Přesné podpisy souřadnic všech šesti generovaných profilů.
+
+Nezávislé horizontální řezy exportovanými STL sestavy zahrnují i obálky šroubů/matic a další otočené polohy horních dílů:
+- V4: 4409 párových testů průniku, maximum překrytí 0 mm².
+- V5: 4593 testů, maximum 0 mm².
+- V6: 7625 testů, maximum 0 mm².
+
+Počty hlavních kontrol v uložených reportech:
+- V1: 28, PASS.
+- V2: 32, PASS.
+- V3: 32, PASS.
+- V4: 41, PASS.
+- V5: 43, PASS.
+- V6: 44, PASS.
+
+Doplňkové porovnání V5 proti V4 kontrolovalo omezený rozsah změn magnetových kapes a podpěrných lemů krytu. Porovnání V6 proti V5 mělo 107 kontrol zahrnujících zdrojové invarianty, 12 nezměněných exportů a řezy povolenými oblastmi změn základny/krytu.
+
+Poslední samostatná zaoblená base má 47 kontrol, PASS. Při prvním finálním sestavení se rozhraní porovnávala se skutečným exportovaným STEPem V6, nejen s nově vytvořeným modelem:
+- Žádná nepovolená změna mimo obvodovou oblast.
+- Shoda vnitřní geometrie, vystouplých částí, okolí 12 pinů a osmi M3 úchytů.
+- Rozdíl chráněných porovnávaných oblastí byl 0 mm³.
+- Validní jeden solid STEP po opětovném načtení.
+- Uzavřené STL s jediným tělem.
+- Zachování celkového rozměru.
+- Samostatné příklady zakázaných zón, výslovně bez potvrzení konkrétní tiskárny.
+
+Rozlišuj vzorkovanou geometrickou kontrolu a fyzickou zkoušku. PASS neprokazuje plynulost chodu, tření, opotřebení, pevnost, odchylky konkrétní tiskárny ani bezkoliznost všech myslitelných tiskových tolerancí.
+
+Šest paralelních záběrů každého stupně je vůči výrobním odchylkám citlivější než původní trojice. Tuto skutečnost nelze opravit svévolnou změnou zubů bez mého zadání.
+
+23. ARCHIVY A SPRÁVNÁ VÝCHOZÍ KOMBINACE
+
+V tomto vlákně byly vytvořeny a uloženy tyto archivy:
+1. Mesto_zitrka_parametricky_model_v1.zip.
+2. Mesto_zitrka_parametricky_model_v2.zip.
+3. Mesto_zitrka_parametricky_model_v3.zip.
+4. Mesto_zitrka_parametricky_model_v4.zip.
+5. Mesto_zitrka_parametricky_model_v5.zip.
+6. Mesto_zitrka_parametricky_model_v6.zip.
+7. Mesto_zitrka_V6_base_zaoblena.zip.
+
+Pro pokračování z posledního stavu tohoto vlákna jsou zásadní soubory 6 a 7. Starší verze jsou historie a reference. Není třeba všechny staré verze znovu vyrábět nebo přetiskovat.
+
+Kontrolní SHA-256 klíčových archivů:
+- V3: bd756fd0c59cc989f9dd19e4e586e83b09f9b6b1cb51acf3df0a67067c82719e.
+- Kompletní V6: af86dedec35abc3b3d8bc4af49994f7d83d66bee839d3a7f8f677ddcdefb122d.
+- Samostatná zaoblená base pro V6: e53e966afc5fb0cdf1d839f1afa941fcdf8a153c69025c82df8c1f78eb11b1f5.
+
+Tyto podpisy identifikují konkrétní historické ZIPy. Nepoužívej je jako důvod odmítat novější autorizovanou verzi v repozitáři; nejprve zjisti její původ a rozdíly.
+
+V různých zprávách byly přiložené papírové náčrty a screenshoty: Image (2).jpg, 41F6271C-E4B1-4EED-B1C4-0ED6BED8952F.jpeg, image.png a obrazek.png. Některé staré zprávy obsahovaly technickou hlášku o neexistující lokální cestě. Taková hláška není důkaz, že obrázek byl později skutečně nedostupný, ani neopravňuje jeho obsah domýšlet. Pokud nákres potřebuješ, pracuj s předanou přílohou nebo si vyžádej chybějící konkrétní soubor.
+
+Claude automaticky nevidí soubory z ChatGPT, jeho uložené archivy ani dočasné pracovní cesty. Přístup k přílohám/repozitáři musíš skutečně ověřit. Historické cesty /workspace/scratch/... nejsou přenosné a staré pracovní složky mohly být automaticky odstraněny. Rozhodující jsou skutečně předané soubory a jejich obsah.
+
+V návazném projektovém chatu se řešilo i připojení GitHubu, ale tento text neobsahuje ověřenou URL repozitáře, větev, commit ani potvrzení, že už ho máš přístupný. Netvrď, že jsi repo četl, pokud jsi ho skutečně neotevřel. Pokud dostaneš novější repo, může obsahovat další vývoj mimo toto vlákno.
+
+24. CO JE UŽIVATELSKY POTVRZENO A CO ZŮSTÁVÁ OTEVŘENÉ
+
+Potvrzeno uživatelem:
+- Prototyp byl skutečně vytištěn.
+- Mezikola na čepech byla příliš těsná.
+- Bylo požadováno nové vedení, změny horních šířek a imbus 6 mm.
+- Bylo požadováno postupné zmenšování mezer z 5 na 2 a později 0.5 mm.
+- Bylo schváleno šest malých a šest velkých mezikol.
+- Byly určeny magnety 6×2 mm a dovoleny M3 šrouby s maticemi.
+- Byl schválen návrat na Ø6.0/6.5 mm při kompletním novém tisku od V4.
+- Byly schváleny drobné rozměrové ústupky ve prospěch funkčnosti.
+- Byla stanovena 250mm tisková plocha a 248mm rozměr základny.
+- Při poslední úpravě byly ostatní díly už vytištěné a jejich kompatibilita je závazná.
+- Byl nahlášen problém se zakázanou zónou Bambu Studia navzdory rohovým výkusům.
+
+Zatím není doloženo:
+- Přesný model tiskárny a konkrétní slicerový profil.
+- Úspěšný fyzický tisk a dlouhodobý chod poslední zaoblené varianty.
+- Úspěšné přijetí posledního STL konkrétní uživatelovou instalací Bambu Studia.
+- Kompletní nová sestava se zaoblenou základnou začleněnou do hlavního parametrického generátoru.
+- Novější vývoj v případném GitHub repozitáři.
+- Konkrétní motor nebo definitivní motorové rozhraní.
+- Zkouška pevnosti zajištění zatížené mapy vzhůru nohama.
+
+25. TVŮJ PRVNÍ KROK PO TOMTO PŘEDÁNÍ
+
+Zatím nic neměň. Proveď pouze převzetí:
+1. Uveď, které soubory nebo repozitář skutečně vidíš.
+2. Přečti README, zdroj a reporty předané aktuální verze.
+3. Potvrď, zda výchozí stav je kompletní V6 se samostatnou zaoblenou base, nebo už novější autorizovaná verze.
+4. Stručně popiš kinematiku, skladbu dílů a nejdůležitější rozhraní.
+5. Výslovně zaznamenej, že ozubení a kompatibilita s vytištěnými díly jsou chráněné.
+6. Napiš jen skutečně chybějící údaje důležité pro další konkrétní úkol. Neptej se znovu na zde jasně uvedené parametry.
+7. Vyčkej na moje další konkrétní zadání; nesestavuj svévolně V7 a nepřepisuj žádné existující exporty.
+
+Pokud ti klíčové soubory chybí, řekni přesně které. Není správné rekonstruovat celý mechanismus podle tohoto textu a takovou náhradu vydávat za původní ověřený model.
+
+Při budoucí skutečné úpravě udělej cílený zásah, relevantní ověření a konkrétní výstupy STEP/STL se zdrojem a reportem. Nový výsledek odliš od zachované referenční verze. Vždy napiš, co se změnilo, co bylo ověřeno, co se musí přetisknout a co je stále neověřené.
+
+Tohle je projekt s fyzickými protikusy a historií funkčních úprav. Nepotřebuji znovu teoretickou debatu od nuly; potřebuji pečlivě navázat na konkrétní vytvořený a částečně vytištěný model.

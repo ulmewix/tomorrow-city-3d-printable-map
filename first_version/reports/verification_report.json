@@ -1,0 +1,896 @@
+{
+  "model": "City of Tomorrow / Město zítřka V6",
+  "runtime": {
+    "python": "3.12.14",
+    "cadquery": "2.7.0",
+    "trimesh": "5.1.0"
+  },
+  "all_checks_passed": true,
+  "parameters": {
+    "module_mm": 1.25,
+    "pressure_angle_deg": 20.0,
+    "backlash_total_mm": 0.3,
+    "per_gear_tooth_thinning_mm": 0.15,
+    "gear_face_width_mm": 5.0,
+    "visible_radii_mm": {
+      "A": 39.75,
+      "B_inner": 40.25,
+      "B_outer": 79.75,
+      "C_inner": 80.25,
+      "C_outer": 120.0
+    },
+    "base_radius_mm": 124.0,
+    "base_side_mm": 248.0,
+    "base_corner_cut_mm": 20.0,
+    "base_corner_notch_mm": 28.0,
+    "frame_bolt_centers_first_quadrant_mm": [
+      [
+        110.0,
+        70.0
+      ],
+      [
+        70.0,
+        110.0
+      ]
+    ],
+    "frame_side_mm": 280.0,
+    "frame_skirt_width_mm": 10.0,
+    "base_thickness_mm": 4.0,
+    "top_plate_thickness_mm": 3.0,
+    "vertical_clearance_mm": 0.5,
+    "axle_diameter_mm": 6.0,
+    "idler_bore_diameter_mm": 6.5,
+    "guide_radii_mm": [
+      14.0,
+      50.0,
+      115.0
+    ],
+    "guide_tongue_width_mm": 1.2,
+    "guide_tongue_height_above_support_mm": 1.2,
+    "guide_groove_width_mm": 1.6,
+    "guide_groove_depth_mm": 1.5,
+    "top_hex_socket_af_mm": 6.3,
+    "top_hex_socket_depth_mm": 4.0,
+    "small_idler_count": 6,
+    "large_idler_count": 6,
+    "magnet_pockets": {
+      "nominal_mm": [
+        6.0,
+        2.0
+      ],
+      "pocket_mm": [
+        6.3,
+        2.1
+      ],
+      "counts": [
+        4,
+        8,
+        12
+      ],
+      "radii_mm": [
+        19.875,
+        60.0,
+        100.125
+      ],
+      "minimum_top_plate_roof_mm": 0.8999999999999999
+    },
+    "retention": {
+      "AB_overlap_mm": 1.5,
+      "BC_overlap_mm": 1.5,
+      "B_tongue_thickness_mm": 1.1,
+      "A_C_lip_thickness_mm": 1.6000000000000005,
+      "AB_BC_vertical_clearance_mm": 0.3,
+      "C_frame_overlap_mm": 1.5,
+      "C_frame_vertical_clearance_mm": 0.35,
+      "center_retainer_axial_clearance_mm": 0.3
+    }
+  },
+  "gear_dimensions": {
+    "A_external": {
+      "teeth": 36,
+      "pitch_radius": 22.5,
+      "base_radius": 21.14308396768294,
+      "tip_radius": 23.75,
+      "root_radius": 20.9375,
+      "tooth_thickness_pitch": 1.8134954084936208
+    },
+    "small_idler": {
+      "teeth": 18,
+      "pitch_radius": 11.25,
+      "base_radius": 10.57154198384147,
+      "tip_radius": 12.5,
+      "root_radius": 9.6875,
+      "tooth_thickness_pitch": 1.8134954084936208
+    },
+    "B_internal": {
+      "teeth": 72,
+      "pitch_radius": 45.0,
+      "base_radius": 42.28616793536588,
+      "tip_radius": 43.75,
+      "root_radius": 46.5625,
+      "tooth_thickness_pitch": 1.8134954084936208
+    },
+    "B_external": {
+      "teeth": 88,
+      "pitch_radius": 55.0,
+      "base_radius": 51.68309414322496,
+      "tip_radius": 56.25,
+      "root_radius": 53.4375,
+      "tooth_thickness_pitch": 1.8134954084936208
+    },
+    "large_idler": {
+      "teeth": 44,
+      "pitch_radius": 27.5,
+      "base_radius": 25.84154707161248,
+      "tip_radius": 28.75,
+      "root_radius": 25.9375,
+      "tooth_thickness_pitch": 1.8134954084936208
+    },
+    "C_internal": {
+      "teeth": 176,
+      "pitch_radius": 110.0,
+      "base_radius": 103.36618828644993,
+      "tip_radius": 108.75,
+      "root_radius": 111.5625,
+      "tooth_thickness_pitch": 1.8134954084936208
+    }
+  },
+  "center_distances_mm": {
+    "A_to_small_idler": 33.75,
+    "small_idler_to_B_internal": 33.75,
+    "B_to_large_idler": 82.5,
+    "large_idler_to_C_internal": 82.5
+  },
+  "part_geometry": {
+    "base": {
+      "valid": true,
+      "solid_count": 1,
+      "bbox_mm": {
+        "x": 248.0,
+        "y": 248.0,
+        "z": 9.6500001,
+        "xmin": -124.0,
+        "ymin": -124.0,
+        "zmin": 0.0
+      },
+      "volume_mm3": 237569.52519343843
+    },
+    "ring_A": {
+      "valid": true,
+      "solid_count": 1,
+      "bbox_mm": {
+        "x": 79.5000002,
+        "y": 79.5000002,
+        "z": 10.700000100000192,
+        "xmin": -39.7500001,
+        "ymin": -39.7500001,
+        "zmin": -2.2
+      },
+      "volume_mm3": 21983.093143543076
+    },
+    "ring_B": {
+      "valid": true,
+      "solid_count": 1,
+      "bbox_mm": {
+        "x": 163.5,
+        "y": 163.5,
+        "z": 8.5,
+        "xmin": -81.75,
+        "ymin": -81.75,
+        "zmin": 0.0
+      },
+      "volume_mm3": 61177.72973094322
+    },
+    "ring_C": {
+      "valid": true,
+      "solid_count": 1,
+      "bbox_mm": {
+        "x": 244.0,
+        "y": 244.0,
+        "z": 8.5,
+        "xmin": -122.0,
+        "ymin": -122.0,
+        "zmin": 0.0
+      },
+      "volume_mm3": 111455.68494505895
+    },
+    "idler_small": {
+      "valid": true,
+      "solid_count": 1,
+      "bbox_mm": {
+        "x": 25.000000000000227,
+        "y": 24.72994714652266,
+        "z": 5.0000001,
+        "xmin": -12.5,
+        "ymin": -12.364973573260562,
+        "zmin": -1e-07
+      },
+      "volume_mm3": 1727.2077850124795
+    },
+    "idler_large": {
+      "valid": true,
+      "solid_count": 1,
+      "bbox_mm": {
+        "x": 57.50000000000047,
+        "y": 57.50000000000047,
+        "z": 5.0000001,
+        "xmin": -28.75,
+        "ymin": -28.75,
+        "zmin": -1e-07
+      },
+      "volume_mm3": 11527.392281487768
+    },
+    "center_retainer": {
+      "valid": true,
+      "solid_count": 1,
+      "bbox_mm": {
+        "x": 16.0,
+        "y": 16.0,
+        "z": 2.200000100000097,
+        "xmin": -8.0,
+        "ymin": -8.0,
+        "zmin": -1.0000009658940314e-07
+      },
+      "volume_mm3": 407.4230889940927
+    },
+    "corner_cover": {
+      "valid": true,
+      "solid_count": 1,
+      "bbox_mm": {
+        "x": 139.80000000000007,
+        "y": 139.8,
+        "z": 12.9,
+        "xmin": 0.19999999999992854,
+        "ymin": 0.19999999999998863,
+        "zmin": 0.0
+      },
+      "volume_mm3": 82425.13210682714
+    }
+  },
+  "stl_meshes": {
+    "base": {
+      "watertight": true,
+      "winding_consistent": true,
+      "body_count": 1,
+      "connected_components": 1,
+      "faces": 55888,
+      "vertices": 27928,
+      "volume_mm3": 237568.20330592574,
+      "file_bytes": 2794484
+    },
+    "ring_A": {
+      "watertight": true,
+      "winding_consistent": true,
+      "body_count": 1,
+      "connected_components": 1,
+      "faces": 10756,
+      "vertices": 5378,
+      "volume_mm3": 21979.286644092208,
+      "file_bytes": 537884
+    },
+    "ring_B": {
+      "watertight": true,
+      "winding_consistent": true,
+      "body_count": 1,
+      "connected_components": 1,
+      "faces": 25472,
+      "vertices": 12736,
+      "volume_mm3": 61165.596163233575,
+      "file_bytes": 1273684
+    },
+    "ring_C": {
+      "watertight": true,
+      "winding_consistent": true,
+      "body_count": 1,
+      "connected_components": 1,
+      "faces": 28904,
+      "vertices": 14452,
+      "volume_mm3": 111376.0571362037,
+      "file_bytes": 1445284
+    },
+    "idler_small": {
+      "watertight": true,
+      "winding_consistent": true,
+      "body_count": 1,
+      "connected_components": 1,
+      "faces": 3136,
+      "vertices": 1568,
+      "volume_mm3": 1727.2597654074355,
+      "file_bytes": 156884
+    },
+    "idler_large": {
+      "watertight": true,
+      "winding_consistent": true,
+      "body_count": 1,
+      "connected_components": 1,
+      "faces": 5488,
+      "vertices": 2744,
+      "volume_mm3": 11527.444159812343,
+      "file_bytes": 274484
+    },
+    "center_retainer": {
+      "watertight": true,
+      "winding_consistent": true,
+      "body_count": 1,
+      "connected_components": 1,
+      "faces": 2212,
+      "vertices": 1106,
+      "volume_mm3": 407.33201219861695,
+      "file_bytes": 110684
+    },
+    "corner_cover": {
+      "watertight": true,
+      "winding_consistent": true,
+      "body_count": 1,
+      "connected_components": 1,
+      "faces": 6830,
+      "vertices": 3413,
+      "volume_mm3": 82445.82915206577,
+      "file_bytes": 341584
+    }
+  },
+  "checks": [
+    {
+      "name": "kinematic_ratio",
+      "passed": true,
+      "details": "A:B:C normalized to C",
+      "value": [
+        4.0,
+        -2.0,
+        1.0
+      ]
+    },
+    {
+      "name": "one_turn_of_C",
+      "passed": true,
+      "details": "C=+360 deg -> B=-720 deg -> A=+1440 deg",
+      "value": {
+        "A_deg": 1440.0,
+        "B_deg": -720.0,
+        "C_deg": 360.0
+      }
+    },
+    {
+      "name": "center_distances",
+      "passed": true,
+      "details": "Nominal pitch-circle distances",
+      "value": {
+        "A_to_small_idler": 33.75,
+        "small_idler_to_B_internal": 33.75,
+        "B_to_large_idler": 82.5,
+        "large_idler_to_C_internal": 82.5
+      }
+    },
+    {
+      "name": "six_idler_phase_compatibility",
+      "passed": true,
+      "details": "(sun teeth + ring teeth) / 6 must be an integer",
+      "value": {
+        "stage_AB": 18.0,
+        "stage_BC": 44.0
+      }
+    },
+    {
+      "name": "explicit_tooth_phase",
+      "passed": true,
+      "details": "Maximum modulo-2pi residual of all 24 mesh phase equations",
+      "value": 8.928943354902097e-14
+    },
+    {
+      "name": "static_mesh_clearance",
+      "passed": true,
+      "details": "Minimum normal material gap at the four unique zero-phase contacts",
+      "value": {
+        "A_small": 0.14229635180524192,
+        "Binner_small": 0.14048364531528443,
+        "Bouter_large": 0.14118210742691717,
+        "Cinner_large": 0.14081121906911145
+      }
+    },
+    {
+      "name": "dynamic_gear_collision",
+      "passed": true,
+      "details": "Maximum material overlap during sampled C=0..360 deg (none)",
+      "value": {
+        "max_overlap_area_mm2": 0.0,
+        "samples": 385,
+        "fine_samples_per_contact_period": 64
+      }
+    },
+    {
+      "name": "rotating_connector_clearances",
+      "passed": true,
+      "details": "Minimum radial clearance of axisymmetric rotating connectors",
+      "value": {
+        "A_cap_to_small_idlers": 0.75,
+        "B_cap_to_small_idlers": 0.6000000000000014,
+        "B_cap_to_large_idlers": 0.6000000000000014,
+        "C_collar_to_large_idlers": 0.75
+      }
+    },
+    {
+      "name": "vertical_idler_clearance",
+      "passed": true,
+      "details": "Top plate underside above idler top",
+      "value": 0.5
+    },
+    {
+      "name": "axle_to_top_clearance",
+      "passed": true,
+      "details": "Axle tip below the underside of top plates",
+      "value": 0.25
+    },
+    {
+      "name": "v4_map_surface_boundaries",
+      "passed": true,
+      "details": "Nominal R40/R80/R120 boundaries with symmetric 0.5 mm radial gaps",
+      "value": {
+        "A": 39.75,
+        "B": 39.5,
+        "C": 39.75
+      }
+    },
+    {
+      "name": "visible_gaps",
+      "passed": true,
+      "details": "Both visible radial gaps equal the requested value",
+      "value": {
+        "A_to_B": 0.5,
+        "B_to_C": 0.5
+      }
+    },
+    {
+      "name": "circular_guide_clearance",
+      "passed": true,
+      "details": "Clearance between each base tongue and its matching underside groove",
+      "value": {
+        "radial_each_side": 0.20000000000000007,
+        "vertical": 0.30000000000000004
+      }
+    },
+    {
+      "name": "circular_guide_safe_zones",
+      "passed": true,
+      "details": "All three circular guides lie outside the fixed-idler swept envelopes",
+      "value": {
+        "A_inner_material": true,
+        "B_between_idlers": true,
+        "C_outside_large_idlers": true
+      }
+    },
+    {
+      "name": "top_hex_socket",
+      "passed": true,
+      "details": "Top socket for 6 mm Allen key clear of the M3 screw tip",
+      "value": {
+        "across_flats_mm": 6.3,
+        "depth_mm": 4.0,
+        "screw_tip_clearance_mm": 0.9000000000000004
+      }
+    },
+    {
+      "name": "worst_case_adjacent_top_gap",
+      "passed": true,
+      "details": "Two adjacent parts at opposite limits of their nominal radial guidance",
+      "value": {
+        "nominal_gap_mm": 0.5,
+        "relative_excursion_mm": 0.40000000000000013,
+        "remaining_gap_mm": 0.09999999999999987
+      }
+    },
+    {
+      "name": "v1_axles_and_bores",
+      "passed": true,
+      "details": "Explicitly requested V1 pin/bore dimensions; all idlers newly printed",
+      "value": {
+        "axle_diameter_mm": 6.0,
+        "bore_diameter_mm": 6.5
+      }
+    },
+    {
+      "name": "idler_quantity_and_separation",
+      "passed": true,
+      "details": "Six small plus six large fixed-axis idlers; non-meshing idlers cannot touch",
+      "value": {
+        "small_count": 6,
+        "large_count": 6,
+        "small_tip_envelope_gap_mm": 8.75,
+        "large_tip_envelope_gap_mm": 25.0,
+        "cross_stage_tip_envelope_gap_mm": 7.5
+      }
+    },
+    {
+      "name": "mechanical_upside_down_capture",
+      "passed": true,
+      "details": "Positive geometric capture chain A/C -> B and fixed corners -> C; not a strength test",
+      "value": {
+        "AB_overlap_mm": 1.5,
+        "BC_overlap_mm": 1.5,
+        "B_tongue_thickness_mm": 1.1,
+        "A_C_lip_thickness_mm": 1.6000000000000005,
+        "AB_BC_vertical_clearance_mm": 0.3,
+        "C_frame_overlap_mm": 1.5,
+        "C_frame_vertical_clearance_mm": 0.35,
+        "center_retainer_axial_clearance_mm": 0.3
+      }
+    },
+    {
+      "name": "magnet_pockets",
+      "passed": true,
+      "details": "24 blind glue pockets for 6x2 mm magnets; no cuts into the involute teeth",
+      "value": {
+        "nominal_mm": [
+          6.0,
+          2.0
+        ],
+        "pocket_mm": [
+          6.3,
+          2.1
+        ],
+        "counts": [
+          4,
+          8,
+          12
+        ],
+        "radii_mm": [
+          19.875,
+          60.0,
+          100.125
+        ],
+        "minimum_top_plate_roof_mm": 0.8999999999999999
+      }
+    },
+    {
+      "name": "v5_centred_magnet_pockets",
+      "passed": true,
+      "details": "Pockets centred in radial map widths",
+      "value": [
+        19.875,
+        60.0,
+        100.125
+      ]
+    },
+    {
+      "name": "v5_outer_skirt_to_base_clearance",
+      "passed": true,
+      "details": "10 mm outer support strip reaches z=0, with clearance outside the base",
+      "value": {
+        "width_mm": 10.0,
+        "side_gap_to_base_mm": 6.0
+      }
+    },
+    {
+      "name": "frame_and_mounts",
+      "passed": true,
+      "details": "Four identical corner prints, 12 locating pins, eight M3 bolts, 36 angular marks",
+      "value": {
+        "frame_side_mm": 280.0,
+        "pins_per_corner": 3,
+        "bolts_per_corner": 2,
+        "internal_ticks_per_corner": 8,
+        "shared_boundary_directions": 4,
+        "unique_directions": 36
+      }
+    },
+    {
+      "name": "v6_notches_and_relocated_mounts",
+      "passed": true,
+      "details": "Corner cutouts and eight matching M3 mounts preserve guides and locating pins",
+      "value": {
+        "notch_square_mm": 28.0,
+        "notch_inner_xy_mm": 96.0,
+        "first_quadrant_bolt_centers_mm": [
+          [
+            110.0,
+            70.0
+          ],
+          [
+            70.0,
+            110.0
+          ]
+        ],
+        "notch_to_guide_margin_mm": 19.26450198781714,
+        "nut_to_base_edge_wall_mm": 10.651368438700171,
+        "pin_to_notch_wall_mm": 5.764501987817126,
+        "pin_to_nut_wall_mm": 22.816148400078095,
+        "head_to_cover_inner_wall_mm": 4.88404810405296
+      }
+    },
+    {
+      "name": "support_free_print_bridges",
+      "passed": true,
+      "details": "Maximum radial onset overhang with A/B/C printed smooth-face-down",
+      "value": {
+        "A_radial": 3.25,
+        "B_inner_radial": 3.1000000000000014,
+        "B_outer_radial": 3.1000000000000014,
+        "C_inner_radial": 3.25
+      }
+    },
+    {
+      "name": "occ_valid_base",
+      "passed": true,
+      "details": "Re-imported STEP: OpenCascade validity and connected solid count",
+      "value": {
+        "valid": true,
+        "solid_count": 1,
+        "bbox_mm": {
+          "x": 248.0,
+          "y": 248.0,
+          "z": 9.6500001,
+          "xmin": -124.0,
+          "ymin": -124.0,
+          "zmin": 0.0
+        },
+        "volume_mm3": 237569.52519343843
+      }
+    },
+    {
+      "name": "occ_valid_ring_A",
+      "passed": true,
+      "details": "Re-imported STEP: OpenCascade validity and connected solid count",
+      "value": {
+        "valid": true,
+        "solid_count": 1,
+        "bbox_mm": {
+          "x": 79.5000002,
+          "y": 79.5000002,
+          "z": 10.700000100000192,
+          "xmin": -39.7500001,
+          "ymin": -39.7500001,
+          "zmin": -2.2
+        },
+        "volume_mm3": 21983.093143543076
+      }
+    },
+    {
+      "name": "occ_valid_ring_B",
+      "passed": true,
+      "details": "Re-imported STEP: OpenCascade validity and connected solid count",
+      "value": {
+        "valid": true,
+        "solid_count": 1,
+        "bbox_mm": {
+          "x": 163.5,
+          "y": 163.5,
+          "z": 8.5,
+          "xmin": -81.75,
+          "ymin": -81.75,
+          "zmin": 0.0
+        },
+        "volume_mm3": 61177.72973094322
+      }
+    },
+    {
+      "name": "occ_valid_ring_C",
+      "passed": true,
+      "details": "Re-imported STEP: OpenCascade validity and connected solid count",
+      "value": {
+        "valid": true,
+        "solid_count": 1,
+        "bbox_mm": {
+          "x": 244.0,
+          "y": 244.0,
+          "z": 8.5,
+          "xmin": -122.0,
+          "ymin": -122.0,
+          "zmin": 0.0
+        },
+        "volume_mm3": 111455.68494505895
+      }
+    },
+    {
+      "name": "occ_valid_idler_small",
+      "passed": true,
+      "details": "Re-imported STEP: OpenCascade validity and connected solid count",
+      "value": {
+        "valid": true,
+        "solid_count": 1,
+        "bbox_mm": {
+          "x": 25.000000000000227,
+          "y": 24.72994714652266,
+          "z": 5.0000001,
+          "xmin": -12.5,
+          "ymin": -12.364973573260562,
+          "zmin": -1e-07
+        },
+        "volume_mm3": 1727.2077850124795
+      }
+    },
+    {
+      "name": "occ_valid_idler_large",
+      "passed": true,
+      "details": "Re-imported STEP: OpenCascade validity and connected solid count",
+      "value": {
+        "valid": true,
+        "solid_count": 1,
+        "bbox_mm": {
+          "x": 57.50000000000047,
+          "y": 57.50000000000047,
+          "z": 5.0000001,
+          "xmin": -28.75,
+          "ymin": -28.75,
+          "zmin": -1e-07
+        },
+        "volume_mm3": 11527.392281487768
+      }
+    },
+    {
+      "name": "occ_valid_center_retainer",
+      "passed": true,
+      "details": "Re-imported STEP: OpenCascade validity and connected solid count",
+      "value": {
+        "valid": true,
+        "solid_count": 1,
+        "bbox_mm": {
+          "x": 16.0,
+          "y": 16.0,
+          "z": 2.200000100000097,
+          "xmin": -8.0,
+          "ymin": -8.0,
+          "zmin": -1.0000009658940314e-07
+        },
+        "volume_mm3": 407.4230889940927
+      }
+    },
+    {
+      "name": "occ_valid_corner_cover",
+      "passed": true,
+      "details": "Re-imported STEP: OpenCascade validity and connected solid count",
+      "value": {
+        "valid": true,
+        "solid_count": 1,
+        "bbox_mm": {
+          "x": 139.80000000000007,
+          "y": 139.8,
+          "z": 12.9,
+          "xmin": 0.19999999999992854,
+          "ymin": 0.19999999999998863,
+          "zmin": 0.0
+        },
+        "volume_mm3": 82425.13210682714
+      }
+    },
+    {
+      "name": "base_bounding_box",
+      "passed": true,
+      "details": "Required footprint 248 x 248 mm; 1 mm reserve per side on 250 mm bed",
+      "value": {
+        "x_mm": 248.0,
+        "y_mm": 248.0
+      }
+    },
+    {
+      "name": "assembly_height",
+      "passed": true,
+      "details": "Assembled height including flush underside retainer",
+      "value": 12.9
+    },
+    {
+      "name": "stl_manifold_base",
+      "passed": true,
+      "details": "Watertight, consistently wound, single connected printable STL",
+      "value": {
+        "watertight": true,
+        "winding_consistent": true,
+        "body_count": 1,
+        "connected_components": 1,
+        "faces": 55888,
+        "vertices": 27928,
+        "volume_mm3": 237568.20330592574,
+        "file_bytes": 2794484
+      }
+    },
+    {
+      "name": "stl_manifold_ring_A",
+      "passed": true,
+      "details": "Watertight, consistently wound, single connected printable STL",
+      "value": {
+        "watertight": true,
+        "winding_consistent": true,
+        "body_count": 1,
+        "connected_components": 1,
+        "faces": 10756,
+        "vertices": 5378,
+        "volume_mm3": 21979.286644092208,
+        "file_bytes": 537884
+      }
+    },
+    {
+      "name": "stl_manifold_ring_B",
+      "passed": true,
+      "details": "Watertight, consistently wound, single connected printable STL",
+      "value": {
+        "watertight": true,
+        "winding_consistent": true,
+        "body_count": 1,
+        "connected_components": 1,
+        "faces": 25472,
+        "vertices": 12736,
+        "volume_mm3": 61165.596163233575,
+        "file_bytes": 1273684
+      }
+    },
+    {
+      "name": "stl_manifold_ring_C",
+      "passed": true,
+      "details": "Watertight, consistently wound, single connected printable STL",
+      "value": {
+        "watertight": true,
+        "winding_consistent": true,
+        "body_count": 1,
+        "connected_components": 1,
+        "faces": 28904,
+        "vertices": 14452,
+        "volume_mm3": 111376.0571362037,
+        "file_bytes": 1445284
+      }
+    },
+    {
+      "name": "stl_manifold_idler_small",
+      "passed": true,
+      "details": "Watertight, consistently wound, single connected printable STL",
+      "value": {
+        "watertight": true,
+        "winding_consistent": true,
+        "body_count": 1,
+        "connected_components": 1,
+        "faces": 3136,
+        "vertices": 1568,
+        "volume_mm3": 1727.2597654074355,
+        "file_bytes": 156884
+      }
+    },
+    {
+      "name": "stl_manifold_idler_large",
+      "passed": true,
+      "details": "Watertight, consistently wound, single connected printable STL",
+      "value": {
+        "watertight": true,
+        "winding_consistent": true,
+        "body_count": 1,
+        "connected_components": 1,
+        "faces": 5488,
+        "vertices": 2744,
+        "volume_mm3": 11527.444159812343,
+        "file_bytes": 274484
+      }
+    },
+    {
+      "name": "stl_manifold_center_retainer",
+      "passed": true,
+      "details": "Watertight, consistently wound, single connected printable STL",
+      "value": {
+        "watertight": true,
+        "winding_consistent": true,
+        "body_count": 1,
+        "connected_components": 1,
+        "faces": 2212,
+        "vertices": 1106,
+        "volume_mm3": 407.33201219861695,
+        "file_bytes": 110684
+      }
+    },
+    {
+      "name": "stl_manifold_corner_cover",
+      "passed": true,
+      "details": "Watertight, consistently wound, single connected printable STL",
+      "value": {
+        "watertight": true,
+        "winding_consistent": true,
+        "body_count": 1,
+        "connected_components": 1,
+        "faces": 6830,
+        "vertices": 3413,
+        "volume_mm3": 82445.82915206577,
+        "file_bytes": 341584
+      }
+    },
+    {
+      "name": "all_parts_fit_print_bed",
+      "passed": true,
+      "details": "Every unique print part fits 250x250 mm without scaling",
+      "value": 248.0
+    }
+  ]
+}

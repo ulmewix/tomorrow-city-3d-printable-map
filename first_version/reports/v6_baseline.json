@@ -1,0 +1,21 @@
+{
+  "reference_zip_sha256": "af86dedec35abc3b3d8bc4af49994f7d83d66bee839d3a7f8f677ddcdefb122d",
+  "source_sha256": "285c97fe39164d44c8f3ae52525bf6508bba5b65987e7b2341030ff80966d67f",
+  "base_step_sha256": "64cd38a22ba84b70c492eda7de3095159daa0929e832b8cbf5d5f7cc973ce2ae",
+  "unchanged_export_sha256": {
+    "center_retainer.step": "b85be16557747ee3c61c6de3cc05a6ac550bd33889a5ada9fe7e74dec7e3b785",
+    "center_retainer.stl": "2a02d9f31318801d7dae0c35b49a271018c00fca3ec1c22309f1522d0805da70",
+    "corner_cover.step": "6e58ab3f58c9f31efeaad25d74ad645ec945a7b64049f30df6ab5f120b6fc84d",
+    "corner_cover.stl": "4ffb068ca0a593eb17a75a9fe04cb8caacf988faf05df6e86b288662cdb3f918",
+    "idler_large.step": "3dd385a45508b6c305075fb280961594f5699160b1042be01a1775f1a6797f7b",
+    "idler_large.stl": "4477d72cb070fd2ef4757581aed5d39a299a0ad1d3ebb626b26f8340c7d98c6a",
+    "idler_small.step": "05b0a3d59aa49a6dd53d12b4a844f4189aa825a40256180cad7d2c48a48bf2e6",
+    "idler_small.stl": "788ae24a898f007c169774cd5e06d085f668d9ced0489619f3a41861fb1eb4b3",
+    "ring_A.step": "78b54600ea542944b7a4a61a9386c5dc47c97c1ae74f496db50a78f7cdee5822",
+    "ring_A.stl": "6b2f63a82041497f6ebf995b5fa0cad47d72b1d4b6bc7cd2e6c8842dda70cc94",
+    "ring_B.step": "dcad326911bb38eef4e7e18d46704b9be1c791004adbdb8298f0779d66d62347",
+    "ring_B.stl": "84fef5f62264c4bedf320ace2be85c0fea5a666188597e265f21621d882ef5bc",
+    "ring_C.step": "0d1ebe67d8d5bf9390ad76722c73850320d51594fa73a30ef8977b402f60dae1",
+    "ring_C.stl": "5fec7e55bfd1499de32b53571214c7fdcd26f9e2c02786d2e879c777407c8bd5"
+  }
+}
