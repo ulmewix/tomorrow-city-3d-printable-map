@@ -14,6 +14,9 @@ Před každou úpravou modelu si přečti [`docs/HANDOFF_cs.txt`](docs/HANDOFF_c
 - Měřítko vždy 100 %.
 - Skutečný konflikt vysvětli s konkrétním důkazem. Neřeš ho potichu změnou jiného dílu.
 - Nové verze ukládej jako samostatné složky `v002/`, `v003/`… vedle `v001/`, nikdy do starší verze. Závislosti z `requirements.txt` automaticky nepovyšuj.
+- Verze: novou podsložku hlavní verze (v002/, v003/…) vytvoř JEN když ji uživatel výslovně vyhlásí.
+- Mezikroky a drobné úpravy jsou commity v rámci rozpracované verze, ne nové složky.
+- Repo drž jednoduché, bez zbytečných pomocných nástrojů.
 
 ## Při každém předání napiš
 
