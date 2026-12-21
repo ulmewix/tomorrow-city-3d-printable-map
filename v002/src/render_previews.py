@@ -31,7 +31,8 @@ COLORS = {
     "idler_large": "#E15759",
     "crank_chassis": "#5B6675",
     "crank_idler": "#F28E2B",
-    "crank_dial": "#E9B949",
+    "crank_dial_v001": "#E9B949",
+    "crank_dial_v002": "#E9B949",
     "crank_pin": "#C44E52",
 }
 # The STL files are in print orientation.  Parts printed turned over were
@@ -43,7 +44,8 @@ FLIPPED_TOP = {
     "ring_C": model.PART_TOP_Z,
     "corner_cover": model.ASSEMBLY_TOP_Z,
     "corner_cover_crank": model.ASSEMBLY_TOP_Z,
-    "crank_dial": crank.DIAL_HEIGHT,
+    "crank_dial_v001": crank.DIAL_HEIGHT,
+    "crank_dial_v002": crank.DIAL_HEIGHT + crank.DIAL_RIB_HEIGHT,
     "crank_pin": crank.CRANK_PIN_HEIGHT,
 }
 SHIFTED_BOTTOM = {"crank_chassis": crank.CHASSIS_BOTTOM_Z}
@@ -74,8 +76,11 @@ def _placed(mesh: trimesh.Trimesh, angle_degrees: float = 0.0, x: float = 0.0,
 
 
 def _components(*, crank_cover_lift: float | None = 0.0, dial_lift: float = 0.0,
-                idler_lift: float = 0.0) -> list[Component]:
-    """All parts of the assembly; ``crank_cover_lift=None`` leaves that cover out."""
+                idler_lift: float = 0.0, dial: str = "crank_dial_v001") -> list[Component]:
+    """All parts of the assembly; ``crank_cover_lift=None`` leaves that cover out.
+
+    ``dial`` names the dial variant; only the dial V001 carries the crank pin.
+    """
     z_gear = model.ASSEMBLY_GEAR_BOTTOM_Z
     result: list[Component] = [
         ("base", _load("base_square"), COLORS["base_square"]),
@@ -109,10 +114,13 @@ def _components(*, crank_cover_lift: float | None = 0.0, dial_lift: float = 0.0,
     result.append(("crank_idler", _placed(_load("crank_idler"), angle, x, y, z + idler_lift),
                    COLORS["crank_idler"]))
     angle, x, y, z = crank.dial_placement(0.0)
-    result.append(("crank_dial", _placed(_load("crank_dial"), angle, x, y, z + dial_lift),
-                   COLORS["crank_dial"]))
-    pin = _placed(_load("crank_pin"), 0.0, -crank.CRANK_SOCKET_RADIUS, 0.0, crank.DIAL_HEIGHT)
-    result.append(("crank_pin", _placed(pin, angle, x, y, z + dial_lift), COLORS["crank_pin"]))
+    result.append(("crank_dial", _placed(_load(dial), angle, x, y, z + dial_lift),
+                   COLORS[dial]))
+    if dial == "crank_dial_v001":
+        pin = _placed(_load("crank_pin"), 0.0, -crank.CRANK_SOCKET_RADIUS, 0.0,
+                      crank.DIAL_HEIGHT)
+        result.append(("crank_pin", _placed(pin, angle, x, y, z + dial_lift),
+                       COLORS["crank_pin"]))
 
     for name, shape, color in model.hardware_components():
         vertices, faces = shape.val().tessellate(0.025)
@@ -280,7 +288,9 @@ def main() -> int:
             PREVIEWS / "crank_corner_exploded.png", elevation=22, azimuth=62,
             focus=corner + ("corner_cover_crank",), margin=8.0)
     _render_diagonal_section(assembled, PREVIEWS / "crank_corner_section.png")
-    print(f"Rendered 6 previews to {PREVIEWS}")
+    _render(_components(dial="crank_dial_v002"), PREVIEWS / "crank_corner_dial_v002.png",
+            elevation=38, azimuth=62, focus=("crank_dial",), margin=14.0)
+    print(f"Rendered 7 previews to {PREVIEWS}")
     return 0
 
 

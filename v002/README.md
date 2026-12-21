@@ -1,6 +1,6 @@
 # Město zítřka – v002 „rohová klička“
 
-v002 je celý model z v001 doplněný o ruční pohon vnějšího prstence C kličkou v jednom rohovém krytu. Složka je úplná: obsahuje všechny díly včetně obou základen. Proti v001 se změnil jen prstenec C a jeden rohový kryt, čtyři malé díly přibyly. Všechno ostatní jsou soubory z v001 shodné po bajtech.
+v002 je celý model z v001 doplněný o ruční pohon vnějšího prstence C kličkou v jednom rohovém krytu. Složka je úplná: obsahuje všechny díly včetně obou základen. Proti v001 se změnil jen prstenec C a jeden rohový kryt, čtyři malé díly přibyly. Terč, kterým se točí, je ve dvou variantách na výběr: s kolíkem kličky, nebo se žebry. Všechno ostatní jsou soubory z v001 shodné po bajtech.
 
 **Jedna otáčka kličky = 1/18 otáčky prstence C = 20° = dvě herní hodiny.** Jedna herní hodina je 1/36 otáčky C, tedy jedna značka rámu, a odpovídá jí půl otáčky kličky.
 
@@ -14,8 +14,9 @@ v002 je celý model z v001 doplněný o ruční pohon vnějšího prstence C kli
 | rohový kryt s kličkou | `corner_cover_crank` | **nový**: kryt z v001 s dutinou pro pohon a otvorem pro terč | 1× |
 | destička s osami | `crank_chassis` | **nový** | 1× |
 | mezikolo pohonu, 15 zubů | `crank_idler` | **nový** | 1× |
-| terč s pastorkem, 11 zubů | `crank_dial` | **nový** | 1× |
-| kolík kličky | `crank_pin` | **nový** | 1× |
+| terč V001 s pastorkem (11 zubů) a důlkem pro kolík | `crank_dial_v001` | **nový** | 1×, nebo terč V002 |
+| terč V002 s pastorkem (11 zubů) a šesti žebry | `crank_dial_v002` | **nový** | 1×, nebo terč V001 |
+| kolík kličky | `crank_pin` | **nový** | 1×, jen k terči V001 |
 | zkušební výseč prstence C | `ring_C_test_segment` | **nový**, volitelný | podle uvážení |
 | základna hranatá i zaoblená | `base_square`, `base_circle` | beze změny | ne |
 | kruh A, prstenec B | `ring_A`, `ring_B` | beze změny | ne |
@@ -31,7 +32,7 @@ Původní ozubení modulu 1,25 mm (A36/P18/B72, B88/P44/C176) je beze změny a p
 
 ![Otevřený roh](previews/crank_corner_open.png)
 
-- V rohu krytu je terč Ø36 mm, zapuštěný 0,1 mm pod povrch rámu. Do důlku v terči se zasune kolík a vznikne klička s ramenem 11,5 mm. Kolík jde vyjmout.
+- V rohu krytu je terč Ø36 mm, zapuštěný 0,1 mm pod povrch rámu. U terče V001 se do důlku zasune kolík a vznikne klička s ramenem 11,5 mm; kolík jde vyjmout. Terč V002 má místo důlku žebra, viz [Dvě varianty terče](#dvě-varianty-terče).
 - Terč má zespodu pastorek s 11 zuby. Ten otáčí mezikolem s 15 zuby a mezikolo zabírá do 198 zubů na vnější stěně prstence C. Převod je 198 : 11 = 18. Mezikolo převod nemění, jen překlenuje vzdálenost z rohu ke kruhu; díky němu se terč a prstenec C otáčejí stejným směrem.
 - Nové ozubení má modul 1,2 mm a tlakový úhel 20°. Hlavy zubů na C jsou původní válcová stěna R120 mm, zuby jdou do hloubky 2,7 mm. Jsou jen v pásu vysokém 4,1 mm mezi spodním lemem a horní deskou prstence, takže shora nejsou vidět a viditelná plocha C zůstává Ø240 mm.
 - Osa terče i sloupek mezikola stojí na jedné destičce. Osová vzdálenost obou nových kol je tím daná jedním výtiskem a nezávisí na montáži. Osa mezikola leží na R128 mm, v místě kolíku rámu na úhlopříčce; osa terče na R144,005 mm.
@@ -40,6 +41,21 @@ Původní ozubení modulu 1,25 mm (A36/P18/B72, B88/P44/C176) je beze změny a p
 Řez rohem po úhlopříčce, měřítko v milimetrech (vodorovně vzdálenost od středu města, svisle výška nad stolem): základna světle šedá, prstenec C modrý, destička tmavě šedá, mezikolo oranžové, terč žlutý, kolík červený, kryt šedomodrý.
 
 ![Řez rohem](previews/crank_corner_section.png)
+
+### Dvě varianty terče
+
+Terč se tiskne jen jeden. Obě varianty mají stejný pastorek, přírubu i otvor pro osu, takže sedí na stejnou destičku, do stejného krytu a montují se stejně. Liší se jen lícem, tedy tím, za co se terč otáčí: terč V001 má důlek pro kolík, terč V002 žebra.
+
+| | Terč V001 | Terč V002 |
+|---|---|---|
+| soubor | `crank_dial_v001` | `crank_dial_v002` |
+| otáčení | kličkou: kolík `crank_pin` v důlku, rameno 11,5 mm | prsty za šest žeber, kolík se netiskne |
+| nad povrchem rámu | kolík 13,9 mm, jde vyjmout | žebra 3,9 mm, jsou součástí terče |
+| líc terče | hladký, tiskne se na podložce | mezi žebry se tiskne ve vzduchu, vyjde hrubší |
+
+![Roh s terčem V002](previews/crank_corner_dial_v002.png)
+
+Žebra terče V002 jsou tři příčky přes střed po 60°. Hřbet je široký 3 mm a 4 mm nad lícem terče, po celé délce až k obvodu Ø36 mm. Boky i čela žeber jsou kolmé, u paty je náběh 1 mm pod 45° a hrany hřbetu jsou sražené 0,4 mm. Jedno žebro odpovídá 60° terče, tedy 20 herním minutám; tři žebra jsou jedna herní hodina, celá otáčka dvě.
 
 ### Proč je tu mezikolo a destička navíc proti studii
 
@@ -60,12 +76,12 @@ Studie pohonu počítala s jedním větším kolem přímo v rohu a s převodem 
 | čtvrtina rámu s kličkou | `corner_cover_crank.stl` | 1 |
 | destička s osami | `crank_chassis.stl` | 1 |
 | mezikolo pohonu | `crank_idler.stl` | 1 |
-| terč s pastorkem | `crank_dial.stl` | 1 |
-| kolík kličky | `crank_pin.stl` | 1 |
+| terč s pastorkem, jedna ze dvou variant | `crank_dial_v001.stl` nebo `crank_dial_v002.stl` | 1 |
+| kolík kličky, jen k terči V001 | `crank_pin.stl` | 1 |
 
-Celkem 25 výtisků. Nakupovaný materiál je stejný jako u v001: 24 magnetů Ø6×2 mm (A 4×, B 8×, C 12×), 8 šroubů M3×10 ISO 7380-1, 1 šroub M3×8 DIN 7991 a 9 běžných matic M3. Nový prstenec C potřebuje svých 12 magnetů; pokud jsou ve starém prstenci už nalepené, je potřeba je přenést, nebo koupit nové.
+Celkem 25 výtisků s terčem V001, 24 s terčem V002. Nakupovaný materiál je stejný jako u v001: 24 magnetů Ø6×2 mm (A 4×, B 8×, C 12×), 8 šroubů M3×10 ISO 7380-1, 1 šroub M3×8 DIN 7991 a 9 běžných matic M3. Nový prstenec C potřebuje svých 12 magnetů; pokud jsou ve starém prstenci už nalepené, je potřeba je přenést, nebo koupit nové.
 
-`complete_assembly.step` a `complete_assembly_reference.stl` ukazují celou sestavu s hranatou základnou (stejně jako ve v001) a kličkou v první čtvrtině. **Netisknou se.**
+`complete_assembly.step` a `complete_assembly_reference.stl` ukazují celou sestavu s hranatou základnou (stejně jako ve v001) a kličkou v první čtvrtině, s terčem V001. **Netisknou se.**
 
 ## Rozměry a vůle pohonu
 
@@ -86,8 +102,10 @@ Všechno, co tu není uvedené, platí podle [`v001/README.md`](../v001/README.m
 | terč: viditelný průměr / otvor v krytu | Ø36 / Ø37 mm, mezera 0,5 mm dokola |
 | terč: příruba pod krytem / zdvih terče | Ø38 mm / 0,4 mm |
 | svislá vůle mezikola | 0,2 mm |
-| kolík kličky: čep / důlek v terči | Ø5,0×2,2 / Ø5,2×2,4 mm |
+| kolík kličky: čep / důlek v terči V001 | Ø5,0×2,2 / Ø5,2×2,4 mm |
 | kolík kličky: držadlo | Ø8 mm, 14 mm nad terčem |
+| terč V002: žebra | 6 (tři příčky přes střed), hřbet 3 mm, 4 mm nad lícem terče |
+| terč V002: náběh u paty / sražení hran hřbetu | 1 mm pod 45° / 0,4 mm |
 | destička | tloušťka 2 mm, půdorys 56×56 mm, výška s osou 7,2 mm |
 | destička v krytu | boční vůle 0,3 mm, svislá 0,1 mm, miska terče 0,2 mm |
 | otvory destičky pro šrouby M3 | Ø4,0 mm |
@@ -105,11 +123,14 @@ Platí doporučení z v001: tryska 0,4 mm, vrstva 0,20 mm, PLA nebo PETG, 4 peri
 | `corner_cover_crank.stl` | pohledovou stranou dolů, jako ve v001 | žádné nové převisy |
 | `crank_chassis.stl` | destičkou dolů, osy nahoru | most 4,6 mm nad drážkou ve sloupku mezikola |
 | `crank_idler.stl` | naplocho, je souměrné | první vrstva nesmí zuby rozšířit |
-| `crank_dial.stl` | lícem dolů, pastorek nahoru | strop důlku pro kolík, Ø5,2 mm |
+| `crank_dial_v001.stl` | lícem dolů, pastorek nahoru | strop důlku pro kolík, Ø5,2 mm |
+| `crank_dial_v002.stl` | žebry dolů, pastorek nahoru | líc mezi žebry se tiskne ve vzduchu ve výšce 4 mm: 6 polí po 91 mm² (53 % líce), mosty od žebra k žebru s rozpětím do 13,5 mm |
 | `crank_pin.stl` | držadlem dolů, čep nahoru | malá styčná plocha, případně lem (brim) |
 | `ring_C_test_segment.stl` | jako prstenec C | totéž co u prstence C |
 
 **Do zubových mezer prstence C nedávejte podpěry**, nešly by vyndat. Pokud podpěry používáte, nastavte je jen od podložky. Lem prstence C se už ve v001 tiskl jako převis 2 mm; nové jsou jen mosty mezi zuby pod ním. Mezi lemem a spodní hranou mezikola je 0,6 mm místa, takže mírně prověšený most nevadí.
+
+Terč V002 je navržený pro tisk bez podpěr. Na podložce leží jen hřbety žeber, asi 225 mm²; při horší přilnavosti pomůže lem (brim). Líc mezi žebry je spodní strana mostů a vyjde hrubší než líc terče V001; je to vada vzhledu, na chod nemá vliv. Podpěry jen od podložky by líc mohly zlepšit, vyzkoušené to není.
 
 Vodorovné plochy dutiny krytu a výšky destičky, mezikola a terče leží na hranicích vrstev 0,20 mm. Při jiné výšce vrstvy se svislé vůle 0,1–0,4 mm mohou o zlomek vrstvy změnit.
 
@@ -127,9 +148,9 @@ Zbytek modelu se sestavuje podle [`v001/README.md`](../v001/README.md). Tři oby
 2. Na destičku nasaďte mezikolo na široký sloupek a terč na tenkou osu. Zuby pastorku a mezikola do sebe musí zapadnout.
 3. Destičku s oběma koly položte do rohu na základnu tak, aby kolík základny na úhlopříčce vešel zespodu do drážky ve sloupku mezikola. Destička je přitom asi 3 mm od prstence.
 4. Zasuňte destičku ke kruhu až na doraz. Terčem přitom pootáčejte, aby zuby mezikola vklouzly do zubů prstence. Nic netlačte silou.
-5. Shora nasaďte kryt s kličkou na dva kolíky základny. Terč projde otvorem krytu a kryt musí dosednout na základnu.
+5. Shora nasaďte kryt s kličkou na dva kolíky základny. Terč projde otvorem krytu, terč V002 i se žebry, a kryt musí dosednout na základnu.
 6. Přišroubujte kryt dvěma šrouby M3×10, procházejí oky destičky. Utahujte lehce.
-7. Zasuňte kolík do důlku v terči a protočte mechanismus oběma směry. Pokud je kolík v důlku volný, stačí kapka lepidla; pokud nejde zasunout, lehce obruste čep.
+7. U terče V001 zasuňte kolík do důlku v terči. Pokud je kolík v důlku volný, stačí kapka lepidla; pokud nejde zasunout, lehce obruste čep. Terč V002 kolík nemá, točí se za žebra. Protočte mechanismus oběma směry.
 
 Rozebrání jde opačně: dva šrouby, kryt, destičku odsunout od prstence a zvednout.
 
@@ -145,10 +166,11 @@ Rozebrání jde opačně: dva šrouby, kryt, destičku odsunout od prstence a zv
 - každý nový STEP: validní, jeden solid, odpovídá zdroji; každý nový STL: uzavřený, jedno těleso, objem a obrys podle STEP, vejde se na podložku;
 - roh ve 3D na exportovaných dílech: záběr v osmi polohách jedné rozteče, celá otáčka terče, vůle ke všem sousedním dílům s oběma základnami, šrouby a maticemi, zajištění terče a mezikola, doraz destičky;
 - montážní dráha: spuštění destičky s koly vedle prstence, zasunutí ke kruhu a nasazení krytu shora bez kolize;
-- tisknutelnost: proti v001 přibyly na prstenci C jen stropy 198 zubových mezer, kryt nemá nové převisy, nové díly mají jen uvedené krátké mosty;
+- terč V002: pod lícem je shodný s terčem V001 až na zaplněný důlek; žebra mají zadané rozměry (řezy ve třech výškách, šest stejných žeber, nic nepřesahuje Ø36 mm); celá otáčka mezi okolními díly, uložení a zdvih, montážní dráha a nasazení krytu přes žebra bez kolize;
+- tisknutelnost: proti v001 přibyly na prstenci C jen stropy 198 zubových mezer, kryt nemá nové převisy, nové díly mají jen uvedené mosty;
 - soubor sestavy: 25 plastových dílů a 18 referenčních šroubů a matic.
 
-Kontroly používají nominální geometrii. **Fyzicky ověřeno není nic z nového pohonu**: jak se vytisknou zuby modulu 1,2 mm a mosty nad zubovými mezerami, skutečná vůle a plynulost záběru, síla potřebná na kličce, držení kolíku v důlku ani opotřebení. Podle odhadu ze studie pohonu (asi 0,13 N·m na prstenci C) vychází síla na kličce kolem 1 N; změřené to není. Doporučený první krok je proto zkušební výseč.
+Kontroly používají nominální geometrii. **Fyzicky ověřeno není nic z nového pohonu**: jak se vytisknou zuby modulu 1,2 mm a mosty nad zubovými mezerami, jak vyjde líc terče V002 mezi žebry, skutečná vůle a plynulost záběru, síla potřebná na kličce nebo na žebrech, držení kolíku v důlku ani opotřebení. Podle odhadu ze studie pohonu (asi 0,13 N·m na prstenci C) vychází síla na kličce kolem 1 N; změřené to není. Doporučený první krok je proto zkušební výseč.
 
 ## Soubory
 
@@ -169,7 +191,8 @@ python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python src/build_v002.py                # sestavení, export a kontroly, asi 25 minut
 .venv/bin/python src/build_v002.py --verify-only  # jen kontroly uložených exportů
+.venv/bin/python src/build_v002.py --only crank_dial_v002  # export jen jmenovaného dílu a kontroly
 .venv/bin/python src/render_previews.py
 ```
 
-Úplné sestavení přepíše exporty sedmi generovaných dílů a sestavy novými bajty (STEP obsahuje čas vytvoření) a zapíše nové `SHA256SUMS.txt`. Převzaté díly z v001 skript jen čte. Volba `--verify-only` exporty nemění a navíc ověří, že odpovídají uloženým součtům.
+Úplné sestavení přepíše exporty osmi generovaných dílů a sestavy novými bajty (STEP obsahuje čas vytvoření) a zapíše nové `SHA256SUMS.txt`. Převzaté díly z v001 skript jen čte. Volba `--verify-only` exporty nemění a navíc ověří, že odpovídají uloženým součtům. Volba `--only` vyexportuje jen jmenované díly a soubory ostatních dílů i sestavy nechá, jak jsou; tak byl 21. 12. 2026 doplněn terč V002, aniž se změnil jediný bajt ostatních exportů.

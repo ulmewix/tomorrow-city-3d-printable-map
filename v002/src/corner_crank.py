@@ -12,9 +12,12 @@ which is two game hours (one game hour = 1/36 of a turn of C = one frame mark).
 
 Changed parts:  ring_C               external teeth cut into the outer wall
                 corner_cover_crank   one of the four covers, with the cavity
-New parts:      crank_chassis, crank_idler, crank_dial, crank_pin
+New parts:      crank_chassis, crank_idler
+                crank_dial_v001      dial with a socket, turned by the crank_pin
+                crank_dial_v002      dial with six ribs, turned by the fingers
                 ring_C_test_segment  optional test print of the new teeth
-Everything else is taken over from v001 as byte-identical files.
+Everything else is taken over from v001 as byte-identical files.  The two
+dials are alternatives: one of them is printed, they fit the same place.
 
 Layout.  The dial axle and the idler post stand on one plate, the chassis, so
 the distance of the two new gears does not depend on how the parts are put
@@ -282,6 +285,15 @@ CRANK_SOCKET_RADIUS = 11.5  # distance of the crank pin from the dial axis
 CRANK_SOCKET_DIAMETER = 5.2
 CRANK_SOCKET_DEPTH = 2.4
 
+# Dial V002: no socket and no pin, six ribs on the face to turn it by.  The
+# ribs are three bars through the centre: upright flanks, the full height up
+# to the rim of the face, a small 45 degree run-in at the foot.
+DIAL_RIB_COUNT = 6
+DIAL_RIB_HEIGHT = 4.0  # above the dial face
+DIAL_RIB_CREST_WIDTH = 3.0
+DIAL_RIB_RUN_IN = 1.0  # 45 degree run-in at the foot of each flank
+DIAL_RIB_EDGE_BREAK = 0.4  # 45 degree chamfer of the two crest edges
+
 # Crank pin: plugs into the dial, removable.
 CRANK_PLUG_DIAMETER = 5.0
 CRANK_PLUG_LENGTH = 2.2
@@ -396,13 +408,8 @@ def make_crank_idler() -> cq.Workplane:
     return gear.cut(bore.union(lead_bottom).union(lead_top)).clean()
 
 
-def make_crank_dial() -> cq.Workplane:
-    """Dial with its pinion z=11; Z=0 is the lower face of the pinion.
-
-    Printed face down: the 45 degree flange and the blind bore need no
-    supports.  The socket for the crank pin sits opposite the tooth that
-    points to the idler in the reference position.
-    """
+def _crank_dial_blank() -> cq.Workplane:
+    """Pinion z=11, flange disc and blind bore: what both dials have in common."""
     disc_z = DIAL_DISC_BOTTOM_Z - DRIVE_GEAR_BOTTOM_Z
     flange_top = DIAL_FLANGE_TOP_Z - DRIVE_GEAR_BOTTOM_Z
     cone_top = DIAL_CONE_TOP_Z - DRIVE_GEAR_BOTTOM_Z
@@ -420,6 +427,16 @@ def make_crank_dial() -> cq.Workplane:
             .revolve(360.0, (0, 0, 0), (0, 1, 0)))
     bore = model._disk(DIAL_BORE_DIAMETER / 2.0,
                        DIAL_BORE_TOP_Z - DRIVE_GEAR_BOTTOM_Z + 0.1, -0.1)
+    return pinion.union(disc).cut(bore)
+
+
+def make_crank_dial() -> cq.Workplane:
+    """Dial V001 with its pinion z=11; Z=0 is the lower face of the pinion.
+
+    Printed face down: the 45 degree flange and the blind bore need no
+    supports.  The socket for the crank pin sits opposite the tooth that
+    points to the idler in the reference position.
+    """
     socket_r = CRANK_SOCKET_DIAMETER / 2.0
     socket = model._disk(socket_r, CRANK_SOCKET_DEPTH + 0.1,
                          DIAL_HEIGHT - CRANK_SOCKET_DEPTH)
@@ -428,7 +445,32 @@ def make_crank_dial() -> cq.Workplane:
                    .circle(socket_r).workplane(offset=0.55).circle(socket_r + 0.30)
                    .loft(combine=True))
     socket = socket.union(socket_lead).translate((-CRANK_SOCKET_RADIUS, 0, 0))
-    return pinion.union(disc).cut(bore).cut(socket).clean()
+    return _crank_dial_blank().cut(socket).clean()
+
+
+def make_crank_dial_ribs() -> cq.Workplane:
+    """Dial V002: the dial V001 without the socket, with six ribs on its face.
+
+    Everything below the face is the dial V001, so both dials fit the same
+    chassis and cover.  The ribs replace the crank pin: three bars through the
+    centre with upright flanks, a 45 degree run-in at the foot and broken
+    crest edges.  They keep their full height up to the rim of the face and
+    end square on it.  Printed like the dial V001, ribs down: the crests lie
+    on the bed and the face between the ribs is printed as a bridge from rib
+    to rib.
+    """
+    half = DIAL_RIB_CREST_WIDTH / 2.0
+    flank = [(half + DIAL_RIB_RUN_IN, 0.0), (half, DIAL_RIB_RUN_IN),
+             (half, DIAL_RIB_HEIGHT - DIAL_RIB_EDGE_BREAK),
+             (half - DIAL_RIB_EDGE_BREAK, DIAL_RIB_HEIGHT)]
+    section = flank + [(-y, z) for y, z in reversed(flank)]
+    bar = (cq.Workplane("YZ").polyline(section).close()
+           .extrude(DIAL_FACE_RADIUS + 2.0, both=True))
+    ribs = bar
+    for index in range(1, DIAL_RIB_COUNT // 2):
+        ribs = ribs.union(bar.rotate((0, 0, 0), (0, 0, 1), index * 360.0 / DIAL_RIB_COUNT))
+    ribs = ribs.intersect(model._disk(DIAL_FACE_RADIUS, DIAL_RIB_HEIGHT))
+    return _crank_dial_blank().union(ribs.translate((0, 0, DIAL_HEIGHT))).clean()
 
 
 def make_crank_pin() -> cq.Workplane:
@@ -587,7 +629,8 @@ def make_crank_parts() -> dict[str, cq.Workplane]:
         "corner_cover_crank": make_corner_cover_crank(),
         "crank_chassis": make_crank_chassis(),
         "crank_idler": make_crank_idler(),
-        "crank_dial": make_crank_dial(),
+        "crank_dial_v001": make_crank_dial(),
+        "crank_dial_v002": make_crank_dial_ribs(),
         "crank_pin": make_crank_pin(),
         "ring_C_test_segment": make_ring_c_test_segment(ring_c),
     }
@@ -595,7 +638,7 @@ def make_crank_parts() -> dict[str, cq.Workplane]:
 
 # Parts printed with their visible (or flat) face on the bed, i.e. turned over.
 PRINT_FLIPPED = {"ring_C", "ring_C_test_segment", "corner_cover_crank",
-                 "crank_dial", "crank_pin"}
+                 "crank_dial_v001", "crank_dial_v002", "crank_pin"}
 
 
 def print_orientation(name: str, shape: cq.Workplane) -> cq.Workplane:
