@@ -4,7 +4,7 @@ Nízká stolní převodovka pro FDM tisk, která slouží jako otočný podklad 
 
 **A : B : C = +4 : −2 : +1** (plus = po směru hodinových ručiček při pohledu shora).
 
-Když se C otočí o 360° po směru hodinových ručiček, B se otočí o 720° proti směru a A o 1440° po směru. Pohon je ruční: otočením kterékoli části, nebo imbusovým klíčem 6 mm zasunutým shora do kruhu A. Model je parametrický (Python + CadQuery), výstupy jsou STEP a STL.
+Když se C otočí o 360° po směru hodinových ručiček, B se otočí o 720° proti směru a A o 1440° po směru. Pohon je ruční: otočením kterékoli části, imbusovým klíčem 6 mm zasunutým shora do kruhu A, nebo od verze v002 kličkou v rohu rámu. Model je parametrický (Python + CadQuery), výstupy jsou STEP a STL.
 
 ![Sestava v001](v001/previews/assembly_isometric.png)
 
@@ -27,6 +27,8 @@ Když se C otočí o 360° po směru hodinových ručiček, B se otočí o 720°
 | `v001/exports/` | STEP a STL všech dílů včetně obou základen (`base_square.*` hranatá, `base_circle.*` zaoblená) a sestavy |
 | `v001/src/` | zdroj CadQuery a skripty pro sestavení, kontroly a náhledy |
 | `v001/reports/`, `v001/previews/` | reporty kontrol a náhledy |
+| `v002/` | druhá verze „rohová klička“: celý model s ručním pohonem prstence C kličkou v jednom rohovém krytu |
+| `v002/README.md` | popis verze v002: co se proti v001 změnilo a co zůstalo, kusovník, tisk, montáž rohu s kličkou a ověření |
 | `docs/HANDOFF_cs.txt` | předávací text projektu k 10. 12. 2026: historie vývoje, zásady úprav, rozhraní, vůle a otevřené otázky |
 | `docs/v001_SHA256SUMS.txt` | kontrolní součty všech souborů ve `v001/` |
 | `CLAUDE.md` | pracovní zásady pro úpravy modelu s Claude Code |
@@ -68,6 +70,16 @@ Celkem 21 výtisků. Dokupuje se 24 magnetů Ø6×2 mm, 8 šroubů M3×10 ISO 73
 
 Podrobný kusovník, rozměry, vůle, tisková doporučení a montážní postup jsou v [`v001/README.md`](v001/README.md).
 
+## Verze v002 – rohová klička
+
+![Roh s kličkou ve v002](v002/previews/crank_corner.png)
+
+Ve složce `v002/` je celý model znovu, doplněný o kličku v jednom rohovém krytu. **Jedna otáčka kličky pootočí prstenec C o 1/18 otáčky, tedy o 20° neboli dvě herní hodiny** (jedna herní hodina = 1/36 otáčky C = jedna značka rámu). Terč s pastorkem o 11 zubech pohání přes mezikolo 198 zubů, které přibyly ve skrytém pásu na vnější stěně prstence C.
+
+Proti v001 se změnil jen prstenec C a jeden rohový kryt, přibyly čtyři malé díly: destička s osami, mezikolo, terč a kolík kličky. Základny, kruh A, prstenec B, všech dvanáct mezikol, zajišťovací podložka a zbylé tři kryty jsou soubory z v001 shodné po bajtech, takže už vytištěné díly zůstávají. Kdo má v001 vytištěnou, tiskne znovu jen `ring_C.stl` a k němu `corner_cover_crank.stl`, `crank_chassis.stl`, `crank_idler.stl`, `crank_dial.stl` a `crank_pin.stl`. Nový nakupovaný materiál není potřeba.
+
+Podrobnosti, tisk, montáž rohu a ověření jsou ve [`v002/README.md`](v002/README.md). Nový pohon je ověřený jen digitálně, vytištěný zatím není.
+
 ## Kontrola, že se v001 nezměnila
 
 V Git Bash, Linuxu nebo macOS spusťte z kořene repozitáře:
@@ -87,6 +99,8 @@ Zdroj je v Pythonu 3.12 s CadQuery 2.7.0, závislosti jsou ve `v001/requirements
 ## Stav ověření
 
 Digitální kontroly v001 (převod, fáze mezikol, kolize zubů ve 385 polohách, vůle, validita STEP/STL, řezy sestavou) popisují reporty ve `v001/reports/`. Nejde o fyzické zkoušky: plynulost chodu, tření, pevnost zajištění ani chování na konkrétní tiskárně tím ověřené nejsou. Zaoblená základna je kromě digitálních kontrol vyzkoušená i fyzicky: autor ji vytiskl a s ostatními díly sedí a funguje.
+
+Digitální kontroly v002 (nezměněné soubory z v001, nový převod a jeho záběr, rozsah změn prstence C a krytu, kolize a vůle v rohu, montážní dráha, validita STEP/STL) popisuje report ve `v002/reports/`. Nový pohon kličkou zatím nikdo nevytiskl ani nevyzkoušel.
 
 ## Licence
 

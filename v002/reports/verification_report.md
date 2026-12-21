@@ -1,0 +1,152 @@
+# Kontrolní report – Město zítřka v002 „rohová klička“
+
+**Celkový výsledek automatických kontrol: PASS** (55 kontrol, 0 neprošlo)
+
+Kontroly běží nad soubory ve složce `exports/` (zpětně načtené STEP, načtené STL), ne nad tvary v paměti. Vytvořil je `src/build_v002.py`.
+
+## Pohon
+
+- Terč s pastorkem z=11 → mezikolo z=15 → vnější ozubení kruhu C z=198, modul 1.2 mm, tlakový úhel 20°.
+- Převod 198/11 = 18: jedna otáčka kličky = 1/18 otáčky C = 20° = dvě herní hodiny (jedna herní hodina = 1/36 otáčky C = jedna značka rámu).
+- Smysl otáčení terče a kruhu C je stejný.
+- Osa mezikola R128.000 mm, osa terče R144.005 mm, obě na úhlopříčce 45°.
+- Zmrazené ozubení modulu 1,25 mm (A36/P18/B72, B88/P44/C176) se nemění; nové ozubení je samostatné.
+
+## Výsledky kontrol
+
+
+### Nezměněné části
+
+| Kontrola | Stav | Hodnota / poznámka |
+|---|---:|---|
+| `v001_slozka_beze_zmeny` | PASS | {"souboru": 54, "odlisne": []} |
+| `prevzate_dily_shodne_po_bajtech_s_v001` | PASS | {"souboru": 16, "odlisne": []} |
+| `generator_city_of_tomorrow_shodny_po_bajtech_s_v001` | PASS | "7ff3a3be6726b54208d1eeb6bc47631d0801012c1fccabacc5c740480d3d0fc4" |
+| `zmrazene_ozubeni_verify_frozen_gears` | PASS | "Protected gear comparison: PASS" |
+| `exporty_odpovidaji_SHA256SUMS` | PASS | {"souboru": 32, "odlisne": []} |
+
+### Nové ozubení pohonu
+
+| Kontrola | Stav | Hodnota / poznámka |
+|---|---:|---|
+| `prevod_klicka_C` | PASS | {"zuby_pastorek_mezikolo_C": [11, 15, 198], "otacek_klicky_na_otacku_C": 18.0, "pootoceni_C_na_otacku_klicky_deg": 20.0, "hernich_hodin_na_otacku_klicky": 2.0} |
+| `smysl_otaceni_klicka_a_C_shodny` | PASS | "mezikolo obrací smysl dvakrát: terč po směru = C po směru" |
+| `osova_vzdalenost_mezikolo_C_je_R_koliku_ramu` | PASS | {"mm": 128.0, "posunuti_profilu_mezikola": 0.1676} |
+| `zaber_mezikolo_C` | PASS | {"osova_vzdalenost_mm": 128.0, "pracovni_uhel_zaberu_deg": 20.2445, "soucinitel_trvani_zaberu": 1.6317, "rezerva_evolventy_mm": [0.0044, 0.7023], "hlavova_vule_mm": [0.2988, 0.2988]} |
+| `zaber_pastorek_mezikolo` | PASS | {"osova_vzdalenost_mm": 16.0047, "pracovni_uhel_zaberu_deg": 23.6617, "soucinitel_trvani_zaberu": 1.3402, "rezerva_evolventy_mm": [0.0109, 0.1004], "hlavova_vule_mm": [0.2635, 0.2635]} |
+| `sirka_hlavy_zubu_mm` | PASS | {"pastorek": 0.3922, "mezikolo": 0.5167, "C": 0.8376} |
+| `modul_a_tlakovy_uhel` | PASS | {"modul_mm": 1.2, "uhel_deg": 20.0, "C_hlavovy_R_mm": 120.0, "C_patni_R_mm": 117.3, "ztenceni_zubu_na_kolo_mm": 0.15} |
+| `rezny_nastroj_C_odpovida_profilu_ozubeni` | PASS | {"rozdil_ploch_mm2": 0.1453, "poznamka": "rozdíl je jen tětiva válcové hlavy zubu"} |
+| `staticka_bocni_vule_zubu` | PASS | {"prekryv_pastorek_mezikolo_mm2": 0.0, "prekryv_mezikolo_C_mm2": 0.0, "mezera_pastorek_mezikolo_mm": 0.1428, "mezera_mezikolo_C_mm": 0.1423} |
+| `dynamicky_zaber_jemne_jedna_roztec` | PASS | {"prekryv_pastorek_mezikolo_mm2": 0.0, "prekryv_mezikolo_C_mm2": 0.0, "mezera_pastorek_mezikolo_mm": 0.141, "mezera_mezikolo_C_mm": 0.141, "poloh": 129} |
+| `dynamicky_zaber_vsech_990_kombinaci_zubu` | PASS | {"prekryv_pastorek_mezikolo_mm2": 0.0, "prekryv_mezikolo_C_mm2": 0.0, "mezera_pastorek_mezikolo_mm": 0.1426, "mezera_mezikolo_C_mm": 0.1422, "poloh": 2970} |
+| `zaber_bez_prekryvu_pri_zmene_osove_vzdalenosti_-0.2_az_+0.4_mm` | PASS | {"zmena_mm: [prekryv_mm2, mezera_mm]": {"-0.3": {"pastorek_mezikolo": [0.0163, 0.0], "mezikolo_C": [0.0001, 0.0]}, "-0.2": {"pastorek_mezikolo": [0.0, 0.0625], "mezikolo_C": [0.0, 0.0706]}, "-0.1": {"pastorek_mezikolo": [0.0, 0.1015], "mezikolo_C": [0.0, 0.1063]}, "+0.1": {"pastorek_mezikolo": [0.0, 0.1818], "mezikolo_C": [0.0, 0.1758]}, "+0.2": {"pastorek_mezikolo": [0.0, 0.2239], "mezikolo_C": [0.0, 0.2107]}, "+0.4": {"pastorek_mezikolo": [0.0, 0.3115], "mezikolo_C": [0.0, 0.2814]}}} |
+
+### Rozsah změn proti v001 – kruh C
+
+| Kontrola | Stav | Hodnota / poznámka |
+|---|---:|---|
+| `ring_C_nic_nepridano` | PASS | {"pridano_mm3": 0.0} |
+| `ring_C_ubrano_jen_198_zubovych_mezer_v_pasu` | PASS | {"mezer": 198, "ubrano_mm3": 4265.5397, "objem_mezery_mm3": [21.5431, 21.5431], "R_mm": [117.3, 120.0], "z_dilu_mm": [1.4, 5.5], "povoleny_pas": {"R_mm": [117.3, 120.0], "z_dilu_mm": [1.4, 5.5]}} |
+| `ring_C_objem` | PASS | {"v001_mm3": 111455.6849, "v002_mm3": 107190.1452} |
+| `zkusebni_segment_je_vysec_noveho_ring_C` | PASS | {"rozdil_mm3": 0.0, "objem_mm3": 5937.3563} |
+
+### Rozsah změn proti v001 – kryt s kličkou
+
+| Kontrola | Stav | Hodnota / poznámka |
+|---|---:|---|
+| `kryt_s_klickou_nic_nepridano` | PASS | {"pridano_mm3": 0.0} |
+| `kryt_s_klickou_ubrano_jen_v_dutine_pohonu` | PASS | {"ubrano_mm3": 12025.2798, "mimo_dutinu_mm3": 0.0} |
+| `kryt_s_klickou_rozhrani_beze_zmeny` | PASS | {"sond": 13, "nejvetsi_rozdil_mm3": 0.0, "sondy": ["otvor_a_zahloubeni_sroubu_1", "otvor_a_zahloubeni_sroubu_2", "otvor_koliku_20", "otvor_koliku_70", "spodni_lemy_pod_z3.9", "znacka_10", "znacka_20", "znacka_30", "znacka_40", "znacka_50", "znacka_60", "znacka_70", "znacka_80"]} |
+
+### Exportované soubory
+
+| Kontrola | Stav | Hodnota / poznámka |
+|---|---:|---|
+| `STEP_ring_C` | PASS | {"validni": true, "solidu": 1, "ploch": 5847, "objem_mm3": 107190.1452, "rozmery_mm": [244.0, 244.0, 8.5], "odpovida_zdroji": true} |
+| `STL_ring_C` | PASS | {"uzavreny": true, "teles": 1, "trojuhelniku": 36514, "objem_mm3": 107179.5057, "rozdil_objemu_proti_STEP_procent": -0.0099, "rozmery_v_tiskove_poloze_mm": [244.0, 243.9518, 8.5], "odchylka_obrysu_od_STEP_mm": 0.0241} |
+| `STEP_corner_cover_crank` | PASS | {"validni": true, "solidu": 1, "ploch": 84, "objem_mm3": 70399.8523, "rozmery_mm": [139.8, 139.8, 12.9], "odpovida_zdroji": true} |
+| `STL_corner_cover_crank` | PASS | {"uzavreny": true, "teles": 1, "trojuhelniku": 8692, "objem_mm3": 70420.3242, "rozdil_objemu_proti_STEP_procent": 0.0291, "rozmery_v_tiskove_poloze_mm": [139.8, 139.8, 12.9], "odchylka_obrysu_od_STEP_mm": 0.0} |
+| `STEP_crank_chassis` | PASS | {"validni": true, "solidu": 1, "ploch": 38, "objem_mm3": 4314.4207, "rozmery_mm": [56.2267, 56.2267, 7.2], "odpovida_zdroji": true} |
+| `STL_crank_chassis` | PASS | {"uzavreny": true, "teles": 1, "trojuhelniku": 7732, "objem_mm3": 4314.6836, "rozdil_objemu_proti_STEP_procent": 0.0061, "rozmery_v_tiskove_poloze_mm": [56.2255, 56.2255, 7.2], "odchylka_obrysu_od_STEP_mm": 0.0009} |
+| `STEP_crank_idler` | PASS | {"validni": true, "solidu": 1, "ploch": 455, "objem_mm3": 549.16, "rozmery_mm": [20.6256, 20.736, 3.2], "odpovida_zdroji": true} |
+| `STL_crank_idler` | PASS | {"uzavreny": true, "teles": 1, "trojuhelniku": 3380, "objem_mm3": 549.2492, "rozdil_objemu_proti_STEP_procent": 0.0162, "rozmery_v_tiskove_poloze_mm": [20.6256, 20.736, 3.2], "odchylka_obrysu_od_STEP_mm": 0.0} |
+| `STEP_crank_dial` | PASS | {"validni": true, "solidu": 1, "ploch": 341, "objem_mm3": 3488.3667, "rozmery_mm": [38.0, 38.0, 6.4], "odpovida_zdroji": true} |
+| `STL_crank_dial` | PASS | {"uzavreny": true, "teles": 1, "trojuhelniku": 4476, "objem_mm3": 3487.5743, "rozdil_objemu_proti_STEP_procent": -0.0227, "rozmery_v_tiskove_poloze_mm": [38.0, 37.9925, 6.4], "odchylka_obrysu_od_STEP_mm": 0.0038} |
+| `STEP_crank_pin` | PASS | {"validni": true, "solidu": 1, "ploch": 9, "objem_mm3": 818.5137, "rozmery_mm": [11.0, 11.0, 16.2], "odpovida_zdroji": true} |
+| `STL_crank_pin` | PASS | {"uzavreny": true, "teles": 1, "trojuhelniku": 3630, "objem_mm3": 818.2282, "rozdil_objemu_proti_STEP_procent": -0.0349, "rozmery_v_tiskove_poloze_mm": [11.0, 10.9978, 16.2], "odchylka_obrysu_od_STEP_mm": 0.0011} |
+| `STEP_ring_C_test_segment` | PASS | {"validni": true, "solidu": 1, "ploch": 234, "objem_mm3": 5937.3563, "rozmery_mm": [76.1652, 76.1652, 8.5], "odpovida_zdroji": true} |
+| `STL_ring_C_test_segment` | PASS | {"uzavreny": true, "teles": 1, "trojuhelniku": 1530, "objem_mm3": 5945.1959, "rozdil_objemu_proti_STEP_procent": 0.132, "rozmery_v_tiskove_poloze_mm": [76.1652, 76.1652, 8.5], "odchylka_obrysu_od_STEP_mm": 0.0} |
+
+### Roh s kličkou v sestavě
+
+| Kontrola | Stav | Hodnota / poznámka |
+|---|---:|---|
+| `zaber_3D_na_exportovanych_dilech` | PASS | {"prekryv_mm3": 0.0, "mezera_pastorek_mezikolo_mm": 0.1423, "mezera_mezikolo_C_mm": 0.1419, "poloh_v_jedne_rozteci": 8} |
+| `otacka_terce_bez_kolize` | PASS | {"prekryv_mm3": 0.0, "terc_kryt_mm": 0.2828, "kolik_kryt_mm": 1.5, "terc_ring_C_mm": 5.0028, "poloh": 12} |
+| `vule_k_okolnim_dilum_mm` | PASS | {"mezikolo_kryt": 0.3, "mezikolo_zakladna_hranata": 2.153, "mezikolo_zakladna_zaoblena": 2.153, "terc_zakladna_hranata": 2.4, "terc_zakladna_zaoblena": 2.4, "desticka_ring_C": 0.5, "desticka_sroub_1": 0.5, "desticka_sroub_2": 0.5, "desticka_matice_1": 1.4, "desticka_matice_2": 1.4, "desticka_sousedni_kryt_90": 65.8811, "desticka_sousedni_kryt_270": 65.8811, "kryt_ring_C": 0.35, "kryt_sousedni_kryt_90": 0.4, "kryt_sousedni_kryt_270": 0.4} |
+| `dosedajici_dily_bez_prekryvu_mm3` | PASS | {"desticka_zakladna_hranata": 0.0, "desticka_zakladna_zaoblena": 0.0, "desticka_kryt": 0.0, "mezikolo_desticka": 0.0, "terc_desticka": 0.0, "kolik_terc": 0.0, "kryt_zakladna_hranata": 0.0, "kryt_zakladna_zaoblena": 0.0, "kryt_sroub_1": 0.0, "kryt_sroub_2": 0.0} |
+| `bocni_vule_ulozeni_mm` | PASS | {"namereno": {"desticka_v_krytu_bocne": 0.2, "mezikolo_na_sloupku_radialne": 0.25, "terc_na_ose_radialne": 0.25, "kolik_v_terci_radialne": 0.1}, "ocekavano": {"desticka_v_krytu_bocne": 0.2, "mezikolo_na_sloupku_radialne": 0.25, "terc_na_ose_radialne": 0.25, "kolik_v_terci_radialne": 0.1}} |
+| `zajisteni_a_vule_volnych_dilu` | PASS | {"terc_zdvih_0.35_volny": true, "terc_zdvih_0.45_zadrzen_krytem": true, "mezikolo_zdvih_0.15_volny": true, "mezikolo_zdvih_0.25_zadrzeno_tercem": true, "desticka_k_C_o_0.05_zastavi_kolik_zakladny": true, "desticka_od_C_o_0.15_volna": true, "desticka_od_C_o_0.25_zadrzena_krytem": true} |
+| `montazni_draha_jednotky_bez_kolize` | PASS | {"nejvetsi_prekryv_mm3": 0.0, "kroku": 22, "vysunuti_od_kruhu_mm": 2.9, "vule_na_zacatku_zasouvani_mm": {"mezikolo_ring_C": 0.5821, "mezikolo_kolik_zakladny": 0.1836}} |
+| `nasazeni_krytu_shora_bez_kolize` | PASS | {"nejvetsi_prekryv_mm3": 0.0, "kroku": 12} |
+| `nove_dily_mimo_puvodni_mechanismus` | PASS | {"nejmensi_R_novych_dilu_mm": {"mezikolo": 117.5988, "terc": 125.0047, "desticka": 122.5}, "vnitrni_ozubeni_C176_konci_na_R_mm": 111.5625, "velka_mezikola_dosahuji_R_mm": 111.25} |
+
+### Tisknutelnost
+
+| Kontrola | Stav | Hodnota / poznámka |
+|---|---:|---|
+| `ring_C_nove_mosty_jen_stropy_zubovych_mezer` | PASS | {"vyska_v_tisku_mm": 7.1, "novych_stropu": 198, "plocha_jednoho_mm2": 5.2362, "pribylo_mm2": 1028.4617, "ocekavano_mm2": 1036.7721, "rozpeti_mostu_mezi_zuby_mm": 2.9703, "radialni_hloubka_mezery_mm": 2.7, "ostatni_urovne_v001_v002_mm2": {"2.1": [373.9708, 373.9708], "3.5": [1263.0545, 1263.0545]}} |
+| `kryt_s_klickou_zadne_nove_previsy` | PASS | {"v001_mm2": {"0.3": 38.4008, "2.9": 42.2119}, "v002_mm2": {"0.3": 38.4008, "2.9": 42.2119}} |
+| `previsy_crank_idler` | PASS | {"stropy_vyska_mm_plocha_mm2": {}, "poznamka": "bez převisů"} |
+| `previsy_crank_pin` | PASS | {"stropy_vyska_mm_plocha_mm2": {}, "poznamka": "bez převisů"} |
+| `previsy_crank_dial` | PASS | {"stropy_vyska_mm_plocha_mm2": {"2.4": 21.2316}, "poznamka": "strop důlku pro kolík Ø5.2 mm"} |
+| `previsy_crank_chassis` | PASS | {"stropy_vyska_mm_plocha_mm2": {"3.4": 27.8878}, "poznamka": "strop drážky pro kolík základny, most 4.6 mm"} |
+
+### Soubory sestavy
+
+| Kontrola | Stav | Hodnota / poznámka |
+|---|---:|---|
+| `STEP_sestavy` | PASS | {"teles": 43, "plastovych_dilu": 25, "referencnich_sroubu_a_matic": 18, "velikost_MB": 56.6253, "rozmery_mm": [280.0, 280.0, 26.8]} |
+| `STL_sestavy_jen_referencni` | PASS | {"trojuhelniku": 248704, "rozmery_mm": [280.0, 280.0, 26.8], "poznamka": "netiskne se; tisknou se jen jednotlivé díly"} |
+
+## Kontrolní součty exportů (SHA256)
+
+| Soubor | Původ | SHA256 |
+|---|---|---|
+| `base_circle.step` | v001, beze změny | `aca43beed79ffb6fb2035cbdfccb6b16a029379c35348edf3bad2265b619a7c5` |
+| `base_circle.stl` | v001, beze změny | `bfdceb9f017c0a65730d443f0d67b572ba5f5ac6625cc907f84780e061dd3323` |
+| `base_square.step` | v001, beze změny | `64cd38a22ba84b70c492eda7de3095159daa0929e832b8cbf5d5f7cc973ce2ae` |
+| `base_square.stl` | v001, beze změny | `65bb46f91205e315f7831b278ebd12a203de292f9549522d382c4eb16b33739c` |
+| `center_retainer.step` | v001, beze změny | `b85be16557747ee3c61c6de3cc05a6ac550bd33889a5ada9fe7e74dec7e3b785` |
+| `center_retainer.stl` | v001, beze změny | `2a02d9f31318801d7dae0c35b49a271018c00fca3ec1c22309f1522d0805da70` |
+| `complete_assembly.step` | v002 | `2acca36763e3fce8d1e4fa95df6dad94d0f673023e762e9bb08581e248d1d3d5` |
+| `complete_assembly_reference.stl` | v002 | `73521c93845275cee972fc3abad3af3b64d5fd064862efb162752b52fd7092a6` |
+| `corner_cover.step` | v001, beze změny | `6e58ab3f58c9f31efeaad25d74ad645ec945a7b64049f30df6ab5f120b6fc84d` |
+| `corner_cover.stl` | v001, beze změny | `4ffb068ca0a593eb17a75a9fe04cb8caacf988faf05df6e86b288662cdb3f918` |
+| `corner_cover_crank.step` | v002 | `e052221a9f9d701e31be7b328e628d9c6f48011c6886dd9629fe354640f56c8f` |
+| `corner_cover_crank.stl` | v002 | `a789154ad24a02c1acabd543019f4a4bca3c8878602dba5b07f3a5cc38fca09d` |
+| `crank_chassis.step` | v002 | `155b57ddd25525cde2342ddcdeb7d10cfba6dd17189674ff8e191fc490d489b9` |
+| `crank_chassis.stl` | v002 | `f7343c29a3f68e1fd8063b663319460970e4ef9322b309727491868e554e03bf` |
+| `crank_dial.step` | v002 | `2a80ddf64f82944775195f1db9c38b923e861b13ee4925745ded512059eb8461` |
+| `crank_dial.stl` | v002 | `9133fcbd204f0d39dbe3d7e4dbe5c28d65d7a9b002e9a3515200af7e5033c092` |
+| `crank_idler.step` | v002 | `425c399f2350d8eedde6201a5b739d7797e3643ade36e88d4472312e1ed8b2d5` |
+| `crank_idler.stl` | v002 | `df98f89dc55da348a166122078de62a554a7c3c33c8ccaa9c2b9293c0fa778da` |
+| `crank_pin.step` | v002 | `9b9630e23de60ce3495ab617df34f33ec27a3729a97d53050e1ab56efc92ceb6` |
+| `crank_pin.stl` | v002 | `05203726d882f88c5713db707847262b665e2dd0bdc3d272fd555a001399a691` |
+| `idler_large.step` | v001, beze změny | `3dd385a45508b6c305075fb280961594f5699160b1042be01a1775f1a6797f7b` |
+| `idler_large.stl` | v001, beze změny | `4477d72cb070fd2ef4757581aed5d39a299a0ad1d3ebb626b26f8340c7d98c6a` |
+| `idler_small.step` | v001, beze změny | `05b0a3d59aa49a6dd53d12b4a844f4189aa825a40256180cad7d2c48a48bf2e6` |
+| `idler_small.stl` | v001, beze změny | `788ae24a898f007c169774cd5e06d085f668d9ced0489619f3a41861fb1eb4b3` |
+| `ring_A.step` | v001, beze změny | `78b54600ea542944b7a4a61a9386c5dc47c97c1ae74f496db50a78f7cdee5822` |
+| `ring_A.stl` | v001, beze změny | `6b2f63a82041497f6ebf995b5fa0cad47d72b1d4b6bc7cd2e6c8842dda70cc94` |
+| `ring_B.step` | v001, beze změny | `dcad326911bb38eef4e7e18d46704b9be1c791004adbdb8298f0779d66d62347` |
+| `ring_B.stl` | v001, beze změny | `84fef5f62264c4bedf320ace2be85c0fea5a666188597e265f21621d882ef5bc` |
+| `ring_C.step` | v002 | `5965b334be04b346a7be38d5e01eebb54b03154d96e35af8b5b3dbca8f04af9c` |
+| `ring_C.stl` | v002 | `2409290d1e37996f002c3c2c94599c133ce2df6c7765a17c819e550fe0c789d1` |
+| `ring_C_test_segment.step` | v002 | `459e069da5c4c4f40ca5c78c4c033c23b45b67242baed1c822c685e2d2efa25d` |
+| `ring_C_test_segment.stl` | v002 | `3a0441926d2a3eb6edad54267f657463a1991e99fabfe1f0612c8d2e096753b5` |
+
+## Hranice ověření
+
+Kontroly používají nominální geometrii. Nenahrazují zkušební tisk, prohlídku řezů ve sliceru ani zkoušku chodu: neověřují tření, potřebný moment na kličce, skutečnou vůli vytištěných zubů ani kvalitu mostů nad zubovými mezerami kruhu C.
