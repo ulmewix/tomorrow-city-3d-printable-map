@@ -68,9 +68,9 @@ Kontroly běží nad soubory ve složce `exports/` (zpětně načtené STEP, na�
 | `STEP_corner_cover_crank` | PASS | {"validni": true, "solidu": 1, "ploch": 84, "objem_mm3": 70399.8523, "rozmery_mm": [139.8, 139.8, 12.9], "odpovida_zdroji": true} |
 | `STL_corner_cover_crank` | PASS | {"uzavreny": true, "teles": 1, "trojuhelniku": 8692, "objem_mm3": 70420.3242, "rozdil_objemu_proti_STEP_procent": 0.0291, "rozmery_v_tiskove_poloze_mm": [139.8, 139.8, 12.9], "odchylka_obrysu_od_STEP_mm": 0.0} |
 | `STEP_crank_chassis` | PASS | {"validni": true, "solidu": 1, "ploch": 38, "objem_mm3": 4314.4207, "rozmery_mm": [56.2267, 56.2267, 7.2], "odpovida_zdroji": true} |
-| `STL_crank_chassis` | PASS | {"uzavreny": true, "teles": 1, "trojuhelniku": 7732, "objem_mm3": 4314.6836, "rozdil_objemu_proti_STEP_procent": 0.0061, "rozmery_v_tiskove_poloze_mm": [56.2255, 56.2255, 7.2], "odchylka_obrysu_od_STEP_mm": 0.0322} |
+| `STL_crank_chassis` | PASS | {"uzavreny": true, "teles": 1, "trojuhelniku": 7732, "objem_mm3": 4314.6836, "rozdil_objemu_proti_STEP_procent": 0.0061, "rozmery_v_tiskove_poloze_mm": [56.2255, 56.2255, 7.2], "odchylka_obrysu_od_STEP_mm": 0.0009} |
 | `STEP_crank_idler` | PASS | {"validni": true, "solidu": 1, "ploch": 455, "objem_mm3": 549.16, "rozmery_mm": [20.6256, 20.736, 3.2], "odpovida_zdroji": true} |
-| `STL_crank_idler` | PASS | {"uzavreny": true, "teles": 1, "trojuhelniku": 3380, "objem_mm3": 549.2492, "rozdil_objemu_proti_STEP_procent": 0.0162, "rozmery_v_tiskove_poloze_mm": [20.6256, 20.736, 3.2], "odchylka_obrysu_od_STEP_mm": 0.0041} |
+| `STL_crank_idler` | PASS | {"uzavreny": true, "teles": 1, "trojuhelniku": 3380, "objem_mm3": 549.2492, "rozdil_objemu_proti_STEP_procent": 0.0162, "rozmery_v_tiskove_poloze_mm": [20.6256, 20.736, 3.2], "odchylka_obrysu_od_STEP_mm": 0.0} |
 | `STEP_crank_dial` | PASS | {"validni": true, "solidu": 1, "ploch": 341, "objem_mm3": 3488.3667, "rozmery_mm": [38.0, 38.0, 6.4], "odpovida_zdroji": true} |
 | `STL_crank_dial` | PASS | {"uzavreny": true, "teles": 1, "trojuhelniku": 4476, "objem_mm3": 3487.5743, "rozdil_objemu_proti_STEP_procent": -0.0227, "rozmery_v_tiskove_poloze_mm": [38.0, 37.9925, 6.4], "odchylka_obrysu_od_STEP_mm": 0.0038} |
 | `STEP_crank_pin` | PASS | {"validni": true, "solidu": 1, "ploch": 9, "objem_mm3": 818.5137, "rozmery_mm": [11.0, 11.0, 16.2], "odpovida_zdroji": true} |

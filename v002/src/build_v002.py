@@ -95,6 +95,19 @@ def exact_bounds(shape: cq.Shape) -> tuple[float, ...]:
     return box.Get()
 
 
+def print_bounds(name: str, shape: cq.Shape) -> tuple[float, ...]:
+    """Bounds a part must have in its print position, from the geometry itself.
+
+    The rule of ``corner_crank.print_orientation`` written out a second time
+    (turned over about the X axis where listed, lowest point on the bed), so
+    the STL check does not depend on that function or on a cached triangulation.
+    """
+    x0, y0, z0, x1, y1, z1 = exact_bounds(shape)
+    if name in crank.PRINT_FLIPPED:
+        y0, y1, z0, z1 = -y1, -y0, -z1, -z0
+    return (x0, y0, 0.0, x1, y1, z1 - z0)
+
+
 def overlap(a: cq.Shape, b: cq.Shape) -> float:
     return a.intersect(b).Volume()
 
@@ -559,7 +572,7 @@ def check_exports(report: Report, shapes: dict[str, cq.Workplane],
                     "odpovida_zdroji": box_delta < 1e-4})
 
         mesh = _stl(name)
-        oriented = exact_bounds(crank.print_orientation(name, cq.Workplane(obj=file)).val())
+        oriented = print_bounds(name, file)
         low, high = mesh.bounds
         stl_delta = max(abs(p - q) for p, q in zip((*low, *high), oriented))
         size = high - low
