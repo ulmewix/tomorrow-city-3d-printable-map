@@ -1,7 +1,7 @@
 {
   "all_checks_passed": true,
   "version": "v002 rohová klička",
-  "checks_total": 55,
+  "checks_total": 63,
   "checks_failed": [],
   "environment": {
     "python": "3.12.3",
@@ -78,7 +78,8 @@
     "corner_cover_crank",
     "crank_chassis",
     "crank_idler",
-    "crank_dial",
+    "crank_dial_v001",
+    "crank_dial_v002",
     "crank_pin",
     "ring_C_test_segment"
   ],
@@ -97,8 +98,10 @@
     "corner_cover_crank.stl": "a789154ad24a02c1acabd543019f4a4bca3c8878602dba5b07f3a5cc38fca09d",
     "crank_chassis.step": "155b57ddd25525cde2342ddcdeb7d10cfba6dd17189674ff8e191fc490d489b9",
     "crank_chassis.stl": "f7343c29a3f68e1fd8063b663319460970e4ef9322b309727491868e554e03bf",
-    "crank_dial.step": "2a80ddf64f82944775195f1db9c38b923e861b13ee4925745ded512059eb8461",
-    "crank_dial.stl": "9133fcbd204f0d39dbe3d7e4dbe5c28d65d7a9b002e9a3515200af7e5033c092",
+    "crank_dial_v001.step": "2a80ddf64f82944775195f1db9c38b923e861b13ee4925745ded512059eb8461",
+    "crank_dial_v001.stl": "9133fcbd204f0d39dbe3d7e4dbe5c28d65d7a9b002e9a3515200af7e5033c092",
+    "crank_dial_v002.step": "374888d01665cc3f76ca6c5d37f33d6f959c090d4525a92286c6ef736c5ea5df",
+    "crank_dial_v002.stl": "ea290f72cd6a44cdfece509517c8c55de5ffb7d8cedc2594e7a85584331440eb",
     "crank_idler.step": "425c399f2350d8eedde6201a5b739d7797e3643ade36e88d4472312e1ed8b2d5",
     "crank_idler.stl": "df98f89dc55da348a166122078de62a554a7c3c33c8ccaa9c2b9293c0fa778da",
     "crank_pin.step": "9b9630e23de60ce3495ab617df34f33ec27a3729a97d53050e1ab56efc92ceb6",
@@ -152,7 +155,7 @@
       "name": "exporty_odpovidaji_SHA256SUMS",
       "passed": true,
       "value": {
-        "souboru": 32,
+        "souboru": 34,
         "odlisne": []
       }
     },
@@ -597,7 +600,7 @@
     },
     {
       "group": "Exportované soubory",
-      "name": "STEP_crank_dial",
+      "name": "STEP_crank_dial_v001",
       "passed": true,
       "value": {
         "validni": true,
@@ -614,7 +617,7 @@
     },
     {
       "group": "Exportované soubory",
-      "name": "STL_crank_dial",
+      "name": "STL_crank_dial_v001",
       "passed": true,
       "value": {
         "uzavreny": true,
@@ -626,6 +629,41 @@
           38.0,
           37.9925,
           6.4
+        ],
+        "odchylka_obrysu_od_STEP_mm": 0.0038
+      }
+    },
+    {
+      "group": "Exportované soubory",
+      "name": "STEP_crank_dial_v002",
+      "passed": true,
+      "value": {
+        "validni": true,
+        "solidu": 1,
+        "ploch": 380,
+        "objem_mm3": 4814.8753,
+        "rozmery_mm": [
+          38.0,
+          38.0,
+          10.4
+        ],
+        "odpovida_zdroji": true
+      }
+    },
+    {
+      "group": "Exportované soubory",
+      "name": "STL_crank_dial_v002",
+      "passed": true,
+      "value": {
+        "uzavreny": true,
+        "teles": 1,
+        "trojuhelniku": 3456,
+        "objem_mm3": 4813.9298,
+        "rozdil_objemu_proti_STEP_procent": -0.0196,
+        "rozmery_v_tiskove_poloze_mm": [
+          38.0,
+          37.9925,
+          10.4
         ],
         "odchylka_obrysu_od_STEP_mm": 0.0038
       }
@@ -833,6 +871,85 @@
       }
     },
     {
+      "group": "Terč V002 se žebry",
+      "name": "terc_V002_pod_licem_shodny_s_V001_az_na_dulek",
+      "passed": true,
+      "value": {
+        "ubrano_mm3": 0.0,
+        "pridano_mm3": 52.122,
+        "pridano_mimo_dulek_mm3": 0.0,
+        "dulek_nezaplnen_mm3": 0.0
+      }
+    },
+    {
+      "group": "Terč V002 se žebry",
+      "name": "terc_V002_zebra_podle_rozmeru",
+      "passed": true,
+      "value": {
+        "zeber": 6,
+        "vyska_nad_licem_mm": 4.0,
+        "sirka_hrbetu_mm": 3.0,
+        "nabeh_u_paty_mm": 1.0,
+        "srazeni_hran_hrbetu_mm": 0.4,
+        "nejvetsi_R_mm": 18.0,
+        "objem_zeber_mm3": 1274.3866,
+        "rozdil_po_otoceni_o_jedno_zebro_mm3": 0.0,
+        "rez_ve_vysce_mm: [plocha_mm2, ocekavano_mm2]": {
+          "0.5": [
+            389.5401,
+            389.5402
+          ],
+          "2.0": [
+            300.2419,
+            300.2419
+          ],
+          "3.8": [
+            262.9926,
+            262.9926
+          ]
+        },
+        "hrbety_nad_horni_plochou_ramu_mm": 3.9
+      }
+    },
+    {
+      "group": "Terč V002 se žebry",
+      "name": "terc_V002_otacka_bez_kolize",
+      "passed": true,
+      "value": {
+        "prekryv_mm3": 0.0,
+        "terc_kryt_mm": 0.2828,
+        "terc_ring_C_mm": 5.0028,
+        "poloh": 12
+      }
+    },
+    {
+      "group": "Terč V002 se žebry",
+      "name": "terc_V002_ulozeni_a_zajisteni",
+      "passed": true,
+      "value": {
+        "prekryv_s_destickou_mm3": 0.0,
+        "na_ose_radialne_mm": 0.25,
+        "k_zakladne_hranate_mm": 2.4,
+        "k_zakladne_zaoblene_mm": 2.4,
+        "terc_zdvih_0.35_volny": true,
+        "terc_zdvih_0.45_zadrzen_krytem": true,
+        "mezikolo_zdvih_0.15_volny": true,
+        "mezikolo_zdvih_0.25_zadrzeno_tercem": true
+      }
+    },
+    {
+      "group": "Terč V002 se žebry",
+      "name": "terc_V002_montaz_bez_kolize",
+      "passed": true,
+      "value": {
+        "s_jednotkou_nejvetsi_prekryv_mm3": 0.0,
+        "kroku_jednotky": 23,
+        "kryt_shora_nejvetsi_prekryv_mm3": 0.0,
+        "kroku_krytu": 13,
+        "poloh_terce_pod_krytem": 2
+      }
+    },
+    {
       "group": "Tisknutelnost",
       "name": "ring_C_nove_mosty_jen_stropy_zubovych_mezer",
       "passed": true,
@@ -891,13 +1008,24 @@
     },
     {
       "group": "Tisknutelnost",
-      "name": "previsy_crank_dial",
+      "name": "previsy_crank_dial_v001",
       "passed": true,
       "value": {
         "stropy_vyska_mm_plocha_mm2": {
           "2.4": 21.2316
         },
         "poznamka": "strop důlku pro kolík Ø5.2 mm"
+      }
+    },
+    {
+      "group": "Tisknutelnost",
+      "name": "previsy_crank_dial_v002",
+      "passed": true,
+      "value": {
+        "stropy_vyska_mm_plocha_mm2": {
+          "4.0": 544.3853
+        },
+        "poznamka": "líc terče mezi žebry: 6 mostů od žebra k žebru, rozpětí do 13.5 mm"
       }
     },
     {
