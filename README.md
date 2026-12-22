@@ -29,6 +29,8 @@ Když se C otočí o 360° po směru hodinových ručiček, B se otočí o 720°
 | `v001/reports/`, `v001/previews/` | reporty kontrol a náhledy |
 | `v002/` | druhá verze „rohová klička“: celý model s ručním pohonem prstence C kličkou v jednom rohovém krytu |
 | `v002/README.md` | popis verze v002: co se proti v001 změnilo a co zůstalo, kusovník, tisk, montáž rohu s kličkou a ověření |
+| `Relief/` | samostatný doplněk: plastické město 1 : 50 000 na horní plochy převodovky, sedí na v001 i v002 |
+| `Relief/README.md` | popis reliéfu: co vytisknout, nastavení tisku, montáž, rozhraní a ověření |
 | `docs/HANDOFF_cs.txt` | předávací text projektu k 10. 12. 2026: historie vývoje, zásady úprav, rozhraní, vůle a otevřené otázky |
 | `docs/v001_SHA256SUMS.txt` | kontrolní součty všech souborů ve `v001/` |
 | `CLAUDE.md` | pracovní zásady pro úpravy modelu s Claude Code |
@@ -79,6 +81,12 @@ Ve složce `v002/` je celý model znovu, doplněný o kličku v jednom rohovém 
 Proti v001 se změnil jen prstenec C a jeden rohový kryt, přibyly čtyři malé díly: destička s osami, mezikolo, terč a kolík kličky. Základny, kruh A, prstenec B, všech dvanáct mezikol, zajišťovací podložka a zbylé tři kryty jsou soubory z v001 shodné po bajtech, takže už vytištěné díly zůstávají. Kdo má v001 vytištěnou, tiskne znovu jen `ring_C.stl` a k němu `corner_cover_crank_v001.stl`, `crank_chassis.stl`, `crank_idler.stl` a jednu ze dvou variant terče: `crank_dial_v001.stl` s kolíkem kličky `crank_pin.stl`, nebo `crank_dial_v002.stl` se šesti žebry, který kolík nepotřebuje. Rohové kryty jsou ve dvou sadách: kryty V001 s tupým stykem jako ve v001, nebo kryty V002 (`corner_cover_v002.stl` 3× a `corner_cover_crank_v002.stl` 1×) bez spáry, které do sebe na stycích zapadají jako puzzle; se sadou V002 se tisknou všechny čtyři kryty. Nový nakupovaný materiál není potřeba.
 
 Podrobnosti, tisk, montáž rohu a ověření jsou ve [`v002/README.md`](v002/README.md). Nový pohon je ověřený jen digitálně, vytištěný zatím není.
+
+## Relief – plastické město
+
+![Reliéf města na převodovce](Relief/previews/relief_on_v002.jpg)
+
+Ve složce `Relief/` je doplněk ke kterékoli verzi: reliéf města ve čtyřech dílech, které leží na horních plochách A, B a C a otáčejí se s nimi. Drží na magnetech převodovky přes ocelové podložky M3 vlepené zespodu. Na převodovce se kvůli němu nic nemění ani nepřetiskuje. Součástí je malý zkušební klín, kterým je dobré začít. Podrobnosti jsou v [`Relief/README.md`](Relief/README.md). Reliéf je ověřený jen digitálně, vytištěný zatím není.
 
 ## Kontrola, že se v001 nezměnila
 
