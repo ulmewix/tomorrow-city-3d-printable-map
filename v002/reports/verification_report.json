@@ -1,7 +1,7 @@
 {
   "all_checks_passed": true,
   "version": "v002 rohová klička",
-  "checks_total": 63,
+  "checks_total": 75,
   "checks_failed": [],
   "environment": {
     "python": "3.12.3",
@@ -67,21 +67,26 @@
     "base_circle",
     "base_square",
     "center_retainer",
-    "corner_cover",
+    "corner_cover_v001",
     "idler_large",
     "idler_small",
     "ring_A",
     "ring_B"
   ],
+  "preserved_parts_v001_names": {
+    "corner_cover_v001": "corner_cover"
+  },
   "generated_parts": [
     "ring_C",
-    "corner_cover_crank",
+    "corner_cover_crank_v001",
     "crank_chassis",
     "crank_idler",
     "crank_dial_v001",
     "crank_dial_v002",
     "crank_pin",
-    "ring_C_test_segment"
+    "ring_C_test_segment",
+    "corner_cover_v002",
+    "corner_cover_crank_v002"
   ],
   "export_sha256": {
     "base_circle.step": "aca43beed79ffb6fb2035cbdfccb6b16a029379c35348edf3bad2265b619a7c5",
@@ -92,10 +97,14 @@
     "center_retainer.stl": "2a02d9f31318801d7dae0c35b49a271018c00fca3ec1c22309f1522d0805da70",
     "complete_assembly.step": "2acca36763e3fce8d1e4fa95df6dad94d0f673023e762e9bb08581e248d1d3d5",
     "complete_assembly_reference.stl": "73521c93845275cee972fc3abad3af3b64d5fd064862efb162752b52fd7092a6",
-    "corner_cover.step": "6e58ab3f58c9f31efeaad25d74ad645ec945a7b64049f30df6ab5f120b6fc84d",
-    "corner_cover.stl": "4ffb068ca0a593eb17a75a9fe04cb8caacf988faf05df6e86b288662cdb3f918",
-    "corner_cover_crank.step": "e052221a9f9d701e31be7b328e628d9c6f48011c6886dd9629fe354640f56c8f",
-    "corner_cover_crank.stl": "a789154ad24a02c1acabd543019f4a4bca3c8878602dba5b07f3a5cc38fca09d",
+    "corner_cover_crank_v001.step": "e052221a9f9d701e31be7b328e628d9c6f48011c6886dd9629fe354640f56c8f",
+    "corner_cover_crank_v001.stl": "a789154ad24a02c1acabd543019f4a4bca3c8878602dba5b07f3a5cc38fca09d",
+    "corner_cover_crank_v002.step": "286c922743d4dfb66382f7af396580146fd678bb4263acf90d4c2f0fe380748f",
+    "corner_cover_crank_v002.stl": "ea8501c3ca0e0867e4268bb769c6bbd7878fdb6cf209ccb70122601c6f732569",
+    "corner_cover_v001.step": "6e58ab3f58c9f31efeaad25d74ad645ec945a7b64049f30df6ab5f120b6fc84d",
+    "corner_cover_v001.stl": "4ffb068ca0a593eb17a75a9fe04cb8caacf988faf05df6e86b288662cdb3f918",
+    "corner_cover_v002.step": "50939e1629bd3e36b8e3bd26414a9c478a60f597f54cff3ed398b7ca173083fb",
+    "corner_cover_v002.stl": "c338871cca9953afde93aa09128fa6f71ec7d4edfb2e9e6b4c925ea96faf8c5e",
     "crank_chassis.step": "155b57ddd25525cde2342ddcdeb7d10cfba6dd17189674ff8e191fc490d489b9",
     "crank_chassis.stl": "f7343c29a3f68e1fd8063b663319460970e4ef9322b309727491868e554e03bf",
     "crank_dial_v001.step": "2a80ddf64f82944775195f1db9c38b923e861b13ee4925745ded512059eb8461",
@@ -135,7 +144,10 @@
       "passed": true,
       "value": {
         "souboru": 16,
-        "odlisne": []
+        "odlisne": [],
+        "jine_jmeno_nez_ve_v001": {
+          "corner_cover_v001": "corner_cover"
+        }
       }
     },
     {
@@ -155,7 +167,7 @@
       "name": "exporty_odpovidaji_SHA256SUMS",
       "passed": true,
       "value": {
-        "souboru": 34,
+        "souboru": 38,
         "odlisne": []
       }
     },
@@ -495,7 +507,7 @@
     },
     {
       "group": "Exportované soubory",
-      "name": "STEP_corner_cover_crank",
+      "name": "STEP_corner_cover_crank_v001",
       "passed": true,
       "value": {
         "validni": true,
@@ -512,7 +524,7 @@
     },
     {
       "group": "Exportované soubory",
-      "name": "STL_corner_cover_crank",
+      "name": "STL_corner_cover_crank_v001",
       "passed": true,
       "value": {
         "uzavreny": true,
@@ -739,6 +751,76 @@
       }
     },
     {
+      "group": "Exportované soubory",
+      "name": "STEP_corner_cover_v002",
+      "passed": true,
+      "value": {
+        "validni": true,
+        "solidu": 1,
+        "ploch": 107,
+        "objem_mm3": 82477.6198,
+        "rozmery_mm": [
+          149.5,
+          140.0,
+          12.9
+        ],
+        "odpovida_zdroji": true
+      }
+    },
+    {
+      "group": "Exportované soubory",
+      "name": "STL_corner_cover_v002",
+      "passed": true,
+      "value": {
+        "uzavreny": true,
+        "teles": 1,
+        "trojuhelniku": 13098,
+        "objem_mm3": 82498.459,
+        "rozdil_objemu_proti_STEP_procent": 0.0253,
+        "rozmery_v_tiskove_poloze_mm": [
+          149.4996,
+          140.0,
+          12.9
+        ],
+        "odchylka_obrysu_od_STEP_mm": 0.0004
+      }
+    },
+    {
+      "group": "Exportované soubory",
+      "name": "STEP_corner_cover_crank_v002",
+      "passed": true,
+      "value": {
+        "validni": true,
+        "solidu": 1,
+        "ploch": 132,
+        "objem_mm3": 70452.34,
+        "rozmery_mm": [
+          149.5,
+          140.0,
+          12.9
+        ],
+        "odpovida_zdroji": true
+      }
+    },
+    {
+      "group": "Exportované soubory",
+      "name": "STL_corner_cover_crank_v002",
+      "passed": true,
+      "value": {
+        "uzavreny": true,
+        "teles": 1,
+        "trojuhelniku": 14964,
+        "objem_mm3": 70471.9389,
+        "rozdil_objemu_proti_STEP_procent": 0.0278,
+        "rozmery_v_tiskove_poloze_mm": [
+          149.4996,
+          140.0,
+          12.9
+        ],
+        "odchylka_obrysu_od_STEP_mm": 0.0004
+      }
+    },
+    {
       "group": "Roh s kličkou v sestavě",
       "name": "zaber_3D_na_exportovanych_dilech",
       "passed": true,
@@ -950,6 +1032,191 @@
       }
     },
     {
+      "group": "Rohové kryty V002 bez spáry, se zámkem puzzle",
+      "name": "kryty_V002_zmena_jen_na_koncich_a_v_miste_zamku",
+      "passed": true,
+      "value": {
+        "kryt": {
+          "pridano_mm3": 750.4357,
+          "ubrano_mm3": 697.9479,
+          "pridano_mimo_vystupek_a_konce_mm3": 0.0,
+          "ubrano_mimo_vyrez_mm3": 0.0,
+          "zmena_blize_nez_R126.4_mimo_konce_mm3": 0.0,
+          "doplneny_konec_mimo_zamek: [nalezeno_mm3, ocekavano_mm3]": {
+            "konec_s_vyrezem": [
+              19.7871,
+              19.7873
+            ],
+            "konec_s_vystupkem": [
+              19.7871,
+              19.7873
+            ]
+          }
+        },
+        "kryt_s_klickou": {
+          "pridano_mm3": 750.4357,
+          "ubrano_mm3": 697.9479,
+          "pridano_mimo_vystupek_a_konce_mm3": 0.0,
+          "ubrano_mimo_vyrez_mm3": 0.0,
+          "zmena_blize_nez_R126.4_mimo_konce_mm3": 0.0,
+          "doplneny_konec_mimo_zamek: [nalezeno_mm3, ocekavano_mm3]": {
+            "konec_s_vyrezem": [
+              19.7871,
+              19.7873
+            ],
+            "konec_s_vystupkem": [
+              19.7871,
+              19.7873
+            ]
+          }
+        },
+        "oba_kryty_stejny_zamek": true,
+        "konec_krytu_V002_prodlouzen_o_mm": 0.2,
+        "drazka_prstence_C_konci_na_R_mm": 122.4,
+        "prstenec_C_konci_na_R_mm": 122.0
+      }
+    },
+    {
+      "group": "Rohové kryty V002 bez spáry, se zámkem puzzle",
+      "name": "zamek_podle_rozmeru",
+      "passed": true,
+      "value": {
+        "hlava_mm": 8.0,
+        "krcek_mm": 4.5,
+        "zaobleni_krcku_u_hlavy_mm": 0.5,
+        "zaobleni_krcku_u_krytu_mm": 1.0,
+        "osa_zamku_R_mm": 131.2,
+        "vule_dokola_mm": 0.1,
+        "nabeh_zespodu_mm": [
+          0.25,
+          0.4
+        ],
+        "vystupek_zasahuje_za_osu_spary_mm": 9.5,
+        "vystupek_vyska_z_mm": [
+          -0.0,
+          12.9
+        ],
+        "rez_v_okne_12_mm: [namereno_mm2, ocekavano_mm2]": {
+          "nad_zakladnou_z8": {
+            "konec_s_vystupkem_mm2": [
+              202.4635,
+              202.4689
+            ],
+            "konec_s_vyrezem_mm2": [
+              82.9404,
+              82.9351
+            ]
+          },
+          "nad_lemem_z2": {
+            "konec_s_vystupkem_mm2": [
+              126.9588,
+              126.9641
+            ],
+            "konec_s_vyrezem_mm2": [
+              44.4214,
+              44.4161
+            ]
+          }
+        }
+      }
+    },
+    {
+      "group": "Rohové kryty V002 bez spáry, se zámkem puzzle",
+      "name": "ctyri_kryty_V002_bez_spary_do_sebe_zapadnou",
+      "passed": true,
+      "value": {
+        "styky": {
+          "90°": {
+            "prekryv_mm3": 0.0,
+            "mezera_mm": 0.0,
+            "vule_vystupku_ve_vyrezu_mm": 0.1
+          },
+          "180°": {
+            "prekryv_mm3": 0.0,
+            "mezera_mm": 0.0,
+            "vule_vystupku_ve_vyrezu_mm": 0.1
+          },
+          "270°": {
+            "prekryv_mm3": 0.0,
+            "mezera_mm": 0.0,
+            "vule_vystupku_ve_vyrezu_mm": 0.1
+          },
+          "0°": {
+            "prekryv_mm3": 0.0,
+            "mezera_mm": 0.0,
+            "vule_vystupku_ve_vyrezu_mm": 0.1
+          }
+        },
+        "kryt_V002_vedle_krytu_V001_prekryv_mm3": 668.0432,
+        "poznamka": "konce krytů V002 se dotýkají; rám je celý z krytů V001, nebo celý z krytů V002"
+      }
+    },
+    {
+      "group": "Rohové kryty V002 bez spáry, se zámkem puzzle",
+      "name": "zamek_vule_do_vsech_smeru_mm",
+      "passed": true,
+      "value": {
+        "podel_spary_ven_+x": 0.1002,
+        "podel_spary_dovnitr_-x": 0.1002,
+        "ke_krytu_s_klickou_+y": 0.0006,
+        "od_krytu_s_klickou_-y": 0.1277,
+        "vule_dokola_mm": 0.1,
+        "kolik_v_otvoru_krytu_mm": 0.2
+      }
+    },
+    {
+      "group": "Rohové kryty V002 bez spáry, se zámkem puzzle",
+      "name": "kryty_V002_nasazeni_shora_bez_kolize",
+      "passed": true,
+      "value": {
+        "nejvetsi_prekryv_mm3": {
+          "kryt_s_klickou_mezi_kryty_V002": 0.0,
+          "kryt_V002_270": 0.0
+        },
+        "kroku": 12
+      }
+    },
+    {
+      "group": "Rohové kryty V002 bez spáry, se zámkem puzzle",
+      "name": "kryty_V002_okoli_beze_zmeny",
+      "passed": true,
+      "value": {
+        "prekryv_se_zakladnami_srouby_a_maticemi_mm3": 0.0,
+        "pohon: [mezera_kryt_V001_mm, mezera_kryt_V002_mm, prekryv_mm3]": {
+          "desticka": [
+            0.1,
+            0.1,
+            0.0
+          ],
+          "mezikolo": [
+            0.3,
+            0.3,
+            0.0
+          ],
+          "terc_V001": [
+            0.2828,
+            0.2828,
+            0.0
+          ],
+          "kolik": [
+            1.5,
+            1.5,
+            0.0
+          ],
+          "terc_V002": [
+            0.2828,
+            0.2828,
+            0.0
+          ],
+          "ring_C": [
+            0.35,
+            0.35,
+            0.0
+          ]
+        }
+      }
+    },
+    {
       "group": "Tisknutelnost",
       "name": "ring_C_nove_mosty_jen_stropy_zubovych_mezer",
       "passed": true,
@@ -983,6 +1250,36 @@
           "2.9": 42.2119
         },
         "v002_mm2": {
+          "0.3": 38.4008,
+          "2.9": 42.2119
+        }
+      }
+    },
+    {
+      "group": "Tisknutelnost",
+      "name": "corner_cover_v002_zadne_nove_previsy",
+      "passed": true,
+      "value": {
+        "corner_cover_v001_mm2": {
+          "0.3": 38.4008,
+          "2.9": 42.2119
+        },
+        "corner_cover_v002_mm2": {
+          "0.3": 38.4008,
+          "2.9": 42.2119
+        }
+      }
+    },
+    {
+      "group": "Tisknutelnost",
+      "name": "corner_cover_crank_v002_zadne_nove_previsy",
+      "passed": true,
+      "value": {
+        "corner_cover_crank_v001_mm2": {
+          "0.3": 38.4008,
+          "2.9": 42.2119
+        },
+        "corner_cover_crank_v002_mm2": {
           "0.3": 38.4008,
           "2.9": 42.2119
         }

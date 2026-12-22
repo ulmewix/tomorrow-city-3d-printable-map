@@ -22,8 +22,10 @@ PREVIEWS = ROOT / "previews"
 COLORS = {
     "base_square": "#B6BCC5",
     "center_retainer": "#666A70",
-    "corner_cover": "#9FAAB8",
-    "corner_cover_crank": "#9FAAB8",
+    "corner_cover_v001": "#9FAAB8",
+    "corner_cover_crank_v001": "#9FAAB8",
+    "corner_cover_v002": "#9FAAB8",
+    "corner_cover_crank_v002": "#9FAAB8",
     "ring_A": "#E9B949",
     "ring_B": "#45A06B",
     "ring_C": "#4E79A7",
@@ -42,13 +44,16 @@ FLIPPED_TOP = {
     "ring_A": model.PART_TOP_Z,
     "ring_B": model.PART_TOP_Z,
     "ring_C": model.PART_TOP_Z,
-    "corner_cover": model.ASSEMBLY_TOP_Z,
-    "corner_cover_crank": model.ASSEMBLY_TOP_Z,
+    "corner_cover_v001": model.ASSEMBLY_TOP_Z,
+    "corner_cover_crank_v001": model.ASSEMBLY_TOP_Z,
+    "corner_cover_v002": model.ASSEMBLY_TOP_Z,
+    "corner_cover_crank_v002": model.ASSEMBLY_TOP_Z,
     "crank_dial_v001": crank.DIAL_HEIGHT,
     "crank_dial_v002": crank.DIAL_HEIGHT + crank.DIAL_RIB_HEIGHT,
     "crank_pin": crank.CRANK_PIN_HEIGHT,
 }
 SHIFTED_BOTTOM = {"crank_chassis": crank.CHASSIS_BOTTOM_Z}
+COVER_V002_LIFT = 34.0  # how far the preview of the covers V002 lifts one cover
 
 Component = tuple[str, trimesh.Trimesh, str]
 
@@ -76,10 +81,12 @@ def _placed(mesh: trimesh.Trimesh, angle_degrees: float = 0.0, x: float = 0.0,
 
 
 def _components(*, crank_cover_lift: float | None = 0.0, dial_lift: float = 0.0,
-                idler_lift: float = 0.0, dial: str = "crank_dial_v001") -> list[Component]:
+                idler_lift: float = 0.0, dial: str = "crank_dial_v001",
+                covers: str = "v001") -> list[Component]:
     """All parts of the assembly; ``crank_cover_lift=None`` leaves that cover out.
 
     ``dial`` names the dial variant; only the dial V001 carries the crank pin.
+    ``covers`` names the set of corner covers, "v001" or "v002" (puzzle lock).
     """
     z_gear = model.ASSEMBLY_GEAR_BOTTOM_Z
     result: list[Component] = [
@@ -100,14 +107,14 @@ def _components(*, crank_cover_lift: float | None = 0.0, dial_lift: float = 0.0,
         result.append((f"idler_large_{index}",
                        _placed(large, 180.0 / model.N_BC_IDLER, x, y, z_gear),
                        COLORS["idler_large"]))
-    cover = _load("corner_cover")
+    cover = _load(f"corner_cover_{covers}")
     for index in (1, 2, 3):
         result.append((f"corner_cover_{index + 1}", _placed(cover, 90.0 * index),
-                       COLORS["corner_cover"]))
+                       COLORS[f"corner_cover_{covers}"]))
     if crank_cover_lift is not None:
         result.append(("corner_cover_crank",
-                       _placed(_load("corner_cover_crank"), z=crank_cover_lift),
-                       COLORS["corner_cover_crank"]))
+                       _placed(_load(f"corner_cover_crank_{covers}"), z=crank_cover_lift),
+                       COLORS[f"corner_cover_crank_{covers}"]))
 
     result.append(("crank_chassis", _load("crank_chassis"), COLORS["crank_chassis"]))
     angle, x, y, z = crank.idler_placement(0.0)
@@ -136,11 +143,13 @@ def _components(*, crank_cover_lift: float | None = 0.0, dial_lift: float = 0.0,
 
 def _render(components: list[Component], output: Path, *, elevation: float, azimuth: float,
             focus: tuple[str, ...] = (), margin: float = 10.0,
+            window: tuple[tuple[float, float, float], tuple[float, float, float]] | None = None,
             size: tuple[int, int] = (1560, 1320)) -> None:
     """True orthographic CPU z-buffer, as in v001 (visibility per pixel).
 
     ``focus`` names the components the picture is framed on; without it the
-    whole model is shown.
+    whole model is shown.  ``window`` instead frames the picture on a box
+    (lowest and highest corner in model coordinates), for a close-up.
     """
     output.parent.mkdir(parents=True, exist_ok=True)
     el, az = math.radians(elevation), math.radians(azimuth)
@@ -150,8 +159,13 @@ def _render(components: list[Component], output: Path, *, elevation: float, azim
     camera = np.column_stack((u, v, d))
     framed = [mesh.vertices @ camera for name, mesh, _ in components
               if not focus or name in focus]
-    lower = np.min(np.concatenate(framed), axis=0)[:2] - (margin if focus else 0.0)
-    upper = np.max(np.concatenate(framed), axis=0)[:2] + (margin if focus else 0.0)
+    if window is not None:
+        framed = [np.array([(x, y, z) for x in (window[0][0], window[1][0])
+                            for y in (window[0][1], window[1][1])
+                            for z in (window[0][2], window[1][2])]) @ camera]
+    framing = margin if focus or window is not None else 0.0
+    lower = np.min(np.concatenate(framed), axis=0)[:2] - framing
+    upper = np.max(np.concatenate(framed), axis=0)[:2] + framing
     width, height = size
     scale = min((width - 130) / (upper[0] - lower[0]), (height - 130) / (upper[1] - lower[1]))
     centre = (upper + lower) / 2
@@ -290,7 +304,15 @@ def main() -> int:
     _render_diagonal_section(assembled, PREVIEWS / "crank_corner_section.png")
     _render(_components(dial="crank_dial_v002"), PREVIEWS / "crank_corner_dial_v002.png",
             elevation=38, azimuth=62, focus=("crank_dial",), margin=14.0)
-    print(f"Rendered 7 previews to {PREVIEWS}")
+    # Covers V002: the cover at 270 degrees lifted above its place, its knob
+    # over the socket in the crank cover (the seam at 0 degrees).
+    lifted = [(name, _placed(mesh, z=COVER_V002_LIFT) if name == "corner_cover_4" else mesh,
+               color) for name, mesh, color in _components(covers="v002")]
+    _render(lifted, PREVIEWS / "corner_covers_v002.png", elevation=58, azimuth=80,
+            window=((crank.LOCK_RADIUS - 14.0, -12.0, 0.0),
+                    (crank.LOCK_RADIUS + 10.0, 16.0, model.ASSEMBLY_TOP_Z + COVER_V002_LIFT)),
+            margin=2.0)
+    print(f"Rendered 8 previews to {PREVIEWS}")
     return 0
 
 
